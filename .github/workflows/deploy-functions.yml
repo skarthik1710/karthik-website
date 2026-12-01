@@ -42,20 +42,36 @@ jobs:
           python -m venv functions-python/venv
           functions-python/venv/bin/pip install -q -r functions-python/requirements.txt
 
-      # askKarthik needs GEMINI_API_KEY in Firebase Secret Manager.
-      # Value comes from the same GH secret the newsletter pipeline uses;
-      # sets a fresh secret version on each functions deploy (rare).
+      # askKarthik and reviseIssue need GEMINI_API_KEY in Firebase Secret Manager.
+      # Value comes from the same GH secret the newsletter pipeline uses.
+      # Only creates a new secret version when the value actually changed, so
+      # active versions stay within GCP Secret Manager's 6-version free tier.
       - name: Ensure GEMINI_API_KEY secret
         run: |
-          printf '%s' "${{ secrets.GEMINI_API_KEY }}" | npx -y firebase-tools@13 functions:secrets:set GEMINI_API_KEY \
-            --project karthik-website-b5801 --data-file=-
+          CURRENT_HASH="$({ npx -y firebase-tools@15.37.0 functions:secrets:access GEMINI_API_KEY \
+            --project karthik-website-b5801 --non-interactive 2>/dev/null || true; } | tr -d '\r\n' | sha256sum | awk '{print $1}')"
+          EXPECTED_HASH="$(printf '%s' "$GEMINI_API_KEY" | tr -d '\r\n' | sha256sum | awk '{print $1}')"
+          if [ "$CURRENT_HASH" != "$EXPECTED_HASH" ]; then
+            printf '%s' "$GEMINI_API_KEY" | npx -y firebase-tools@15.37.0 functions:secrets:set GEMINI_API_KEY \
+              --project karthik-website-b5801 --data-file=- --non-interactive
+          else
+            echo "GEMINI_API_KEY unchanged; skipping secret update."
+          fi
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       # Deploys ALL codebases: default (newsletter: GMAIL_USER, GMAIL_PASSWORD,
       # NEWSLETTER_SECRET), chat (askKarthik: GEMINI_API_KEY) and revise
       # (reviseIssue: GEMINI_API_KEY, NEWSLETTER_SECRET). Runs the CLI on the runner (not in a container) so it can use the venv above.
       - name: Deploy functions
         run: npx -y firebase-tools@15.37.0 deploy --only functions --project karthik-website-b5801 --non-interactive
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+
+      # Destroy superseded secret versions so active count stays within the
+      # 6-version GCP Secret Manager free tier ($0.06/mo per extra version).
+      - name: Prune unused secret versions
+        run: npx -y firebase-tools@15.37.0 functions:secrets:prune --project karthik-website-b5801 --force --non-interactive
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
