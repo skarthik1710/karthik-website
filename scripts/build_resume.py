@@ -121,6 +121,17 @@ def brand_html(d):
     return f'<div class="brands"><span class="bl">CERTIFIED ACROSS</span>{"".join(items)}</div>'
 
 
+def _launch_chromium(p):
+    """Launch Playwright Chromium, falling back to system Chrome if bundled browser is absent."""
+    try:
+        return p.chromium.launch()
+    except Exception:
+        for exe in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
+            if os.path.exists(exe):
+                return p.chromium.launch(executable_path=exe)
+        raise
+
+
 def brand_png(d, path):
     """Rasterise the brand strip (4x) for the Word file, which can't embed SVG. Returns width in inches."""
     from playwright.sync_api import sync_playwright
@@ -128,7 +139,7 @@ def brand_png(d, path):
             f'font-family:Carlito,Calibri,sans-serif;background:#fff}}{BRAND_CSS}</style></head>'
             f'<body>{brand_html(d)}</body></html>')
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = _launch_chromium(p)
         pg = b.new_page(device_scale_factor=4)
         pg.set_content(page, wait_until="networkidle")
         pg.evaluate("document.fonts.ready")
@@ -273,15 +284,19 @@ def build_docx(d, path, phone=None, brand_img=None):
         for s in d["scope"]:
             _labelled(doc, s["group"], s["items"])
 
-    _heading(doc, "Skills")
-    for s in d["skills"]:
-        _labelled(doc, s["group"], s["items"])
-
     _heading(doc, "Experience")
     text_w = Inches(PAGE_W_IN - 2 * MARGIN_IN)
     for i, e in enumerate(d["experience"]):
+        if e.get("company_header"):
+            cp = doc.add_paragraph()
+            _spacing(cp, before=4 if i else 1, after=1)
+            cp.paragraph_format.tab_stops.add_tab_stop(text_w, WD_TAB_ALIGNMENT.RIGHT)
+            cp.paragraph_format.keep_with_next = True
+            _run(cp, e["company_header"], bold=True, size=10.5, color=ACCENT)
+            if e.get("company_period"):
+                _run(cp, "\t" + e["company_period"], bold=True, color=MUTED, size=9.5)
         p = doc.add_paragraph()
-        _spacing(p, before=4 if i else 1, after=0)
+        _spacing(p, before=1 if e.get("company_header") else (4 if i else 1), after=0)
         p.paragraph_format.tab_stops.add_tab_stop(text_w, WD_TAB_ALIGNMENT.RIGHT)
         p.paragraph_format.keep_with_next = True
         _run(p, e["title"], bold=True)
@@ -292,6 +307,10 @@ def build_docx(d, path, phone=None, brand_img=None):
         _run(p, e["org"], italic=True, color=MUTED)
         for b in e["bullets"]:
             _bullet(doc, b)
+
+    _heading(doc, "Skills")
+    for s in d["skills"]:
+        _labelled(doc, s["group"], s["items"])
 
     if d.get("projects"):
         _heading(doc, "Projects")
@@ -329,10 +348,16 @@ def build_html(d, phone=None, brand=None):
     contact = "<br>".join('<span class="sep">·</span>'.join(
         f'<a href="{_e(u)}">{_e(t)}</a>' if u else f'<span class="loc">{_e(t)}</span>' for t, u in row)
         for row in contacts(d, phone))
-    exp = "".join(
-        f'<div class="job"><div class="jh"><b>{_e(e["title"])}</b><span>{_e(e["period"])}</span></div>'
-        f'<div class="org">{_e(e["org"])}</div><ul>{"".join(f"<li>{_e(b)}</li>" for b in e["bullets"])}</ul></div>'
-        for e in d["experience"])
+    def fmt_exp(e):
+        ch = ""
+        if e.get("company_header"):
+            cp = f'<span>{_e(e["company_period"])}</span>' if e.get("company_period") else ""
+            ch = f'<div class="ch"><b>{_e(e["company_header"])}</b>{cp}</div>'
+        return (
+            f'{ch}<div class="job{" after-ch" if ch else ""}"><div class="jh"><b>{_e(e["title"])}</b><span>{_e(e["period"])}</span></div>'
+            f'<div class="org">{_e(e["org"])}</div><ul>{"".join(f"<li>{_e(b)}</li>" for b in e["bullets"])}</ul></div>'
+        )
+    exp = "".join(fmt_exp(e) for e in d["experience"])
     def fmt_proj(p):
         link = f' (<a class="plink" href="{_e(p["link_url"])}">{_e(p["link_text"])}</a>)' if p.get("link_text") and p.get("link_url") else ""
         return f'<li><b>{_e(p["name"])}</b> — {_e(p["line"])}{link}</li>'
@@ -354,8 +379,12 @@ h2 {{ color: #{ACCENT_HEX}; font-size: 10.5pt; text-transform: uppercase; margin
 p {{ margin: 0 0 1pt; line-height: 1.22; }}
 ul {{ margin: 0; padding-left: 0.18in; }}
 li {{ margin: 0 0 1pt; line-height: 1.22; }}
+.ch {{ display: flex; justify-content: space-between; margin: 4pt 0 1pt; break-after: avoid; }}
+.ch:first-of-type {{ margin-top: 1pt; }}
+.ch b {{ color: #{ACCENT_HEX}; font-size: 10.5pt; }}
+.ch span {{ color: #52606D; font-size: 9.5pt; font-weight: 700; }}
 .job {{ margin-top: 4pt; }}
-.job:first-of-type {{ margin-top: 1pt; }}
+.job:first-of-type, .job.after-ch {{ margin-top: 1pt; }}
 .jh {{ display: flex; justify-content: space-between; break-after: avoid; }}
 .jh span, .org {{ color: #52606D; }}
 .jh span {{ font-size: 9.5pt; }}
@@ -367,8 +396,8 @@ li {{ margin: 0 0 1pt; line-height: 1.22; }}
 {_brand_block(d, brand)}
 <h2>Summary</h2><p>{_e(d['summary'])}</p>
 {f'<h2>Scope of leadership</h2>{scope}' if scope else ''}
-<h2>Skills</h2>{skills}
 <h2>Experience</h2>{exp}
+<h2>Skills</h2>{skills}
 {f'<h2>Projects</h2><ul>{proj}</ul>' if proj else ''}
 <h2>Certifications</h2>{certs}
 {f'<h2>Awards and recognition</h2><ul>{awards}</ul>' if awards else ''}
@@ -388,7 +417,7 @@ def _brand_block(d, brand):
 def build_pdf(d, path, phone=None, brand=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = _launch_chromium(p)
         pg = b.new_page()
         pg.set_content(build_html(d, phone, brand), wait_until="networkidle")
         pg.evaluate("document.fonts.ready")

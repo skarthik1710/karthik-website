@@ -29,7 +29,7 @@
     },
     {
       "group": "Workforce AI enablement",
-      "items": "Helped define the organization's Microsoft Copilot training: authored a 12-week Copilot Enablement Program (build, action, sustain) and proposed a four-layer AI training model (foundation, micro-labs, role bootcamps, governed sandbox) which a VP sponsored into a role-based bootcamp proposal and a learn-build-deploy-scale capability model."
+      "items": "Authored a 12-week Microsoft Copilot Enablement Program (build, action, sustain) and a VP-sponsored four-layer AI capability model (foundation, micro-labs, role bootcamps, governed sandbox)."
     }
   ],
   "skills": [
@@ -48,12 +48,14 @@
   ],
   "experience": [
     {
+      "company_header": "Atos — North America & India",
+      "company_period": "Mar 2015 – Present (11+ years)",
       "title": "Business Manager — AI & Automation (Practice Head)",
-      "org": "Atos, North America — Cloud & Modern Infrastructure",
+      "org": "North America — Cloud & Modern Infrastructure",
       "period": "Nov 2025 – Present",
       "bullets": [
         "Reporting to the VP, Head of Technology, North America, lead the North America AI and automation practice: set priorities, delivery plans and the governed build framework (patterns, standards, skills); own budget, resourcing, hiring input and performance management.",
-        "Supply the AI side of multiple proposals and bids, including the agentic AI use cases and potential-savings analysis that contributed to a deal win; AI business cases with costed investment options, executive proposals for governed agentic pilots, SOW reviews, architecture at client security reviews, and a co-designed agentic architecture on AWS Bedrock AgentCore.",
+        "Supply the AI side of multiple proposals and bids, including agentic AI use cases and potential-savings analysis that contributed to enterprise deal wins ($200K–$20M); AI business cases with costed investment options, executive proposals for governed agentic pilots, SOW reviews, architecture at client security reviews, and a co-designed agentic architecture on AWS Bedrock AgentCore.",
         "Run agentic use-case analysis with customers and internal teams, separating real agent candidates from simple workflows to shape pilot plans, platform choice and roadmaps.",
         "Recommended go-to-market packaging of the Workspace agents as client services, combining capabilities into offerings rather than selling single agents.",
         "Still hands-on: built a multi-agent AI platform on Google Cloud (Python, LangGraph, MCP, OPA) whose agents are read-only, human-approved or bound to low-risk rules, with role-based access, audit logs, automated migration off retired models and cost controls; proposed an accuracy-gated autonomy ladder for agents."
@@ -61,7 +63,7 @@
     },
     {
       "title": "Digital Workplace Consultant — Windows 11 Migration",
-      "org": "Atos (interim assignment) — client: a large US healthcare provider",
+      "org": "Client: a large US healthcare provider",
       "period": "Apr 2025 – Nov 2025",
       "bullets": [
         "Ran delivery of a 12,000-device Windows 11 migration before Windows 10 end of support: rollout options set with client senior leadership, AI-assisted readiness analytics, daily leadership calls and weekly executive summaries."
@@ -69,7 +71,7 @@
     },
     {
       "title": "Technical SDM — Microsoft Copilot for Entra",
-      "org": "Atos — client: Microsoft (Entra skills in Microsoft Security Copilot)",
+      "org": "Client: Microsoft (Entra skills in Microsoft Security Copilot)",
       "period": "Jul 2024 – Mar 2025",
       "bullets": [
         "Worked directly with Microsoft stakeholders and engineering teams on Copilot for Entra assessment, testing, response grading, bug identification, and product-quality improvement; authored the delivery plan and grading rubric (language accuracy, technical correctness, user satisfaction) and ran calibration.",
@@ -78,7 +80,7 @@
     },
     {
       "title": "Automation Consultant (Product Owner) — Digital Experience Management & AIOps",
-      "org": "Atos — client: a major energy utility (UK & US operations)",
+      "org": "Client: a major energy utility (UK & US operations)",
       "period": "Apr 2023 – Jun 2024",
       "bullets": [
         "Served as Product Owner and automation lead for a proactive digital-experience capability with Nexthink and ServiceNow AIOps across a 40,000-device estate, building on an AIOps proof of concept delivered on time and on budget (customer: \"lead from the front brilliantly\").",
@@ -87,7 +89,7 @@
     },
     {
       "title": "Senior Automation Consultant — North America",
-      "org": "Atos, North America",
+      "org": "North America",
       "period": "Apr 2022 – Apr 2023",
       "bullets": [
         "Led an onshore/offshore squad building ServiceNow workflow automation (employee onboarding from account creation to access and equipment) and shaped automation roadmaps and proposals for enterprise clients."
@@ -95,7 +97,7 @@
     },
     {
       "title": "Senior Manager — RPA CoE",
-      "org": "Atos, Chennai, India — Robotics & Automation Center of Excellence",
+      "org": "Chennai, India — Robotics & Automation Center of Excellence",
       "period": "Apr 2020 – Mar 2022",
       "bullets": [
         "Promoted to Senior Manager to scale the Robotics & Automation CoE, governing and running the Group automation portfolio of 140+ automations across 16 business units; awarded Silver accolade (2021) for delivering a chatbot in 24 hours."
@@ -103,7 +105,7 @@
     },
     {
       "title": "Manager — RPA CoE",
-      "org": "Atos, Chennai, India — Robotics & Automation Center of Excellence",
+      "org": "Chennai, India — Robotics & Automation Center of Excellence",
       "period": "Apr 2017 – Mar 2020",
       "bullets": [
         "Built and led a cross-functional team of automation consultants, business analysts and developers delivering 50+ RPA automations across HR, Finance and Procurement."
@@ -111,7 +113,7 @@
     },
     {
       "title": "Assistant Manager — Finance Automations",
-      "org": "Atos, Chennai, India — Group Finance shared services",
+      "org": "Chennai, India — Group Finance shared services",
       "period": "Mar 2015 – Mar 2017",
       "bullets": [
         "Supported and drove finance automation initiatives alongside FP&A and month-end reporting, laying the groundwork for scaling enterprise RPA across HR, Finance and Procurement."
