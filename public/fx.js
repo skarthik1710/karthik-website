@@ -42,21 +42,38 @@
         });
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (e.isIntersecting) {
+                if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
                     e.target.classList.add('fx-in');
                     io.unobserve(e.target);
                 }
             });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        }, { rootMargin: '120px 0px 80px 0px', threshold: 0.01 });
         els.forEach(function (el) {
-            // anything already on screen at load reveals immediately (no flash of empty hero)
+            // anything already on or above screen at load reveals immediately
             var r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight && r.bottom > 0) {
+            if (r.top < window.innerHeight + 80) {
                 requestAnimationFrame(function () { el.classList.add('fx-in'); });
             } else {
                 io.observe(el);
             }
         });
+        // Safety sweep on scroll so fast jumps never skip a reveal
+        var pending = Array.prototype.slice.call(els);
+        window.addEventListener('scroll', function onFastScroll() {
+            var remaining = [];
+            for (var i = 0; i < pending.length; i++) {
+                var el = pending[i];
+                if (el.classList.contains('fx-in')) continue;
+                if (el.getBoundingClientRect().top < window.innerHeight + 100) {
+                    el.classList.add('fx-in');
+                    io.unobserve(el);
+                } else {
+                    remaining.push(el);
+                }
+            }
+            pending = remaining;
+            if (!pending.length) window.removeEventListener('scroll', onFastScroll);
+        }, { passive: true });
     }
 
     /* ---------------- Spotlight cards ---------------- */
@@ -78,13 +95,14 @@
             var target = parseFloat(el.getAttribute('data-count'));
             var dec = (el.getAttribute('data-count').split('.')[1] || '').length;
             if (reduce) { el.textContent = target.toFixed(dec); return; }
-            var t0 = null, dur = 1400;
+            var start = target * 0.55;
+            var t0 = performance.now(), dur = 750;
             function step(ts) {
-                if (!t0) t0 = ts;
-                var p = Math.min(1, (ts - t0) / dur);
-                var e = 1 - Math.pow(1 - p, 4);
-                el.textContent = (target * e).toFixed(dec);
+                var p = Math.min(1, Math.max(0, (ts - t0) / dur));
+                var e = 1 - Math.pow(1 - p, 3);
+                el.textContent = (start + (target - start) * e).toFixed(dec);
                 if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target.toFixed(dec);
             }
             requestAnimationFrame(step);
         }
@@ -233,6 +251,31 @@
         });
     }
 
+    /* ---------------- Physical 3D tilt cards ---------------- */
+    function initTilt() {
+        if (reduce || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) return;
+        var cards = document.querySelectorAll('.fx-tilt');
+        if (!cards.length) return;
+        cards.forEach(function (card) {
+            var max = parseFloat(card.getAttribute('data-tilt')) || 6;
+            card.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                var px = (e.clientX - r.left) / Math.max(r.width, 1);
+                var py = (e.clientY - r.top) / Math.max(r.height, 1);
+                var rx = (0.5 - py) * max * 2;
+                var ry = (px - 0.5) * max * 2;
+                card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+                card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+                card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+            }, { passive: true });
+            card.addEventListener('pointerleave', function () {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            });
+        });
+    }
+
     // Arm reveal-hiding as early as possible (script is deferred, so before first paint is not
     // guaranteed; elements already on screen reveal on the next frame anyway).
     if (!reduce) document.documentElement.classList.add('fx-armed');
@@ -240,6 +283,7 @@
     ready(function () {
         initReveal();
         initSpot();
+        initTilt();
         initCount();
         initEmbers();
         initVideo();
