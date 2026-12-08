@@ -59,6 +59,7 @@ G_SVG = ('<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1
          '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
          '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
 BRANDS = [  # (label, issuer prefix used to count, mark html)
+    ("Anthropic", "Anthropic", '<span class="mm" style="background:#D97757">A</span>'),
     ("Microsoft", "Microsoft", MS_SVG),
     ("Google Cloud", "Google", G_SVG),
     ("UiPath", "UiPath", '<span class="mm" style="background:#FA4616">Ui</span>'),
@@ -66,10 +67,10 @@ BRANDS = [  # (label, issuer prefix used to count, mark html)
     ("Scrum.org", "Scrum.org", '<span class="mm" style="background:#1F6F43">SM</span>'),
     ("Atos Lean", "Atos", '<span class="mm" style="background:#0073C6">At</span>'),
 ]
-CERT_GROUPS = [("Google Cloud", "Google Cloud"), ("Microsoft", "Microsoft"), ("UiPath", "UiPath"),
+CERT_GROUPS = [("AI & Cloud", ("Anthropic", "Google Cloud")), ("Microsoft", "Microsoft"), ("UiPath", "UiPath"),
                ("Delivery and methodology", "")]  # "" = everything else
 BRAND_CSS = """
-.brands { display: inline-flex; align-items: center; gap: 11pt; white-space: nowrap; }
+.brands { display: inline-flex; align-items: center; gap: 8.5pt; white-space: nowrap; }
 .brands .bl { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.08em; color: #B43A0E; }
 .brands .bi { display: inline-flex; align-items: center; gap: 3.5pt; font-size: 9pt; color: #1F1B18; line-height: 1; }
 .brands svg, .brands .mm { width: 11pt; height: 11pt; flex-shrink: 0; display: block; }
@@ -95,11 +96,17 @@ def cert_groups(d):
     rest = list(d["certifications"])
     groups = []
     for label, prefix in CERT_GROUPS:
-        take = [c for c in rest if (c["issuer"].startswith(prefix) if prefix else True)]
+        if isinstance(prefix, tuple):
+            take = [c for c in rest if any(c["issuer"].startswith(p) for p in prefix)]
+        else:
+            take = [c for c in rest if (c["issuer"].startswith(prefix) if prefix else True)]
         rest = [c for c in rest if c not in take]
         items = []
         for c in take:
-            extra = c["issuer"][len(prefix):].strip(" ()") if prefix else c["issuer"]
+            if isinstance(prefix, tuple) or not prefix:
+                extra = c["issuer"]
+            else:
+                extra = c["issuer"][len(prefix):].strip(" ()")
             meta = ", ".join(x for x in (extra, c.get("year", "")) if x)
             name = c["name"]
             if meta and name.endswith(")"):  # "Azure Fundamentals (AZ-900)" -> "(AZ-900, 2025)"

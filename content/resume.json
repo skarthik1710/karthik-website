@@ -156,6 +156,11 @@
   ],
   "certifications": [
     {
+      "name": "Claude Certified Associate — Foundations (CCAO-F)",
+      "issuer": "Anthropic",
+      "year": "2026"
+    },
+    {
       "name": "Generative AI Leader",
       "issuer": "Google Cloud",
       "year": "2025"
