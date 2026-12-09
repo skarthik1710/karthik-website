@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Deploy to Firebase Hosting
-        uses: w9jds/firebase-action@e01972352bce28ca4658ce13d6abefd26053a4e2 # v15.37.0
+        uses: w9jds/firebase-action@5d30251879026556aabf6fdf67a0d3fa5eebb440 # v15.38.1
         with:
           args: deploy --only hosting
         env:
