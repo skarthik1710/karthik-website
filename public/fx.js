@@ -251,31 +251,6 @@
         });
     }
 
-    /* ---------------- Physical 3D tilt cards ---------------- */
-    function initTilt() {
-        if (reduce || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) return;
-        var cards = document.querySelectorAll('.fx-tilt');
-        if (!cards.length) return;
-        cards.forEach(function (card) {
-            var max = parseFloat(card.getAttribute('data-tilt')) || 6;
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
-                var px = (e.clientX - r.left) / Math.max(r.width, 1);
-                var py = (e.clientY - r.top) / Math.max(r.height, 1);
-                var rx = (0.5 - py) * max * 2;
-                var ry = (px - 0.5) * max * 2;
-                card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-                card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-                card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
-                card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
-            }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.setProperty('--rx', '0deg');
-                card.style.setProperty('--ry', '0deg');
-            });
-        });
-    }
-
     // Arm reveal-hiding as early as possible (script is deferred, so before first paint is not
     // guaranteed; elements already on screen reveal on the next frame anyway).
     if (!reduce) document.documentElement.classList.add('fx-armed');
@@ -283,7 +258,6 @@
     ready(function () {
         initReveal();
         initSpot();
-        initTilt();
         initCount();
         initEmbers();
         initVideo();

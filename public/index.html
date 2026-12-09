@@ -79,13 +79,6 @@ body::before {
 .wrap { max-width: var(--w); margin: 0 auto; padding: 0 2rem; }
 a { color: inherit; }
 
-.fx-tilt {
-  transform-style: preserve-3d;
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-  will-change: transform;
-}
-
 /* ─────────────────────────  NAV  ───────────────────────── */
 .nav {
   position: sticky; top: 0; z-index: 100;
@@ -145,24 +138,23 @@ a { color: inherit; }
 .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HERO: WARM EXECUTIVE INTRODUCTION + BRIGHT KINETIC 3D SCULPTURE
+   HERO: WARM EXECUTIVE INTRODUCTION + EDITORIAL PORTRAIT & 75s STORY CARD
    ═══════════════════════════════════════════════════════════════════════ */
 .hero {
   position: relative;
-  padding: 2.8rem 0 3.6rem;
+  padding: 3.1rem 0 3.8rem;
   overflow: hidden;
   border-bottom: 1.5px solid var(--ink);
   background:
-    radial-gradient(640px circle at 82% 24%, rgba(30, 84, 214, 0.09), transparent 58%),
-    radial-gradient(540px circle at 74% 84%, rgba(12, 140, 102, 0.09), transparent 58%),
-    radial-gradient(480px circle at 10% 18%, rgba(226, 74, 40, 0.08), transparent 56%),
-    radial-gradient(420px circle at 48% 92%, rgba(224, 145, 18, 0.08), transparent 55%),
+    radial-gradient(620px circle at 84% 22%, rgba(30, 84, 214, 0.08), transparent 58%),
+    radial-gradient(500px circle at 76% 86%, rgba(12, 140, 102, 0.08), transparent 58%),
+    radial-gradient(480px circle at 10% 18%, rgba(226, 74, 40, 0.07), transparent 56%),
     var(--bg);
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.04fr);
-  gap: 2.8rem;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.84fr);
+  gap: 3rem;
   align-items: center;
 }
 .hero-role-tag {
@@ -176,137 +168,130 @@ a { color: inherit; }
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.55rem, 4.7vw, 3.9rem);
+  font-size: clamp(2.6rem, 4.7vw, 3.95rem);
   font-weight: 800; line-height: 1.02; letter-spacing: -0.04em;
   color: var(--ink); margin-bottom: 1.25rem;
 }
 .hero h1 .dot-accent { color: var(--vermilion); }
 .hero-sub {
-  font-size: 1.07rem; color: var(--body); line-height: 1.68;
-  max-width: 34em; margin-bottom: 1.75rem;
+  font-size: 1.08rem; color: var(--body); line-height: 1.68;
+  max-width: 35em; margin-bottom: 1.8rem;
 }
 .hero-sub strong { color: var(--ink); font-weight: 700; }
 
-.btn-play .play-ico {
-  width: 21px; height: 21px; border-radius: 5px;
-  background: rgba(255, 255, 255, 0.24);
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.btn-play .play-ico svg { width: 10px; height: 10px; fill: #FFFDF9; margin-left: 1px; }
-.btn-play .btn-meta { opacity: 0.88; font-size: 0.82rem; font-family: var(--font-mono); }
-
-.hero-author {
-  margin-top: 2.2rem; padding-top: 1.4rem;
+.hero-metrics {
+  margin-top: 2.25rem; padding-top: 1.45rem;
   border-top: 1px solid var(--rule);
-  display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;
-}
-.portrait-ring {
-  width: 68px; height: 68px; flex-shrink: 0; border-radius: 50%; padding: 3px;
-  background: conic-gradient(from 25deg, var(--vermilion), var(--marigold), var(--emerald), var(--cobalt), var(--vermilion));
-  box-shadow: 0 8px 20px rgba(22, 25, 34, 0.14);
-}
-.hero-portrait {
-  width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-  border: 2.5px solid var(--bg); display: block;
 }
 .hx-stats {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.05rem; flex: 1; min-width: 240px;
+  gap: 1.2rem;
 }
-.hx-stat { border-left: 2.5px solid var(--rule); padding-left: 0.8rem; }
+.hx-stat { border-left: 3px solid var(--rule); padding-left: 0.85rem; }
 .hx-stat:nth-child(1) { border-left-color: var(--cobalt); }
 .hx-stat:nth-child(2) { border-left-color: var(--emerald); }
 .hx-stat:nth-child(3) { border-left-color: var(--vermilion); }
 .hx-num {
   font-family: var(--font-display); font-weight: 800;
-  font-size: 1.38rem; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink);
+  font-size: 1.48rem; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink);
   white-space: nowrap;
 }
 .hx-stat:nth-child(1) .hx-num em { color: var(--cobalt); font-style: normal; }
 .hx-stat:nth-child(2) .hx-num em { color: var(--emerald); font-style: normal; }
 .hx-stat:nth-child(3) .hx-num em { color: var(--vermilion); font-style: normal; }
-.hx-lbl { font-size: 0.74rem; color: var(--muted); line-height: 1.32; margin-top: 0.22rem; }
+.hx-lbl { font-size: 0.78rem; color: var(--muted); line-height: 1.35; margin-top: 0.24rem; }
 
-/* ── BRIGHT, COLORFUL KINETIC 3D SCULPTURE STAGE (WARM LIGHT STUDIO) ── */
-.sculpture-frame {
-  background: linear-gradient(160deg, #FFFDF9 0%, #F3ECE0 100%);
+/* ── EDITORIAL PORTRAIT & 75-SECOND VIDEO STORY CARD ── */
+.portrait-card {
+  width: 100%;
+  max-width: 388px;
+  margin-left: auto;
+  background: var(--surface);
   border: 1.5px solid var(--ink);
-  border-radius: 20px;
-  padding: 1.15rem 1.2rem 1.2rem;
-  box-shadow: 0 22px 54px rgba(22, 25, 34, 0.10), 0 6px 0 var(--ink);
-  position: relative;
-}
-.sculpture-top {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 0.6rem; padding-bottom: 0.6rem;
-}
-.sculpture-label {
-  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-}
-.drag-badge {
-  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500;
-  color: var(--muted); background: var(--surface);
-  border: 1px solid var(--rule); padding: 0.18rem 0.55rem; border-radius: 5px;
-  white-space: nowrap; flex-shrink: 0;
-}
-
-.sculpture-viewport {
-  position: relative;
-  height: 330px;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  cursor: grab;
-  touch-action: pan-y;
-  background:
-    radial-gradient(circle at 28% 24%, rgba(30, 84, 214, 0.11), transparent 52%),
-    radial-gradient(circle at 76% 74%, rgba(12, 140, 102, 0.12), transparent 52%),
-    radial-gradient(circle at 72% 22%, rgba(226, 74, 40, 0.10), transparent 46%),
-    radial-gradient(circle at 50% 50%, #FFFDF9 0%, #F4EDE0 100%);
-  border: 1px solid var(--rule);
+  box-shadow: 0 22px 48px rgba(22, 25, 34, 0.10), 0 6px 0 var(--ink);
 }
-.sculpture-viewport.is-grabbing { cursor: grabbing; }
-.sculpture-viewport canvas { width: 100%; height: 100%; display: block; max-width: 100% !important; }
-.sculpture-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
-.fb-blocks { display: flex; gap: 10px; }
-.fb-blocks i { width: 34px; height: 34px; border-radius: 8px; display: block; }
-
-.morph-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem; margin-top: 0.85rem;
-}
-.morph-btn {
-  appearance: none; background: var(--surface);
-  border: 1.5px solid var(--rule); border-radius: 9px;
-  padding: 0.62rem 0.7rem; text-align: left; cursor: pointer;
-  font-family: var(--font-body);
-  box-shadow: 0 3px 0 #CFC7B7;
-  transition: transform 0.1s, box-shadow 0.1s, border-color 0.15s, background 0.15s;
-}
-.morph-btn:hover { border-color: var(--mcol); }
-.morph-btn.active {
-  background: var(--mcol); border-color: var(--mcol); color: #FFFDF9;
-  transform: translateY(2px); box-shadow: 0 1px 0 rgba(22, 25, 34, 0.3);
-}
-.morph-num {
-  display: block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
-  color: var(--mcol); margin-bottom: 0.16rem;
-}
-.morph-btn.active .morph-num { color: rgba(255, 253, 249, 0.82); }
-.morph-title {
-  display: block; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700;
-  color: var(--ink); line-height: 1.2;
-}
-.morph-btn.active .morph-title { color: #FFFDF9; }
-
-.sculpture-caption {
-  margin-top: 0.78rem; padding: 0.55rem 0.8rem;
+.portrait-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  padding: 0.68rem 1.05rem;
   background: var(--bench);
-  border-left: 3.5px solid var(--cap-col, var(--cobalt));
-  border-radius: 6px;
-  font-size: 0.86rem; color: var(--body); line-height: 1.48;
-  transition: border-color 0.2s ease;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
 }
+.portrait-head span:last-child { color: var(--muted); font-weight: 500; }
+
+.portrait-media {
+  padding: 0.85rem 0.85rem 0;
+  background: var(--surface);
+}
+.portrait-img-wrap {
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #171A21;
+  aspect-ratio: 570 / 520;
+}
+.portrait-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+.portrait-quote {
+  padding: 0.88rem 1.05rem 0.92rem;
+  font-size: 0.86rem; line-height: 1.52;
+  color: var(--body);
+}
+
+.portrait-story-btn {
+  appearance: none;
+  width: 100%;
+  border: none;
+  border-top: 1.5px solid var(--ink);
+  background: var(--slate);
+  color: #FFFDF9;
+  padding: 0.88rem 1.05rem;
+  display: flex; align-items: center; gap: 0.85rem;
+  text-align: left; cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.16s ease;
+}
+.portrait-story-btn:hover { background: #1F2636; }
+.portrait-story-btn:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -3px; }
+.story-play-badge {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--vermilion);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3px 0 #94260D;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.portrait-story-btn:hover .story-play-badge {
+  background: #F05532;
+  transform: scale(1.04);
+}
+.story-play-badge svg { width: 14px; height: 14px; fill: #FFFDF9; margin-left: 2px; }
+.story-btn-copy { flex: 1; min-width: 0; }
+.story-btn-title {
+  display: block;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.96rem;
+  line-height: 1.2; color: #FFFDF9;
+}
+.story-btn-meta {
+  display: block; margin-top: 0.18rem;
+  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.72);
+}
+.story-btn-go {
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+  color: #FFA089; white-space: nowrap; flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+.portrait-story-btn:hover .story-btn-go { transform: translateX(3px); }
 
 /* ═══════════════════════════════════════════════════════════════════════
    BAND 1 · 10-SECOND EXECUTIVE BRIEF (FULL-BLEED, ONLY PDF CTA ON PAGE)
@@ -427,7 +412,7 @@ a { color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BAND 3 · GO DEEPER: TWO VIVID 3D HARDCOVER MONOGRAPHS
+   BAND 3 · GO DEEPER: TWO VIVID HARDCOVER MONOGRAPHS
    ═══════════════════════════════════════════════════════════════════════ */
 .books-band { background: var(--bench); border-bottom: 1.5px solid var(--ink); padding: 5rem 0; }
 .books-head { margin-bottom: 2.3rem; display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
@@ -449,15 +434,17 @@ a { color: inherit; }
     inset 18px 0 0 rgba(255, 255, 255, 0.14),
     8px 14px 0 rgba(22, 25, 34, 0.13),
     0 24px 48px rgba(22, 25, 34, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .book-cover.cobalt { background: linear-gradient(155deg, #1E54D6 0%, #143BA3 100%); }
 .book-cover.emerald { background: linear-gradient(155deg, #0D916A 0%, #076349 100%); }
 .book-cover:hover {
+  transform: translateY(-3px);
   box-shadow:
     inset 16px 0 0 rgba(0, 0, 0, 0.18),
     inset 18px 0 0 rgba(255, 255, 255, 0.18),
-    12px 20px 0 rgba(22, 25, 34, 0.17),
-    0 32px 60px rgba(22, 25, 34, 0.22);
+    10px 18px 0 rgba(22, 25, 34, 0.16),
+    0 30px 56px rgba(22, 25, 34, 0.20);
 }
 .book-top {
   display: flex; align-items: center; justify-content: space-between;
@@ -731,9 +718,9 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 
 /* ─────────────────────────  RESPONSIVE  ───────────────────────── */
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .hero-grid > *, .sculpture-frame { min-width: 0; max-width: 100%; }
-  .sculpture-viewport { height: 280px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .hero-grid > * { min-width: 0; max-width: 100%; }
+  .portrait-card { margin: 0 auto; max-width: 400px; }
   .spec-cols { grid-template-columns: 1fr 1fr; }
   .spec-col { border-right: none; padding-right: 0; }
   .story-split { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
@@ -769,13 +756,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 @media (max-width: 600px) {
   .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
   .story, .work-ledger-sec, .studio-dark, .proof-band, .books-band, .contact { padding: 3.4rem 0; }
-  .hero { padding: 1.7rem 0 2.6rem; }
-  .sculpture-frame { padding: 0.85rem; border-radius: 16px; }
-  .sculpture-viewport { height: 240px; }
-  .morph-tabs { grid-template-columns: 1fr; }
+  .hero { padding: 1.8rem 0 2.6rem; }
+  .portrait-card { max-width: 100%; }
   .hx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; min-width: 0; width: 100%; }
   .hx-stat { padding-left: 0.45rem; }
-  .hx-num { font-size: 1.02rem; white-space: normal; }
+  .hx-num { font-size: 1.05rem; white-space: normal; }
   .spec-cols, .rules-grid, .cap-list { grid-template-columns: 1fr; }
   .rule-cell, .rule-cell:nth-child(even) { padding: 1.5rem 0; border-right: none; }
   .cert-table { grid-template-columns: 1fr 1fr; }
@@ -787,7 +772,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   #chat-pop .chat-panel { border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx-tilt { transform: none !important; transition: none !important; }
+  .book-cover:hover { transform: none !important; }
   .chapter.active { animation: none !important; }
   .tile-body { transition: none !important; }
   #chat-pop.open { animation: none !important; }
@@ -795,9 +780,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 </style>
 <link rel="stylesheet" href="/chat.css?v=20261125"/>
 <link rel="stylesheet" href="/fx.css?v=20261126"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="/scene3d.js?v=20261208b" defer></script>
-<script src="/fx.js?v=20261208" defer></script>
+<script src="/fx.js?v=20261209" defer></script>
 </head>
 <body>
 
@@ -815,7 +798,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   </div>
 </nav>
 
-<!-- ── HERO: WARM EXECUTIVE INTRO + BRIGHT KINETIC 3D SCULPTURE ── -->
+<!-- ── HERO: WARM EXECUTIVE INTRO + EDITORIAL PORTRAIT & 75s STORY CARD ── -->
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
@@ -834,17 +817,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
         <strong>trusted systems that actually hold up in the real world</strong>.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-solid btn-play" data-fx-video="/media/story.mp4" data-fx-poster="/media/story-poster.jpg">
-          <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          Watch my story <span class="btn-meta">75s</span>
-        </button>
-        <a href="#turn" class="btn btn-ghost">See the work ↓</a>
+        <a href="#lead" class="btn btn-solid">See the work I own ↓</a>
+        <a href="#origin" class="btn btn-ghost">2007 → Now trajectory ↓</a>
       </div>
 
-      <div class="hero-author">
-        <div class="portrait-ring">
-          <img class="hero-portrait" src="Profile.jpg" alt="Karthikeyan Selvam"/>
-        </div>
+      <div class="hero-metrics">
         <div class="hx-stats">
           <div class="hx-stat"><div class="hx-num"><span data-count="19">19</span><em>+</em></div><div class="hx-lbl">years in enterprise IT</div></div>
           <div class="hx-stat"><div class="hx-num"><span data-count="150">150</span><em>+</em></div><div class="hx-lbl">ideas → 20 agent families</div></div>
@@ -853,42 +830,30 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       </div>
     </div>
 
-    <!-- BRIGHT, COLORFUL KINETIC 3D SCULPTURE -->
-    <aside class="sculpture-frame" aria-label="Interactive 3D overview of Karthikeyan's leadership pillars">
-      <div class="sculpture-top">
-        <span class="sculpture-label">Three sides of the work · Interactive 3D</span>
-        <span class="drag-badge">Drag to spin</span>
+    <!-- EDITORIAL PORTRAIT + 75-SECOND VIDEO STORY CARD -->
+    <aside class="portrait-card" aria-label="Karthikeyan Selvam portrait and 75-second video story">
+      <div class="portrait-head">
+        <span>Karthikeyan Selvam</span>
+        <span>North America</span>
       </div>
-
-      <div class="sculpture-viewport" id="sculpture-stage">
-        <div class="sculpture-fallback" aria-hidden="true">
-          <div class="fb-blocks">
-            <i style="background:var(--cobalt)"></i>
-            <i style="background:var(--emerald)"></i>
-            <i style="background:var(--marigold)"></i>
-            <i style="background:var(--vermilion)"></i>
-          </div>
+      <div class="portrait-media">
+        <div class="portrait-img-wrap">
+          <img class="portrait-img" src="Profile.jpg" width="570" height="643" alt="Karthikeyan Selvam — Practice Head, AI &amp; Automation"/>
         </div>
       </div>
-
-      <div class="morph-tabs" role="tablist" aria-label="Explore leadership pillars in 3D">
-        <button type="button" class="morph-btn active" role="tab" aria-selected="true" data-mode="0" style="--mcol:var(--cobalt)">
-          <span class="morph-num">01</span>
-          <span class="morph-title">Strategy &amp; Deals</span>
-        </button>
-        <button type="button" class="morph-btn" role="tab" aria-selected="false" data-mode="1" style="--mcol:var(--emerald)">
-          <span class="morph-num">02</span>
-          <span class="morph-title">People &amp; Adoption</span>
-        </button>
-        <button type="button" class="morph-btn" role="tab" aria-selected="false" data-mode="2" style="--mcol:var(--vermilion)">
-          <span class="morph-num">03</span>
-          <span class="morph-title">Delivery at Scale</span>
-        </button>
-      </div>
-
-      <p class="sculpture-caption" id="sculpture-caption">
-        Connecting executive priorities to real business cases — and being honest when a simple workflow beats AI.
+      <p class="portrait-quote">
+        “Real transformation isn’t the demo — it’s earning enough trust across business, security, and operations that people rely on it every day.”
       </p>
+      <button type="button" class="portrait-story-btn btn-play" data-fx-video="/media/story.mp4" data-fx-poster="/media/story-poster.jpg">
+        <span class="story-play-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="story-btn-copy">
+          <span class="story-btn-title">Watch my 75-second story</span>
+          <span class="story-btn-meta">Video Intro · 01:15 · Sound on</span>
+        </span>
+        <span class="story-btn-go" aria-hidden="true">Play →</span>
+      </button>
     </aside>
   </div>
 </header>
@@ -1007,7 +972,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
     </div>
 
     <div class="books-grid">
-      <a class="book-cover cobalt fx-tilt" data-tilt="4" href="/projects.html" data-reveal>
+      <a class="book-cover cobalt" href="/projects.html" data-reveal>
         <div>
           <div class="book-top"><span>VOL. 01 · PROJECTS</span><span>ARCHITECTURE &amp; BUILDS</span></div>
           <svg class="book-schematic" viewBox="0 0 320 104" aria-hidden="true">
@@ -1027,7 +992,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
         <span class="book-go">Explore Projects →</span>
       </a>
 
-      <a class="book-cover emerald fx-tilt" data-tilt="4" href="/playbook.html" data-reveal>
+      <a class="book-cover emerald" href="/playbook.html" data-reveal>
         <div>
           <div class="book-top"><span>VOL. 02 · PLAYBOOK</span><span>VENDOR-NEUTRAL METHOD</span></div>
           <svg class="book-schematic" viewBox="0 0 320 104" aria-hidden="true">
