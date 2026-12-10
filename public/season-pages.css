@@ -40,13 +40,6 @@ html[data-season] .page-hero > .sx-scene { position: absolute; inset: 0; z-index
         linear-gradient(0deg, var(--bg) 0%, transparent 28%);
 }
 
-/* the small season tag in the kicker */
-.sx-tag {
-    display: inline-block; margin-right: 0.7rem; padding: 0.18rem 0.65rem; border-radius: 999px;
-    border: 1px solid rgba(var(--sx-glow), 0.55); color: var(--sx-a);
-    background: rgba(var(--sx-glow), 0.12); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72em;
-}
-
 /* ---------- scroll meter (right edge) ---------- */
 .sx-meter {
     position: fixed; right: 14px; top: 22vh; height: 56vh; width: 4px; z-index: 40;

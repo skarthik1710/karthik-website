@@ -2,7 +2,6 @@
  *
  * Reads <html data-season="spring|summer|monsoon|winter"> (same switch as seasons.js) and
  *   1. draws a full-bleed hero scene inside .page-hero (SVG, layered, parallax on scroll)
- *   2. prefixes the kicker with the season name
  *   3. adds a scroll meter on the right edge (vine / sun / rain gauge / frost)
  *   4. reveals section headings and cards as they enter the viewport
  *   5. season extras: cursor spotlight (summer), lightning (monsoon), twinkling stars (winter)
@@ -23,7 +22,6 @@
     function r(a, b) { return a + rnd() * (b - a); }
     function f(n) { return Math.round(n * 10) / 10; }
 
-    var LABEL = { spring: 'Spring', summer: 'Summer', monsoon: 'Monsoon', winter: 'Winter' };
 
     /* ---------------- scene builders: each returns inner SVG markup ---------------- */
     var W = 1600, H = 700;
@@ -149,13 +147,6 @@
                 '<div class="sx-glow"></div><div class="sx-scrim"></div>' +
                 (season === 'monsoon' ? '<div class="sx-flash"></div>' : '');
             hero.insertBefore(box, hero.firstChild);
-            var kicker = hero.querySelector('.kicker');
-            if (kicker && !kicker.querySelector('.sx-tag')) {
-                var tag = document.createElement('span');
-                tag.className = 'sx-tag';
-                tag.textContent = LABEL[season];
-                kicker.insertBefore(tag, kicker.firstChild);
-            }
         }
 
         var meter = document.createElement('div');
