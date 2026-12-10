@@ -1,6 +1,6 @@
 /* weather.js: one shared weather layer for the whole site.
  *
- * Five seasons drift through a fixed WebGL layer: blossom (spring), sun (summer), rain (monsoon),
+ * Five seasons drift through a fixed WebGL layer: fresh green leaves (spring), sun (summer), rain (monsoon),
  * autumn leaves, snow (winter). Particles are simulated statelessly in the vertex shader (seed + time),
  * with real 3D rotation and perspective, so there is no per-frame CPU work per particle.
  *
@@ -17,8 +17,8 @@
 
     var START = { '/experience.html': 0, '/projects.html': 1, '/playbook.html': 2, '/newsletter.html': 4 };
     var start = START[location.pathname] || 0;
-    var TINT = [[243, 198, 216], [255, 214, 138], [155, 180, 207], [232, 160, 90], [201, 217, 242]];   // spring, summer, monsoon, autumn, winter
-    var MAXC = [110, 0, 520, 75, 300];                                                                  // particle budget per season (summer is a light pass)
+    var TINT = [[198, 224, 178], [255, 214, 138], [155, 180, 207], [232, 160, 90], [201, 217, 242]];   // spring, summer, monsoon, autumn, winter
+    var MAXC = [75, 0, 190, 75, 300];                                                                  // particle budget per season (summer is a light pass)
 
     var READ = location.pathname === '/playbook.html' ? 0.55 : 1;          // long reading page: lighter weather
     var tint = document.createElement('div'); tint.className = 'wx-tint'; tint.setAttribute('aria-hidden', 'true');
@@ -36,9 +36,9 @@
         ' if(uType<0.5){ float size=mix(6.,14.,d); float v=mix(22.,54.,d)*(0.7+0.6*s.w); float y=mod(s.y*span+t*v+uScroll*0.18*d,span)-100.;\n' +
         '   float x=mod(s.x*(W+300.)+t*mix(6.,20.,d)+sin(t*(0.5+s.w)+s.x*20.)*mix(18.,56.,d),W+300.)-150.; center=vec2(x,y);\n' +
         '   float a1=t*(0.6+s.w)+s.x*TAU, a2=t*(1.1+s.z)+s.y*TAU; vec3 p=rotZ(a1)*rotX(a2)*vec3(aCorner*size,0.); local=p.xy; shade=0.5+0.5*abs(cos(a2));\n' +
-        ' } else if(uType<2.5 && uType>1.5){ float size=mix(7.,13.,d); float v=mix(520.,1100.,d)*(0.85+0.3*s.w); float y=mod(s.y*span+t*v+uScroll*0.3*d,span)-100.;\n' +
-        '   float x=mod(s.x*(W+500.)+0.2*y,W+500.)-250.; center=vec2(x,y); vec2 dir=normalize(vec2(0.2,1.)); vec2 perp=vec2(dir.y,-dir.x);\n' +
-        '   float L=mix(16.,46.,d), w=mix(0.8,1.7,d); local=perp*aCorner.x*w+dir*aCorner.y*L*0.5;\n' +
+        ' } else if(uType<2.5 && uType>1.5){ float size=mix(7.,13.,d); float v=mix(150.,290.,d)*(0.85+0.3*s.w); float y=mod(s.y*span+t*v+uScroll*0.12*d,span)-100.;\n' +
+        '   float x=mod(s.x*(W+500.)+0.08*y+sin(t*0.25+s.x*30.)*8.,W+500.)-250.; center=vec2(x,y); vec2 dir=normalize(vec2(0.08,1.)); vec2 perp=vec2(dir.y,-dir.x);\n' +
+        '   float L=mix(11.,28.,d), w=mix(0.9,1.8,d); local=perp*aCorner.x*w+dir*aCorner.y*L*0.5;\n' +
         ' } else if(uType>2.5 && uType<3.5){ float size=mix(10.,22.,d); float v=mix(30.,74.,d)*(0.7+0.6*s.w); float y=mod(s.y*span+t*v+uScroll*0.2*d,span)-100.;\n' +
         '   float x=mod(s.x*(W+300.)+t*mix(10.,34.,d)+sin(t*(0.4+s.w)+s.x*17.)*mix(24.,70.,d),W+300.)-150.; center=vec2(x,y);\n' +
         '   float a1=t*(0.5+s.w)+s.x*TAU, a2=t*(0.9+s.z)+s.y*TAU; vec3 p=rotZ(a1)*rotX(a2)*vec3(aCorner*size,0.); local=p.xy; shade=0.5+0.5*abs(cos(a2));\n' +
@@ -48,7 +48,7 @@
     var FS = '#version 300 es\nprecision highp float;\nin vec2 vUV; in float vShade; in vec4 vSeed; uniform float uType, uA; out vec4 o;\n' +
         'void main(){ vec2 u=vUV; float a=0.; vec3 c=vec3(0.);\n' +
         ' if(uType<0.5){ vec2 p=vec2(u.x*0.9,u.y); float r=length(p*vec2(1.,0.78)); float body=smoothstep(1.,0.8,r); float cut=1.-smoothstep(0.32,0.1,length(p-vec2(0.,0.98)));\n' +
-        '   a=body*cut; c=mix(vec3(0.91,0.42,0.60),vec3(1.,0.84,0.89),smoothstep(-0.8,0.9,u.y)); c*=(0.72+0.28*vShade); a*=0.8*uA*(0.55+0.45*(1.-vSeed.z*0.5)); }\n' +
+        '   a=body*cut; c=mix(vec3(0.30,0.52,0.27),vec3(0.80,0.90,0.60),smoothstep(-0.8,0.9,u.y)); c*=(0.72+0.28*vShade); a*=0.8*uA*(0.55+0.45*(1.-vSeed.z*0.5)); }\n' +
         ' else if(uType<2.5 && uType>1.5){ a=(1.-abs(u.x))*smoothstep(-1.,1.,u.y)*0.9; c=vec3(0.33,0.47,0.64); a*=uA*(0.22+0.5*vSeed.z); }\n' +
         ' else if(uType>2.5 && uType<3.5){ float y=u.y; float hw=0.52*(1.-pow(abs(y),1.7)); a=smoothstep(hw,hw-0.07,abs(u.x))*step(abs(y),1.); float k=fract(vSeed.w*7.);\n' +
         '   vec3 c1=vec3(0.76,0.33,0.12),c2=vec3(0.87,0.60,0.14),c3=vec3(0.58,0.21,0.09); c=k<0.4?c1:(k<0.75?c2:c3); c*=(0.62+0.38*vShade); float rib=smoothstep(0.06,0.,abs(u.x)); c=mix(c,c*0.55,rib*0.7); a*=0.85*uA; }\n' +
@@ -113,7 +113,7 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(ac); gl.vertexAttribPointer(ac, 2, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(ac, 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, seeds); gl.enableVertexAttribArray(as); gl.vertexAttribPointer(as, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(as, 1);
         gl.uniform2f(U.uR, W, H); gl.uniform1f(U.uT, t); gl.uniform1f(U.uScroll, y);
-        var typeFor = [0, -1, 2, 3, 4];                         // spring=petal, monsoon=rain, autumn=leaf, winter=snow
+        var typeFor = [0, -1, 2, 3, 4];                         // spring=green leaf, monsoon=rain, autumn=leaf, winter=snow
         for (var i = 0; i < 5; i++) {
             if (typeFor[i] < 0 || w[i] < 0.02) continue;
             var n = Math.min(NS, Math.floor(MAXC[i] * areaK * Math.min(1, w[i] * 1.4)));
