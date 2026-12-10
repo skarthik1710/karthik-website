@@ -376,6 +376,8 @@ a { color: inherit; }
   min-width: 0;
 }
 .mini-honor.bronze { border-left-color: var(--marigold); }
+.mini-honor.silver { border-left-color: #8A93A3; grid-column: 1 / -1; }
+.mini-honor.silver .mini-honor-yr { color: #5F6878; }
 .mini-honor-yr {
   display: block;
   font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600;
@@ -703,6 +705,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 <link rel="stylesheet" href="/fx.css?v=20261126"/>
 <link rel="stylesheet" href="/type-system.css?v=20261210b"/>
 <link rel="stylesheet" href="/home-seasons.css?v=20261210a"/>
+<link rel="stylesheet" href="/home-close.css?v=20261210a"/>
 <link rel="stylesheet" href="/home-opening.css?v=20261210c"/>
 <link rel="stylesheet" href="/weather.css?v=20261210b"/>
 <script src="/weather.js?v=20261210c" defer></script>
@@ -747,6 +750,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       <div class="hero-actions">
         <a href="#lead" class="btn btn-solid">See the work I own ↓</a>
         <a href="#origin" class="btn btn-ghost">2007 → Now trajectory ↓</a>
+        <a href="/resume/Karthikeyan-Selvam-Resume.pdf" class="hero-resume" download>Résumé (PDF) <i aria-hidden="true">↓</i></a>
       </div>
 
       <div class="hero-metrics">
@@ -798,7 +802,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
           <li>Executive Advisory &amp; Pre-sales</li>
           <li>Enterprise AI Platforms</li>
           <li>AI Governance &amp; Risk</li>
-          <li>Claude &amp; Anthropic</li>
+          <li>Claude (Anthropic)</li>
           <li>Microsoft Copilot Ecosystem</li>
           <li>Google Gemini Enterprise</li>
           <li>Large-Scale Program Delivery</li>
@@ -808,7 +812,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       </div>
 
       <div>
-        <div class="cred-col-label">Certified across 7 platforms <span>13 verified · 2 awards</span></div>
+        <div class="cred-col-label">Certified across 7 platforms <span>13 verified · 3 awards</span></div>
         <div class="cert-table">
           <div class="cert-cell featured" title="Anthropic: Claude Certified Associate — Foundations (CCAO-F)">
             <span class="mono-mark" style="background:#D97757; color:#fff;">A</span>
@@ -853,6 +857,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
             <span class="mini-honor-yr">2024 · Bronze (Team Award)</span>
             <strong>Atos Copilot Challenge</strong>
             <small>Atos Global / North America</small>
+          </div>
+          <div class="mini-honor silver">
+            <span class="mini-honor-yr">2021 · Silver accolade</span>
+            <strong>Working chatbot delivered in 24 hours</strong>
+            <small>Atos</small>
           </div>
         </div>
       </div>
@@ -967,7 +976,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       </div>
       <div class="frame-counter" id="frame-counter" aria-live="polite">
         2007
-        <small id="frame-sub">CHAPTER 01 / 07</small>
+        <small id="frame-sub">CHAPTER 01 / 08</small>
       </div>
     </div>
 
@@ -976,11 +985,12 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
         <div class="rail" role="tablist" aria-label="Career chapters">
           <button class="rail-node" role="tab" id="t-2007" aria-controls="p-2007" aria-selected="true" data-yr="2007" data-idx="01" data-col="#1E54D6"><b>2007</b><span>TCS · Origin</span></button>
           <button class="rail-node" role="tab" id="t-2011" aria-controls="p-2011" aria-selected="false" tabindex="-1" data-yr="2011" data-idx="02" data-col="#3B49C8"><b>2011</b><span>HP · Finance</span></button>
-          <button class="rail-node" role="tab" id="t-2017" aria-controls="p-2017" aria-selected="false" tabindex="-1" data-yr="2017" data-idx="03" data-col="#0C8C66"><b>2017</b><span>Atos · Automation</span></button>
-          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="04" data-col="#0E7490"><b>2023</b><span>Utility · IT Ops</span></button>
-          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="05" data-col="#1E54D6"><b>2024</b><span>Microsoft · AI</span></button>
-          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="06" data-col="#E09112"><b>2025</b><span>Healthcare</span></button>
-          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="07" data-col="#E24A28"><b>Now</b><span>Practice Head</span></button>
+          <button class="rail-node" role="tab" id="t-2015" aria-controls="p-2015" aria-selected="false" tabindex="-1" data-yr="2015" data-idx="03" data-col="#B8472A"><b>2015</b><span>Atos · Finance</span></button>
+          <button class="rail-node" role="tab" id="t-2017" aria-controls="p-2017" aria-selected="false" tabindex="-1" data-yr="2017" data-idx="04" data-col="#0C8C66"><b>2017</b><span>Atos · Automation</span></button>
+          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="05" data-col="#0E7490"><b>2023</b><span>Utility · IT Ops</span></button>
+          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="06" data-col="#1E54D6"><b>2024</b><span>Microsoft · AI</span></button>
+          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="07" data-col="#E09112"><b>2025</b><span>Healthcare</span></button>
+          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="08" data-col="#E24A28"><b>Now</b><span>Practice Head</span></button>
         </div>
         <div class="rail-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> or pick a year</div>
       </div>
@@ -1008,14 +1018,21 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
         <article class="chapter" role="tabpanel" id="p-2011" aria-labelledby="t-2011" hidden>
           <div class="m-year">2011 · HEWLETT-PACKARD</div>
           <h3>Learning how an enterprise reads its own numbers.</h3>
-          <p>Financial Analyst / Assistant Manager in Corporate Finance — supporting automation alongside P&amp;L and data-warehouse reporting, functional design, and change controls. It taught me how finance leaders think before I ever built AI business cases for them.</p>
+          <p>Assistant Manager in Corporate Finance (Dec 2011 – Mar 2015) — supporting automation alongside P&amp;L and data-warehouse reporting, functional design, and change controls. It taught me how finance leaders think before I ever built AI business cases for them.</p>
           <div class="chapter-fact"><span>Corporate Finance &amp; Reporting</span><span>Process discipline &amp; change control</span></div>
         </article>
 
+        <article class="chapter" role="tabpanel" id="p-2015" aria-labelledby="t-2015" hidden>
+          <div class="m-year">2015 · ATOS — ASSISTANT MANAGER, FINANCE AUTOMATIONS</div>
+          <h3>Where finance automation began at Atos.</h3>
+          <p>Joined Atos as Assistant Manager in Group Finance shared services, supporting and driving finance automation alongside FP&amp;A, month-end close, provisions and WIP, and key-account reporting for UK financial-services accounts. That groundwork is what made it possible to scale RPA across HR, Finance, and Procurement.</p>
+          <div class="chapter-fact"><span>Assistant Manager · Mar 2015 – Mar 2017</span><span>Group Finance shared services</span></div>
+        </article>
+
         <article class="chapter" role="tabpanel" id="p-2017" aria-labelledby="t-2017" hidden>
-          <div class="m-year">2017 · ATOS — AUTOMATION LEAD → SENIOR MANAGER</div>
+          <div class="m-year">2017 · ATOS — MANAGER → SENIOR MANAGER, RPA COE</div>
           <h3>Scaling automation across 16 business units.</h3>
-          <p>Delivered 50+ software automations across HR, Finance, and Procurement — leading consultants, analysts, and developers — before growing into Senior Manager overseeing a 140+ automation Group portfolio across 16 business units.</p>
+          <p>As Manager of the RPA Centre of Excellence I delivered 50+ software automations across HR, Finance, and Procurement — leading consultants, analysts, and developers — before growing into Senior Manager in 2020, overseeing a 140+ automation Group portfolio across 16 business units.</p>
           <div class="chapter-fact"><span>50+ → 140+ automations</span><span>16 business units</span></div>
         </article>
 
@@ -1059,7 +1076,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 <!-- ── DIRECT LINE (ONLY LINKEDIN & EMAIL ON PAGE) ── -->
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
-    <div>
+    <div class="contact-main">
       <div class="contact-eyebrow">Direct line</div>
       <h2>Let's talk.</h2>
       <p class="contact-sub">
@@ -1071,10 +1088,20 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       </div>
     </div>
 
-    <dl class="contact-right">
-      <dt>Want a quick Q&amp;A first?</dt>
-      <dd><b>Skipper</b> sits at the bottom-right on every page — my own AI assistant trained strictly on my documented experience.</dd>
-    </dl>
+    <div class="contact-side">
+      <div class="contact-card">
+        <span class="cc-k">Take the résumé</span>
+        <p>PDF or Word, kept in step with the Experience page.</p>
+        <div class="cc-actions">
+          <a href="/resume/Karthikeyan-Selvam-Resume.pdf" class="btn btn-solid btn-sm" download>Download PDF</a>
+          <a href="/resume/Karthikeyan-Selvam-Resume.docx" class="btn btn-ghost btn-sm" download>Word version</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="cc-k">Want a quick Q&amp;A first?</span>
+        <p><b>Skipper</b> sits at the bottom-right on every page — my own AI assistant trained strictly on my documented experience.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1130,14 +1157,16 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 <div id="fab-nudge" role="button" tabindex="0">Have a quick question? <b>Ask Skipper</b> — he has the full brief.</div>
 
 <footer>
-  <div class="foot-inner">
-    <p>© 2026 Karthikeyan Selvam — Enterprise AI &amp; Automation Leader</p>
-    <div class="foot-links">
+  <div class="foot-inner foot-grid">
+    <div class="foot-id"><b>Karthikeyan Selvam</b><span>Enterprise AI &amp; Automation Leader</span></div>
+    <nav class="foot-links" aria-label="Footer">
       <a href="/experience.html">Experience</a>
       <a href="/projects.html">Projects</a>
       <a href="/playbook.html">Playbook</a>
       <a href="/newsletter.html">Newsletter</a>
-    </div>
+      <a href="https://www.linkedin.com/in/skarthik1710/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <div class="foot-end"><a href="#top">Back to top ↑</a><span>© 2026 Karthikeyan Selvam</span></div>
   </div>
 </footer>
 
@@ -1162,7 +1191,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       });
       var col = tabs[i].getAttribute('data-col');
       if (story && col) story.style.setProperty('--ch-col', col);
-      if (counter) counter.innerHTML = tabs[i].getAttribute('data-yr') + '<small id="frame-sub">CHAPTER ' + tabs[i].getAttribute('data-idx') + ' / 07</small>';
+      if (counter) counter.innerHTML = tabs[i].getAttribute('data-yr') + '<small id="frame-sub">CHAPTER ' + tabs[i].getAttribute('data-idx') + ' / 08</small>';
       if (focus) tabs[i].focus();
     }
     tabs.forEach(function (t, i) {
