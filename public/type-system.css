@@ -1,0 +1,78 @@
+/* type-system.css: one typographic voice for the whole site.
+ *
+ * From the award-portfolio survey: display type is 5-15x the body size, set tight (line-height
+ * at or under 1.0) and condensed, with tiny uppercase mono labels beside it and little in between.
+ * Display = Bricolage Grotesque (variable: width + weight + optical size), body = the page's own
+ * text face, labels = mono. Loaded last so it wins over each page's inline styles.
+ */
+html:root {
+    --font-display: 'Bricolage Grotesque', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ts-display: clamp(3rem, 7.2vw, 6.2rem);       /* page and homepage hero headline */
+    --ts-title: clamp(2.1rem, 4.6vw, 3.7rem);        /* section titles */
+    --ts-label: 0.7rem;                               /* mono micro-labels */
+}
+
+/* ---- display headlines: big, condensed, tight ---- */
+html body .page-hero h1,
+html body .hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--ts-display);
+    font-weight: 800; font-stretch: 88%;
+    line-height: 0.96; letter-spacing: -0.018em;
+    max-width: 14em; text-wrap: balance;
+}
+html body .hero h1 { max-width: 12.5em; }
+
+/* ---- section titles ---- */
+html body .sec-title,
+html body .pgrid-wrap h2,
+html body .pb-glance-h,
+html body .gate-head h2,
+html body .books-head h2,
+html body .work-ledger-sec h2,
+html body .studio-dark h2,
+html body .story h2,
+html body .contact h2,
+html body .spec-band h2 {
+    font-family: var(--font-display);
+    font-size: var(--ts-title);
+    font-weight: 800; font-stretch: 90%;
+    line-height: 1.0; letter-spacing: -0.02em; text-wrap: balance;
+}
+
+/* ---- micro-labels: small, mono, uppercase, wide ---- */
+html body .kicker,
+html body .section-eyebrow,
+html body .spec-label,
+html body .sec-idx,
+html body .gate-k,
+html body .pb-meta,
+html body .book-top,
+html body .ph-stat span {
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+    font-size: var(--ts-label);
+    font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+}
+html body .kicker, html body .section-eyebrow { font-size: 0.74rem; }
+
+/* ---- big numbers get the display face too ---- */
+html body .ph-stat b,
+html body .num-cell .n,
+html body .scope-val b {
+    font-family: var(--font-display); font-stretch: 90%; font-weight: 800; letter-spacing: -0.02em;
+}
+
+/* ---- reading text: calmer, a touch larger, comfortable measure ---- */
+html body .page-hero p,
+html body .hero-sub {
+    font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.6; max-width: 38em;
+}
+
+@media (max-width: 760px) {
+    html:root { --ts-display: clamp(2.5rem, 12.5vw, 3.6rem); --ts-title: clamp(1.9rem, 8vw, 2.6rem); }
+    html body .page-hero h1, html body .hero h1 { line-height: 0.98; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html body .page-hero h1, html body .hero h1 { font-variation-settings: 'opsz' 96; }
+}

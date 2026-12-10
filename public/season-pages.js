@@ -158,8 +158,13 @@
                     Array.prototype.slice.call(node.childNodes).forEach(function (c) {
                         if (c.nodeType === 3) {
                             var frag = document.createDocumentFragment();
-                            c.textContent.split(/(\s+)/).forEach(function (part) {
+                            var prevEl = c.previousSibling && c.previousSibling.nodeType === 1 ? c.previousSibling : null;
+                            c.textContent.split(/(\s+)/).forEach(function (part, pi) {
                                 if (!part) return;
+                                if (pi === 0 && prevEl && !/^\s/.test(c.textContent) && /^[,.;:!?)\u2019\u201d]/.test(part)) {   // keep punctuation glued to the word before it
+                                    var lw = prevEl.querySelectorAll('.sx-wi'); lw = lw[lw.length - 1];
+                                    if (lw) { lw.textContent += part; return; }
+                                }
                                 if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
                                 var w = document.createElement('span'), wi = document.createElement('span');
                                 w.className = 'sx-w'; wi.className = 'sx-wi'; wi.style.setProperty('--i', n++);

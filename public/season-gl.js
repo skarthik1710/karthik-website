@@ -191,7 +191,7 @@
         if (reduce) { draw(t0 + 6000); }
         window.addEventListener('resize', function () { size(); if (reduce) draw(t0 + 6000); });
         if ('ResizeObserver' in window) {                      // the hero grows once fonts and content settle
-            new ResizeObserver(function () { size(); if (reduce || !raf) draw(performance.now()); }).observe(hero);
+            new ResizeObserver(function () { size(); draw(performance.now()); }).observe(hero);   // redraw in the same task so a resize never shows a blank frame
         }
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: 0 }).observe(hero);
