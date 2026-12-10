@@ -220,7 +220,7 @@ def run_reviewer(client, model, reviewer_key, item, today, retries=3):
             return review
         except Exception as e:  # network / quota / model errors
             last_err = str(e)
-            if "429" in last_err or "RESOURCE_EXHAUSTED" in last_err:
+            if any(k in last_err for k in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "INTERNAL", "overloaded")):
                 time.sleep(30 * (attempt + 1))
                 continue
             break

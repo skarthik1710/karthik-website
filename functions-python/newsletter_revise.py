@@ -140,7 +140,7 @@ def revise_item(client, model, kind, rec, note, overall_note, today, retries=3):
             last = e
         except Exception as e:       # quota / transient API errors
             last = e
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+            if any(k in str(e) for k in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "INTERNAL", "overloaded")):
                 time.sleep(20 * (attempt + 1))
             else:
                 break
