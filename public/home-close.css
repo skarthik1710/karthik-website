@@ -2,10 +2,6 @@
    and a fuller footer. */
 
 /* hero: a quiet résumé link beside the two buttons */
-.hero-resume { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--vermilion); padding: 0.2rem 0; margin-left: 0.4rem; white-space: nowrap; }
-.hero-resume:hover { color: var(--vermilion); }
-.hero-resume i { font-style: normal; display: inline-block; transition: transform 0.2s; }
-.hero-resume:hover i { transform: translateY(2px); }
 
 /* story: tighter bottom so the band doesn't trail off */
 html body .story { padding-bottom: 3.6rem; }
