@@ -208,7 +208,7 @@ def _hyperlink(p, url, text, color=LINK_HEX):
 
 def _heading(doc, text):
     p = doc.add_paragraph()
-    _spacing(p, before=7, after=3)
+    _spacing(p, before=5.5, after=2.5)
     _run(p, text.upper(), bold=True, size=10.5, color=ACCENT)
     _bottom_border(p)
     p.paragraph_format.keep_with_next = True
@@ -296,14 +296,14 @@ def build_docx(d, path, phone=None, brand_img=None):
     for i, e in enumerate(d["experience"]):
         if e.get("company_header"):
             cp = doc.add_paragraph()
-            _spacing(cp, before=4 if i else 1, after=1)
+            _spacing(cp, before=3.5 if i else 1, after=1)
             cp.paragraph_format.tab_stops.add_tab_stop(text_w, WD_TAB_ALIGNMENT.RIGHT)
             cp.paragraph_format.keep_with_next = True
             _run(cp, e["company_header"], bold=True, size=10.5, color=ACCENT)
             if e.get("company_period"):
                 _run(cp, "\t" + e["company_period"], bold=True, color=MUTED, size=9.5)
         p = doc.add_paragraph()
-        _spacing(p, before=1 if e.get("company_header") else (4 if i else 1), after=0)
+        _spacing(p, before=1 if e.get("company_header") else (3.5 if i else 1), after=0)
         p.paragraph_format.tab_stops.add_tab_stop(text_w, WD_TAB_ALIGNMENT.RIGHT)
         p.paragraph_format.keep_with_next = True
         _run(p, e["title"], bold=True)
@@ -382,15 +382,15 @@ h1 {{ font-size: 20pt; margin: 0; line-height: 1.15; color: #1E242B; }}
 .ct .sep {{ color: #52606D; padding: 0 6pt; }}
 .ct .loc {{ color: #1E242B; }}
 .ct {{ margin: 0 0 3pt; }}
-h2 {{ color: #{ACCENT_HEX}; font-size: 10.5pt; text-transform: uppercase; margin: 7pt 0 3pt; padding-bottom: 1pt; border-bottom: 0.75pt solid #{ACCENT_HEX}; break-after: avoid; }}
-p {{ margin: 0 0 1pt; line-height: 1.22; }}
+h2 {{ color: #{ACCENT_HEX}; font-size: 10.5pt; text-transform: uppercase; margin: 5.5pt 0 2.5pt; padding-bottom: 1pt; border-bottom: 0.75pt solid #{ACCENT_HEX}; break-after: avoid; }}
+p {{ margin: 0 0 1pt; line-height: 1.2; }}
 ul {{ margin: 0; padding-left: 0.18in; }}
-li {{ margin: 0 0 1pt; line-height: 1.22; }}
-.ch {{ display: flex; justify-content: space-between; margin: 4pt 0 1pt; break-after: avoid; }}
+li {{ margin: 0 0 1pt; line-height: 1.2; }}
+.ch {{ display: flex; justify-content: space-between; margin: 3.5pt 0 1pt; break-after: avoid; }}
 .ch:first-of-type {{ margin-top: 1pt; }}
 .ch b {{ color: #{ACCENT_HEX}; font-size: 10.5pt; }}
 .ch span {{ color: #52606D; font-size: 9.5pt; font-weight: 700; }}
-.job {{ margin-top: 4pt; }}
+.job {{ margin-top: 3.5pt; }}
 .job:first-of-type, .job.after-ch {{ margin-top: 1pt; }}
 .jh {{ display: flex; justify-content: space-between; break-after: avoid; }}
 .jh span, .org {{ color: #52606D; }}
