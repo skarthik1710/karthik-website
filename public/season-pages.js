@@ -130,7 +130,7 @@
             '<g class="sx-l" data-d="0.04">' + stars + '</g>' + aur +
             '<g class="sx-l" data-d="0.16">' + peaks('#16203a', 520, 150, 80, 0) + '</g>' +
             '<g class="sx-l" data-d="0.30">' + peaks('#0f1830', 600, 110, 70, 400) + '</g>' +
-            '<g class="sx-l" data-d="0.46">' + pines + '<rect x="0" y="684" width="' + W + '" height="30" fill="#e8f1ff" opacity="0.9"/></g>';
+            '<g class="sx-l" data-d="0.46">' + pines + '<rect x="0" y="684" width="' + W + '" height="30" fill="#e8f1ff" opacity="0.3"/></g>';
     }
 
     var SCENES = { spring: scene_spring, summer: scene_summer, monsoon: scene_monsoon, winter: scene_winter };
@@ -147,6 +147,33 @@
                 '<div class="sx-glow"></div><div class="sx-scrim"></div>' +
                 (season === 'monsoon' ? '<div class="sx-flash"></div>' : '');
             hero.insertBefore(box, hero.firstChild);
+        }
+
+        // masked word reveal on the hero headline, then a staggered rise for the rest of the hero text
+        if (hero && !reduce) {
+            var h1 = hero.querySelector('h1');
+            if (h1 && !h1.querySelector('.sx-w')) {
+                var n = 0;
+                (function split(node) {
+                    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+                        if (c.nodeType === 3) {
+                            var frag = document.createDocumentFragment();
+                            c.textContent.split(/(\s+)/).forEach(function (part) {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                                var w = document.createElement('span'), wi = document.createElement('span');
+                                w.className = 'sx-w'; wi.className = 'sx-wi'; wi.style.setProperty('--i', n++);
+                                wi.textContent = part; w.appendChild(wi); frag.appendChild(w);
+                            });
+                            node.replaceChild(frag, c);
+                        } else if (c.nodeType === 1) split(c);
+                    });
+                })(h1);
+                h1.classList.add('sx-split');
+            }
+            Array.prototype.slice.call(hero.querySelectorAll('.kicker, p, .pb-meta, .resume-dl, .subscribe-form, .ph-side')).forEach(function (el, i) {
+                el.classList.add('sx-rise'); el.style.setProperty('--r', i);
+            });
         }
 
         var meter = document.createElement('div');
