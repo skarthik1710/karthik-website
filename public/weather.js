@@ -60,7 +60,7 @@
         ' float rays=pow(0.5+0.5*sin(ang*9.+uT*0.12),3.)*pow(0.5+0.5*sin(ang*5.-uT*0.07),2.)*exp(-r*1.4);\n' +
         ' float glow=exp(-r*3.2)*0.9+exp(-r*9.)*0.8; vec3 col=vec3(1.,0.80,0.42)*(glow*0.55+rays*0.45);\n' +
         ' vec2 g=uv*vec2(asp,1.)*11.+vec2(uT*0.5,-uT*0.35); float mote=smoothstep(0.1,0.,length(fract(g)-0.5))*step(0.82,h(floor(g))); col+=vec3(1.,0.86,0.55)*mote*0.5;\n' +
-        ' float a=clamp(max(col.r,max(col.g,col.b)),0.,1.)*uA; o=vec4(col*uA*0.8,a*0.55); }';
+        ' float a=clamp(max(col.r,max(col.g,col.b)),0.,1.)*uA; o=vec4(col*uA*0.42,a*0.3); }';
 
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (window.console) console.warn('weather:', gl.getShaderInfoLog(s)); return null; } return s; }
     function prog(v, f) { var a = sh(gl.VERTEX_SHADER, v), b = sh(gl.FRAGMENT_SHADER, f); if (!a || !b) return null; var p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; }

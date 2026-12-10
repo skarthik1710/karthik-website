@@ -12,6 +12,14 @@ html[data-calm="spring"] {
     --tone: #3E6B3A; --tone-faint: rgba(62, 107, 58, 0.10);   /* the season's one earthy accent: moss */
 }
 
+html[data-calm="summer"] {
+    --bg: #F4EEE0; --surface: #FCF9F1; --surface-2: #EEE6D2;
+    --line: #DDD3BB; --line-strong: #C8BB9B;
+    --text: #2B2214; --muted: #5A4E37; --dim: #857960;
+    --accent: #B8472A; --accent-dim: rgba(184, 71, 42, 0.35); --accent-faint: rgba(184, 71, 42, 0.08);
+    --tone: #94650F; --tone-faint: rgba(148, 101, 15, 0.12);     /* summer: ochre */
+}
+
 /* paper grain, very faint */
 html[data-calm] body { background: var(--bg); color: var(--text); position: relative; }
 html[data-calm] body::before {

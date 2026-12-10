@@ -24,7 +24,7 @@
         });
     })(h1);
     h1.classList.add('calm-split');
-    Array.prototype.slice.call(hero.querySelectorAll('.kicker, .calm-hero-text > p, .resume-dl, .calm-photo')).forEach(function (el, i) {
+    Array.prototype.slice.call(hero.querySelectorAll('.kicker, .page-hero p, .resume-dl, .calm-photo, .ph-side')).forEach(function (el, i) {
         el.classList.add('calm-rise'); el.style.setProperty('--r', i);
     });
 })();
