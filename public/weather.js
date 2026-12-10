@@ -25,7 +25,7 @@
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wx-toggle';
     btn.innerHTML = '<i></i><span>Weather</span>';
     btn.setAttribute('aria-pressed', String(!off)); btn.title = 'Turn the seasonal weather on or off';
-    document.body.appendChild(tint); document.body.appendChild(btn);
+    document.body.appendChild(tint);   // no visible toggle: the layer is part of the design (still off under reduced motion)
 
     var cv = document.createElement('canvas'); cv.className = 'wx-canvas'; cv.setAttribute('aria-hidden', 'true');
     var gl = null, ready = false;
