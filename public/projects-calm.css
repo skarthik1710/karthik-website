@@ -1,0 +1,109 @@
+/* projects-calm.css: the Projects page on summer paper. Replaces the dark ember glow with ink lines,
+ * flat cards and one ochre accent. Pairs with calm.css (tokens, hero arrival) and weather.js. */
+
+html[data-calm="summer"] body { background: var(--bg); }
+html[data-calm="summer"] .nav, html[data-calm="summer"] .page-hero, html[data-calm="summer"] .ps, html[data-calm="summer"] .proj-main,
+html[data-calm="summer"] .practice, html[data-calm="summer"] footer { position: relative; z-index: 1; }
+html[data-calm="summer"] .nav { position: sticky; background: rgba(244, 238, 224, 0.92); }
+
+/* chat + buttons that carry dark glyphs on the old orange */
+html[data-calm] .chat-input-row button { color: #FFFDF9; }
+html[data-calm] .chat-input-row button:hover:not(:disabled) { background: #A33C21; }
+html[data-calm] #chat-fab .ic-close { stroke: #FFFDF9; }
+html[data-calm] #chat-fab:hover { background: #A33C21; }
+html[data-calm] #chat-fab, html[data-calm] #fab-caption { box-shadow: 0 6px 18px rgba(43, 34, 20, 0.25); }
+html[data-calm] #chat-pop .chat-panel { box-shadow: 0 24px 60px rgba(43, 34, 20, 0.28); }
+
+/* ---- hero stats and reading card ---- */
+html[data-calm] .ph-stat { background: var(--surface); backdrop-filter: none; border-radius: 4px; border-color: var(--line); }
+html[data-calm] .ph-stat b { background: none; -webkit-text-fill-color: var(--text); color: var(--text); }
+html[data-calm] details.read-card { background: var(--surface); backdrop-filter: none; border-radius: 4px; }
+html[data-calm] .arch-dot { box-shadow: none; background: var(--tone); }
+html[data-calm] .proj-main .kicker, html[data-calm] .pgrid-wrap .kicker { color: var(--tone); }
+
+/* ---- project cards: flat paper, ochre on hover ---- */
+html[data-calm] .pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+html[data-calm] .pcard::before { background: var(--tone); opacity: 0; }
+html[data-calm] .pcard:hover, html[data-calm] .pcard:focus-visible { border-color: var(--tone); box-shadow: 0 14px 28px -20px rgba(43, 34, 20, 0.5); transform: translateY(-2px); }
+html[data-calm] .pcard:hover::before, html[data-calm] .pcard:focus-visible::before { opacity: 1; }
+html[data-calm] .pc-glyph i { background: var(--tone); opacity: 0.55; box-shadow: none; }
+html[data-calm] .pcard:hover .pc-glyph i, html[data-calm] .pcard:focus-visible .pc-glyph i { box-shadow: none; }
+html[data-calm] .proj-chip { background: var(--tone-faint); border-color: transparent; color: var(--tone); border-radius: 3px; }
+
+/* ---- the architecture diagrams ---- */
+html[data-calm] .dg-band { fill: rgba(148, 101, 15, 0.045); stroke: var(--line-strong); }
+html[data-calm] a.dg-node:hover rect, html[data-calm] a.dg-node:focus-visible rect { fill: var(--surface-2); stroke: var(--accent); }
+html[data-calm] .dg-edge { stroke: rgba(184, 71, 42, 0.55); }
+html[data-calm] .dg-arrow { fill: #B8472A; }
+html[data-calm] .dg-badge.node text, html[data-calm] .dg-badge.hl text { fill: #FFFDF9; }
+html[data-calm] .lg-dash { border-top-color: rgba(184, 71, 42, 0.7); }
+html[data-calm] .flow-step:hover .flow-n, html[data-calm] .flow-step:focus-visible .flow-n, html[data-calm] .flow-step.hl .flow-n { color: #FFFDF9; }
+html[data-calm] .arch, html[data-calm] .scope, html[data-calm] .chat-panel { border-radius: 4px; }
+
+/* ---- detail drawer ---- */
+html[data-calm] .pdlg { box-shadow: -30px 0 80px rgba(43, 34, 20, 0.28); }
+html[data-calm] .pdlg::backdrop { background: rgba(43, 34, 20, 0.45); backdrop-filter: blur(3px); }
+html[data-calm] .band-btn { box-shadow: none; }
+html[data-calm] .band.open .band-btn { background: var(--surface-2); border-radius: 6px 6px 0 0; }
+html[data-calm] .band-body { background: var(--tone-faint); border-color: var(--accent); }
+html[data-calm] .dx-btn:hover, html[data-calm] .dx-btn:focus-visible { box-shadow: none; }
+html[data-calm] .dx-btn[aria-expanded="true"] { color: #FFFDF9; box-shadow: none; }
+html[data-calm] .dx-btn[aria-expanded="true"]::after { color: #FFFDF9; }
+
+/* ---- the pinned stack, on paper ---- */
+html[data-calm] .ps-rail, html[data-calm] .ps-no { color: var(--tone); }
+html[data-calm] .ps-count b, html[data-calm] .ps-step h3, html[data-calm] .ps-step a { color: var(--text); }
+html[data-calm] .ps-step a { border-bottom-color: var(--accent); }
+html[data-calm] .ps-step a:hover { color: var(--accent); }
+html[data-calm] .ps-bar { background: var(--line); }
+html[data-calm] .ps-bar i { background: var(--tone); }
+html[data-calm] .ps-kw li { color: var(--tone); background: var(--tone-faint); border-color: transparent; border-radius: 3px; }
+html[data-calm] .ps-slab {
+    border: 1.5px solid rgba(43, 34, 20, 0.5);
+    background:
+        repeating-linear-gradient(0deg, rgba(43, 34, 20, 0.07) 0 1px, transparent 1px 38px),
+        repeating-linear-gradient(90deg, rgba(43, 34, 20, 0.07) 0 1px, transparent 1px 38px),
+        linear-gradient(135deg, rgba(252, 249, 241, 0.88), rgba(238, 230, 210, 0.78));
+    box-shadow: none; opacity: 0.55;
+}
+html[data-calm] .ps-slab.on, html[data-calm] .ps-all .ps-slab { opacity: 1; border-color: var(--tone); box-shadow: 0 22px 30px -16px rgba(43, 34, 20, 0.45); }
+html[data-calm] .ps-slab.on { background:
+        repeating-linear-gradient(0deg, rgba(43, 34, 20, 0.07) 0 1px, transparent 1px 38px),
+        repeating-linear-gradient(90deg, rgba(43, 34, 20, 0.07) 0 1px, transparent 1px 38px),
+        linear-gradient(135deg, rgba(148, 101, 15, 0.34), rgba(148, 101, 15, 0.16)); }
+html[data-calm] .ps-chip { background: rgba(43, 34, 20, 0.10); border-color: rgba(43, 34, 20, 0.28); }
+html[data-calm] .ps-slab.on .ps-chip { background: var(--tone); border-color: var(--tone); animation: none; }
+html[data-calm] .ps-num { color: var(--text); }
+html[data-calm] .ps-base { border-color: rgba(43, 34, 20, 0.3); background: rgba(148, 101, 15, 0.05); }
+html[data-calm] .ps-base.on { border-color: var(--accent); background: rgba(184, 71, 42, 0.14); box-shadow: none; }
+html[data-calm] .ps-post { background: rgba(43, 34, 20, 0.45); box-shadow: none; }
+html[data-calm] .ps-cage.on .ps-post { background: var(--tone); box-shadow: none; opacity: 1; }
+html[data-calm] .ps-ring { border-color: rgba(43, 34, 20, 0.4); }
+html[data-calm] .ps-cage.on .ps-ring { border-color: var(--tone); box-shadow: none; }
+html[data-calm] .ps-packet { background: var(--accent); box-shadow: none; }
+
+/* ---- "How I work" band on paper ---- */
+html[data-calm] .practice { background: var(--surface-2); border-top: 1px solid var(--line); }
+html[data-calm] .practice::before { height: 2px; background: var(--tone); }
+html[data-calm] .practice { --pr-rule: var(--line); --pr-card: var(--surface); }
+html[data-calm] .practice .dark-eyebrow { color: var(--tone); }
+html[data-calm] .practice .dark-head h2, html[data-calm] .practice .rule-cell h3, html[data-calm] .practice .bench-top h3 { color: var(--text); }
+html[data-calm] .practice .rule-idx { color: var(--tone); }
+html[data-calm] .practice .rule-cell p { color: var(--muted); opacity: 1; }
+html[data-calm] .practice .bench-top span { color: var(--tone); }
+html[data-calm] .practice .gantt-phase { background: var(--surface); border-color: var(--line); border-radius: 4px; color: var(--text); }
+html[data-calm] .practice .gantt-phase:hover { background: var(--surface); }
+html[data-calm] .practice .gantt-phase.active { color: #FFFDF9; }
+html[data-calm] .practice .gantt-detail { background: var(--surface); border-color: var(--line); border-left-color: var(--gcol, var(--tone)); border-radius: 4px; }
+html[data-calm] .practice .gantt-detail-tag { color: var(--gcol, var(--tone)); }
+html[data-calm] .practice .gantt-detail p { color: var(--text); }
+
+/* ---- footer ---- */
+html[data-calm] footer { background: var(--surface-2); color: var(--muted); }
+
+/* ---- fixes found on review ---- */
+html[data-calm] .pdlg-bar { background: var(--surface-2); backdrop-filter: none; }
+html[data-calm] .pdlg-bar::after { background: var(--line-strong); }
+html[data-calm] .pdlg-nav:hover:not(:disabled), html[data-calm] .pdlg-close:hover, html[data-calm] .pdlg-nav:focus-visible, html[data-calm] .pdlg-close:focus-visible { background: var(--surface); }
+html[data-calm] .practice .gantt-phase.active { background: var(--pcol); border-color: var(--pcol); color: #FFFDF9; }
+html[data-calm] .practice .gantt-phase.active .gantt-wk, html[data-calm] .practice .gantt-phase.active .gantt-name { color: #FFFDF9; }

@@ -25,10 +25,10 @@
 .practice .bench-top span { font-family: var(--font-mono); font-size: 0.72rem; color: #ffd08a; letter-spacing: 0.12em; text-transform: uppercase; }
 .practice .gantt-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
 .practice .gantt-phase { appearance: none; text-align: left; cursor: pointer; background: var(--pr-card); border: 1.5px solid var(--pr-rule); border-top: 4px solid var(--pcol); border-radius: 8px; padding: 0.95rem 1.05rem; color: var(--text); font-family: var(--font-body); transition: transform 0.14s, background 0.16s, border-color 0.16s; }
-.practice .gantt-phase:nth-child(1) { --pcol: #E4609A; }
-.practice .gantt-phase:nth-child(2) { --pcol: #EE9A1E; }
-.practice .gantt-phase:nth-child(3) { --pcol: #2A9DA8; }
-.practice .gantt-phase:nth-child(4) { --pcol: #7B88F0; }
+.practice .gantt-phase:nth-child(1) { --pcol: #3E6B3A; }
+.practice .gantt-phase:nth-child(2) { --pcol: #94650F; }
+.practice .gantt-phase:nth-child(3) { --pcol: #3F6479; }
+.practice .gantt-phase:nth-child(4) { --pcol: #4B54A8; }
 .practice .gantt-phase:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-2px); }
 .practice .gantt-phase.active { background: var(--pcol); border-color: var(--pcol); color: #fff; }
 .practice .gantt-phase.active .gantt-wk, .practice .gantt-phase.active .gantt-name { color: #fff; }
