@@ -1,0 +1,102 @@
+/* calm.css: the quiet version of a season page. Warm paper, ink text, one earthy accent per page.
+ * No shaders, particles, glow, glass or gradient text. Real photography leads (the hero print), motion is
+ * limited to the headline arriving and one meaningful interaction per page.
+ * Season is carried by the paper tint and the accent only (html[data-calm="spring|summer|monsoon|winter"]). */
+
+html[data-calm] { color-scheme: light; }
+html[data-calm="spring"] {
+    --bg: #F2F0E6; --surface: #FBFAF4; --surface-2: #ECEDE0;
+    --line: #D8DBC9; --line-strong: #BFC6AC;
+    --text: #1C2A1E; --muted: #4F5C49; --dim: #747E6C;
+    --accent: #B8472A; --accent-dim: rgba(184, 71, 42, 0.35); --accent-faint: rgba(184, 71, 42, 0.08);
+    --tone: #3E6B3A; --tone-faint: rgba(62, 107, 58, 0.10);   /* the season's one earthy accent: moss */
+}
+
+/* paper grain, very faint */
+html[data-calm] body { background: var(--bg); color: var(--text); position: relative; }
+html[data-calm] body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .22  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+html[data-calm] .nav, html[data-calm] .page-hero, html[data-calm] .content-grid, html[data-calm] footer { position: relative; z-index: 1; }
+html[data-calm] .nav { position: sticky; background: rgba(242, 240, 230, 0.9); }
+html[data-calm] ::selection { background: var(--tone); color: #fff; }
+html[data-calm] #spark { display: none !important; }
+html[data-calm] ::-webkit-scrollbar-thumb { background: var(--line-strong); }
+
+/* ---- hero: type on paper, one real photograph ---- */
+html[data-calm] .page-hero { padding: 5rem 0 3.6rem; border-bottom: 1px solid var(--line); min-height: 0; display: block; overflow: visible; }
+.calm-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 3.4rem; align-items: end; }
+html[data-calm] .page-hero h1 { text-shadow: none; max-width: 12em; }
+html[data-calm] .page-hero h1 .accent { color: var(--tone); background: none; -webkit-text-fill-color: initial; }
+html[data-calm] .page-hero p { color: var(--muted); text-shadow: none; }
+html[data-calm] .kicker { color: var(--tone); }
+html[data-calm] .kicker::before { background: var(--tone); }
+.calm-photo { margin: 0; padding: 10px 10px 14px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 1px 0 var(--line), 0 18px 34px -18px rgba(28, 42, 30, 0.35); transform: rotate(1.4deg); max-width: 340px; justify-self: end; }
+.calm-photo .calm-frame { overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface-2); }
+.calm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform-origin: 50% 40%; animation: calmDrift 34s ease-in-out infinite alternate; }
+@keyframes calmDrift { from { transform: scale(1); } to { transform: scale(1.035); } }
+.calm-photo figcaption { margin-top: 0.7rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+
+/* ---- buttons ---- */
+html[data-calm] .btn-solid { background: var(--accent); color: #FFFDF9; border: 1px solid #962F16; box-shadow: 0 2px 0 #962F16; }
+html[data-calm] .btn-solid:hover { background: #A33C21; transform: translateY(-1px); }
+html[data-calm] .btn-ghost { border: 1px solid var(--text); color: var(--text); background: transparent; }
+html[data-calm] .btn-ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+html[data-calm] .nav-cta:hover { border-color: var(--text); background: var(--surface-2); }
+
+/* ---- section heads ---- */
+html[data-calm] .sec-idx { color: var(--tone); }
+html[data-calm] .sec-head { padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+
+/* ---- summary ---- */
+html[data-calm] .summary-text { background: var(--surface); border-left-color: var(--tone); border-radius: 4px; }
+
+/* ---- timeline: a thin line, plain dots, flat cards ---- */
+html[data-calm] .timeline::before { background: var(--line-strong); }
+html[data-calm] .timeline-fill { background: var(--tone); box-shadow: none; width: 2px; }
+html[data-calm] .timeline-dot { background: var(--bg); border: 2px solid var(--tone); box-shadow: none !important; animation: none; width: 13px; height: 13px; left: 1px; }
+html[data-calm] .timeline.rail-armed .timeline-item:not(.lit) .timeline-dot { border-color: var(--line-strong); }
+html[data-calm] .timeline.rail-armed .timeline-item.lit .timeline-dot { border-color: var(--tone); background: var(--tone); box-shadow: none !important; }
+html[data-calm] .timeline-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; transition: border-color 0.2s; }
+html[data-calm] .timeline-card:hover { border-color: var(--tone); background: var(--surface); transform: none; box-shadow: none; }
+html[data-calm] .timeline-period { color: var(--tone); }
+html[data-calm] .timeline-role { color: var(--text); }
+html[data-calm] .timeline-desc a, html[data-calm] .summary-text a { color: var(--accent); }
+html[data-calm] .timeline-tag { background: var(--tone-faint); border-color: transparent; color: var(--tone); border-radius: 3px; }
+
+/* ---- scope, sidebar, numbers ---- */
+html[data-calm] .scope { border-radius: 4px; border-color: var(--line); }
+html[data-calm] .scope-row { background: var(--surface); }
+html[data-calm] .scope-key { color: var(--tone); border-right-color: var(--line); }
+html[data-calm] .sidebar-card, html[data-calm] .cta-card { background: var(--surface); border-color: var(--line); border-radius: 4px; box-shadow: none; }
+html[data-calm] .cert-mark { background: var(--tone); box-shadow: none; }
+html[data-calm] .cert-count { color: var(--tone); }
+html[data-calm] .cert-verify { color: var(--accent); }
+html[data-calm] .cert-group-label { color: var(--tone); }
+html[data-calm] .num-cell .n { color: var(--text); font-family: var(--font-display); }
+html[data-calm] .live-dot { background: var(--tone); box-shadow: none; animation: none; }
+
+/* ---- footer ---- */
+html[data-calm] footer { background: var(--surface-2); border-top: 1px solid var(--line); color: var(--muted); }
+
+/* ---- hero text arrives (masked words, then the rest rises) ---- */
+.calm-split .calm-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.calm-split .calm-wi { display: inline-block; transform: translateY(112%); animation: calmWord 0.9s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(var(--i) * 60ms + 120ms); }
+@keyframes calmWord { to { transform: translateY(0); } }
+.calm-rise { opacity: 0; transform: translateY(14px); animation: calmRise 0.8s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(var(--r) * 100ms + 520ms); }
+@keyframes calmRise { to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+    .calm-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .calm-photo { justify-self: start; max-width: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .calm-photo img { animation: none; }
+    .calm-split .calm-wi, .calm-rise { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+@media print { html[data-calm] body::before { display: none; } }
+
+/* the hero sits beside the print, so the headline runs a step smaller than the full-width display scale */
+html[data-calm] body .page-hero h1 { font-size: clamp(2.7rem, 5.3vw, 4.7rem); line-height: 0.98; max-width: 13em; }
+@media (max-width: 760px) { html[data-calm] body .page-hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); } }
