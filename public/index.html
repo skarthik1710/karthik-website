@@ -842,6 +842,9 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 </style>
 <link rel="stylesheet" href="/chat.css?v=20261125"/>
 <link rel="stylesheet" href="/fx.css?v=20261126"/>
+<link rel="stylesheet" href="/home-gates.css?v=20261210a"/>
+<script src="/season-gl.js?v=20261210f" defer></script>
+<script src="/home-gates.js?v=20261210a" defer></script>
 <script src="/fx.js?v=20261209" defer></script>
 </head>
 <body>
@@ -1096,55 +1099,31 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 </section>
 
 <!-- ── BAND 3: TECHNICAL DEEP DIVES (CLEAN DOORWAY FOR BUILDERS & ARCHITECTS) ── -->
-<section id="turn" class="books-band">
+<section id="turn" class="gate-band">
   <div class="wrap">
-    <div class="books-head">
+    <div class="gate-head">
       <div>
-        <div class="section-eyebrow" style="color:var(--cobalt)">Want the technical depth?</div>
-        <h2 data-reveal>Read the builds. Read the playbook.</h2>
+        <div class="section-eyebrow">Four ways in</div>
+        <h2 data-reveal>Pick a door.</h2>
       </div>
-      <p data-reveal>This homepage stays executive-level on purpose. For live system diagrams, governance controls, and code, open either volume below.</p>
+      <p data-reveal>This homepage stays executive-level on purpose. For the full record, live system diagrams, the method, or the writing, open any of the four.</p>
     </div>
-
-    <div class="books-grid">
-      <a class="book-cover cobalt" href="/projects.html" data-reveal>
-        <div>
-          <div class="book-top"><span>VOL. 01 · PROJECTS</span><span>ARCHITECTURE &amp; BUILDS</span></div>
-          <svg class="book-schematic" viewBox="0 0 320 104" aria-hidden="true">
-            <polygon points="160,6 256,26 160,46 64,26" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="1.6"/>
-            <polygon points="160,26 256,46 160,66 64,46" fill="rgba(52,211,153,0.20)" stroke="#6EE7B7" stroke-width="1.6"/>
-            <polygon points="160,46 256,66 160,86 64,66" fill="rgba(251,191,36,0.20)" stroke="#FDE68A" stroke-width="1.6"/>
-            <polygon points="160,66 256,86 160,102 64,86" fill="rgba(255,136,102,0.24)" stroke="#FFA88F" stroke-width="1.6"/>
-            <line x1="160" y1="6" x2="160" y2="100" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
-            <circle cx="160" cy="26" r="3.8" fill="#FFFFFF"/>
-            <circle cx="160" cy="46" r="3.8" fill="#6EE7B7"/>
-            <circle cx="160" cy="66" r="3.8" fill="#FDE68A"/>
-            <circle cx="160" cy="86" r="4.2" fill="#FF8866"/>
-          </svg>
-          <div class="book-title">Every AI build, architecture first.</div>
-          <p class="book-desc">The governed agent platforms, production assistants, and open-source starters I've built with my team — click down into layers, data flows, and safety controls.</p>
-        </div>
-        <span class="book-go">Explore Projects →</span>
+    <div class="gate-grid">
+      <a class="gate" data-season="spring" href="/experience.html">
+        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="gate-body"><span class="gate-k">01 · Experience</span><span class="gate-t">19+ years of making enterprise technology actually work.</span><span class="gate-d">The full record, every act sourced: timeline, leadership scope, certifications.</span><span class="gate-go">Open Experience <i>→</i></span></div>
       </a>
-
-      <a class="book-cover emerald" href="/playbook.html" data-reveal>
-        <div>
-          <div class="book-top"><span>VOL. 02 · PLAYBOOK</span><span>VENDOR-NEUTRAL METHOD</span></div>
-          <svg class="book-schematic" viewBox="0 0 320 104" aria-hidden="true">
-            <rect x="24" y="68" width="54" height="24" rx="4" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="1.6"/>
-            <rect x="94" y="50" width="54" height="42" rx="4" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="1.6"/>
-            <rect x="164" y="30" width="54" height="62" rx="4" fill="rgba(251,191,36,0.20)" stroke="#FDE68A" stroke-width="1.6"/>
-            <rect x="234" y="12" width="54" height="80" rx="4" fill="rgba(255,136,102,0.24)" stroke="#FFA88F" stroke-width="1.8"/>
-            <polyline points="51,60 121,42 191,22 261,6" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="51" cy="60" r="3.5" fill="#FFFFFF"/>
-            <circle cx="121" cy="42" r="3.5" fill="#FFFFFF"/>
-            <circle cx="191" cy="22" r="3.5" fill="#FDE68A"/>
-            <circle cx="261" cy="6" r="4.5" fill="#FF8866"/>
-          </svg>
-          <div class="book-title">Building AI that survives production.</div>
-          <p class="book-desc">My vendor-neutral blueprint for moving enterprises from pilots to governed production — executive summary first, engineering depth on demand.</p>
-        </div>
-        <span class="book-go">Read Playbook →</span>
+      <a class="gate" data-season="summer" href="/projects.html">
+        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="gate-body"><span class="gate-k">02 · Projects</span><span class="gate-t">Every AI build, architecture first.</span><span class="gate-d">16 projects. Click down through layers, data flows and safety controls.</span><span class="gate-go">Open Projects <i>→</i></span></div>
+      </a>
+      <a class="gate" data-season="monsoon" href="/playbook.html">
+        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="gate-body"><span class="gate-k">03 · Playbook</span><span class="gate-t">Building AI that survives production.</span><span class="gate-d">A vendor-neutral blueprint: 15 sections, 94 cited sources.</span><span class="gate-go">Open Playbook <i>→</i></span></div>
+      </a>
+      <a class="gate" data-season="winter" href="/newsletter.html">
+        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="gate-body"><span class="gate-k">04 · Newsletter</span><span class="gate-t">Substance over spin.</span><span class="gate-d">Enterprise AI, Copilot, RPA and governance, analysed. Not hype.</span><span class="gate-go">Open Newsletter <i>→</i></span></div>
       </a>
     </div>
   </div>

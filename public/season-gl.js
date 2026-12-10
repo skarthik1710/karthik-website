@@ -14,12 +14,11 @@
     'use strict';
     var root = document.documentElement;
     var season = root.getAttribute('data-season');
-    if (!season) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var COMMON = [
         '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-        'uniform vec2 uR; uniform float uT; uniform vec2 uM; uniform float uS; uniform float uF;',
+        'uniform vec2 uR; uniform float uT; uniform vec2 uM; uniform float uS; uniform float uF; uniform vec2 uO;',
         'float h11(float n){return fract(sin(n)*43758.5453123);}',
         'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
         'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
@@ -30,7 +29,7 @@
     var FRAG = {
         winter: [
             'void main(){',
-            ' vec2 uv=gl_FragCoord.xy/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
+            ' vec2 uv=(gl_FragCoord.xy-uO)/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
             ' float t=uT*.05;',
             ' vec3 col=mix(vec3(.015,.025,.07),vec3(.045,.08,.19),smoothstep(0.,1.,uv.y*1.1));',
             ' float sway=(uM.x-.5)*.35;',
@@ -55,7 +54,7 @@
 
         summer: [
             'void main(){',
-            ' vec2 uv=gl_FragCoord.xy/uR; float asp=uR.x/uR.y;',
+            ' vec2 uv=(gl_FragCoord.xy-uO)/uR; float asp=uR.x/uR.y;',
             ' float t=uT*.25;',
             ' vec2 sun=vec2(.80+(uM.x-.5)*.04,.34+(uM.y-.5)*.03);',
             ' float hz=smoothstep(.55,.0,uv.y);',
@@ -77,7 +76,7 @@
 
         spring: [
             'void main(){',
-            ' vec2 uv=gl_FragCoord.xy/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
+            ' vec2 uv=(gl_FragCoord.xy-uO)/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
             ' float t=uT*.08;',
             ' vec3 col=mix(vec3(.05,.10,.07),vec3(.20,.30,.24),smoothstep(0.,1.,uv.y));',
             ' col=mix(col,vec3(.55,.34,.42),smoothstep(.2,1.,uv.y)*.45);',
@@ -106,7 +105,7 @@
             ' float on=step(.55,h21(id)); float x=abs(f.x-.5-(h21(id+3.)-.5)*.6);',
             ' return on*smoothstep(w,.0,x)*smoothstep(.0,.2,f.y)*smoothstep(1.,.5,f.y);}',
             'void main(){',
-            ' vec2 uv=gl_FragCoord.xy/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
+            ' vec2 uv=(gl_FragCoord.xy-uO)/uR; float asp=uR.x/uR.y; vec2 p=vec2(uv.x*asp,uv.y);',
             ' float t=uT*.04;',
             ' float c=fbm(vec2(p.x*1.4+t*2.,uv.y*2.6-t*.4)+fbm(p*2.+t)*.9);',
             ' vec3 col=mix(vec3(.04,.07,.10),vec3(.17,.25,.32),smoothstep(.1,1.,uv.y));',
@@ -220,6 +219,9 @@
         }
         kick();
     }
+
+    window.SeasonGL = { COMMON: COMMON, FRAG: FRAG, VERT: VERT, compile: compile };   // reused by home-gates.js
+    if (!season) return;
 
     if (document.readyState !== 'loading') requestAnimationFrame(function () { setTimeout(start, 0); });
     else document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); });
