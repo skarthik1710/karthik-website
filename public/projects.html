@@ -23,6 +23,8 @@
     <script src="/seasons.js?v=20261126s" defer></script>
     <link rel="stylesheet" href="/season-pages.css?v=20261210g"/>
     <link rel="stylesheet" href="/type-system.css?v=20261210b"/>
+    <link rel="stylesheet" href="/projects-story.css?v=20261210b"/>
+    <script src="/projects-story.js?v=20261210b" defer></script>
     <script src="/season-pages.js?v=20261210g" defer></script>
     <script src="/season-gl.js?v=20261210g" defer></script>
     <script src="/fx.js" defer></script>
@@ -850,6 +852,30 @@
         </aside>
     </div>
 </header>
+
+<!-- ── SCROLL STORY: THE STACK ── -->
+<section class="ps" id="stack-story" aria-label="The shape of every build: six layers, a control plane and a delivery plane">
+  <div class="ps-pin">
+    <div class="wrap ps-grid">
+      <div class="ps-copy">
+        <div class="ps-rail"><span class="ps-count"><b>01</b> / 08</span><span class="ps-bar"><i></i></span></div>
+        <p class="ps-h">Every agent I build is a stack. Scroll to read it layer by layer, then open any project below to see its own.</p>
+        <div class="ps-steps">
+          <article class="ps-step"><span class="ps-no">Layer 1</span><h3>Channels &amp; experience</h3><p>Where people meet the agent, and how work reaches it without anyone asking.</p><ul class="ps-kw"><li>Chat</li><li>Embedded UI</li><li>Email</li><li>Tickets</li><li>Event and schedule triggers</li><li>Streaming</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 2</span><h3>Orchestration</h3><p>Plain, deterministic workflow decides the path, so the model is not asked to do what code can do reliably.</p><ul class="ps-kw"><li>Deterministic workflow</li><li>Routing</li><li>Durable execution</li><li>Waiting for a human</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 3</span><h3>Agent harness</h3><p>The reasoning loop, held to a budget and a typed output.</p><ul class="ps-kw"><li>Reasoning loop</li><li>Context assembly</li><li>Memory access</li><li>Budgets</li><li>Structured output</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 4</span><h3>Model access</h3><p>Every model call goes through one gateway, so identity, limits and cost are controlled in one place.</p><ul class="ps-kw"><li>Model gateway</li><li>Routing</li><li>Version pinning</li><li>Quotas</li><li>Failover</li><li>Chargeback</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 5</span><h3>Tools &amp; interoperability</h3><p>The agent reaches real systems only through typed, registered tools.</p><ul class="ps-kw"><li>Tool gateway</li><li>MCP servers</li><li>A2A agents</li><li>Code sandboxes</li><li>Curated registry</li></ul><a href="/playbook.html#integration-and-interoperability">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 6</span><h3>Knowledge &amp; state</h3><p>What the agent remembers, and who is allowed to see it.</p><ul class="ps-kw"><li>Session event log</li><li>Long-term memory</li><li>Artifacts</li><li>Permission-aware retrieval</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Across every layer</span><h3>Control plane</h3><p>The controls that hold the whole stack to account.</p><ul class="ps-kw"><li>Identity</li><li>Policy-as-code</li><li>Audit</li><li>Telemetry</li><li>Evals</li><li>Agent registry</li><li>Kill switch</li></ul><a href="/playbook.html#the-production-control-stack">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Underneath</span><h3>Delivery plane</h3><p>How it ships: every change gated, signed and repeatable.</p><ul class="ps-kw"><li>CI/CD</li><li>Supply chain</li><li>GitOps</li><li>Eval gates</li><li>AI-BOMs</li><li>Signed artefacts</li></ul><a href="/playbook.html#the-delivery-pipeline-commit-to-production">How to build this →</a></article>
+        </div>
+      </div>
+      <div class="ps-art" aria-hidden="true"><div class="ps-scene"></div></div>
+    </div>
+  </div>
+  <div class="ps-cta"><div class="wrap"><strong>Now see it in the builds.</strong><span>Every project below is drawn as its own stack, layer by layer.</span></div></div>
+</section>
 
 <!-- ── PROJECT GRID ── -->
 <main class="wrap proj-main">
