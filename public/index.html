@@ -505,129 +505,6 @@ a { color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BAND 3 · GO DEEPER: TWO VIVID HARDCOVER MONOGRAPHS
-   ═══════════════════════════════════════════════════════════════════════ */
-.books-band { background: var(--bench); border-bottom: 1.5px solid var(--ink); padding: 5rem 0; }
-.books-head { margin-bottom: 2.3rem; display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-.books-head h2 {
-  font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; color: var(--ink);
-}
-.books-head p { font-size: 0.98rem; color: var(--muted); max-width: 40ch; }
-
-.books-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-.book-cover {
-  display: flex; flex-direction: column; justify-content: space-between;
-  min-height: 350px; text-decoration: none; color: #FFFDF9;
-  border-radius: 6px 14px 14px 6px; padding: 2.15rem 2.25rem 2.05rem 2.65rem;
-  position: relative; overflow: hidden;
-  border: 1.5px solid rgba(22, 25, 34, 0.22);
-  box-shadow:
-    inset 16px 0 0 rgba(0, 0, 0, 0.15),
-    inset 18px 0 0 rgba(255, 255, 255, 0.14),
-    8px 14px 0 rgba(22, 25, 34, 0.13),
-    0 24px 48px rgba(22, 25, 34, 0.15);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.book-cover.cobalt { background: linear-gradient(155deg, #1E54D6 0%, #143BA3 100%); }
-.book-cover.emerald { background: linear-gradient(155deg, #0D916A 0%, #076349 100%); }
-.book-cover:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 16px 0 0 rgba(0, 0, 0, 0.18),
-    inset 18px 0 0 rgba(255, 255, 255, 0.18),
-    10px 18px 0 rgba(22, 25, 34, 0.16),
-    0 30px 56px rgba(22, 25, 34, 0.20);
-}
-.book-top {
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(255, 253, 249, 0.82); padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 253, 249, 0.24);
-}
-.book-schematic { width: 100%; height: 104px; margin: 1.15rem 0 1rem; display: block; }
-.book-title {
-  font-family: var(--font-display); font-size: clamp(1.55rem, 2.5vw, 1.98rem);
-  font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #FFFFFF; margin-bottom: 0.65rem;
-}
-.book-desc { font-size: 0.94rem; color: rgba(255, 253, 249, 0.88); line-height: 1.6; max-width: 44ch; }
-.book-go {
-  margin-top: 1.4rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
-  color: #FFFDF9; display: inline-flex; align-items: center; gap: 0.45rem; transition: transform 0.18s;
-}
-.book-cover:hover .book-go { transform: translateX(6px); }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   BAND 4 · HOW I LEAD (WARM SLATE EDITORIAL BAND + 12-WEEK ROADMAP)
-   ═══════════════════════════════════════════════════════════════════════ */
-.studio-dark { background: var(--slate); color: #F6F2EA; border-bottom: 1.5px solid var(--ink); padding: 5.2rem 0; }
-.dark-head {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem; align-items: end; padding-bottom: 2.2rem;
-  border-bottom: 1px solid var(--slate-rule);
-}
-.dark-eyebrow {
-  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.13em; text-transform: uppercase; color: #34D399; margin-bottom: 0.65rem;
-}
-.dark-head h2 {
-  font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.2rem);
-  font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; color: #FFFDF9;
-}
-.dark-head p { font-size: 1.01rem; color: #B8C2D4; max-width: 44ch; justify-self: end; }
-
-.rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--slate-rule); }
-.rule-cell { padding: 2.2rem 1.6rem 2.4rem 0; border-right: 1px solid var(--slate-rule); }
-.rule-cell:not(:first-child) { padding-left: 1.6rem; }
-.rule-cell:last-child { border-right: none; padding-right: 0; }
-.rule-idx {
-  font-family: var(--font-display); font-size: 2.35rem; font-weight: 800;
-  line-height: 1; letter-spacing: -0.04em; margin-bottom: 0.95rem; color: var(--rcol);
-}
-.rule-cell:nth-child(1) { --rcol: #60A5FA; }
-.rule-cell:nth-child(2) { --rcol: #34D399; }
-.rule-cell:nth-child(3) { --rcol: #FF7E5F; }
-.rule-cell:nth-child(4) { --rcol: #FBBF24; }
-.rule-cell h3 {
-  font-family: var(--font-display); font-size: 1.24rem; font-weight: 700;
-  letter-spacing: -0.02em; color: #FFFDF9; margin-bottom: 0.72rem; line-height: 1.2;
-}
-.rule-cell p { font-size: 0.91rem; color: #C0C9D9; line-height: 1.66; }
-
-.copilot-bench { margin-top: 3.4rem; }
-.bench-top {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.35rem;
-}
-.bench-top h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.025em; color: #FFFDF9; }
-.bench-top span { font-family: var(--font-mono); font-size: 0.72rem; color: #FBBF24; letter-spacing: 0.08em; text-transform: uppercase; }
-.gantt-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
-.gantt-phase {
-  appearance: none; text-align: left; cursor: pointer;
-  background: var(--slate-2); border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-top: 4px solid var(--pcol); border-radius: 7px; padding: 0.95rem 1.05rem;
-  color: #E2E8F0; font-family: var(--font-body);
-  transition: transform 0.14s, background 0.16s, border-color 0.16s;
-}
-.gantt-phase:nth-child(1) { --pcol: #3B82F6; }
-.gantt-phase:nth-child(2) { --pcol: #10B981; }
-.gantt-phase:nth-child(3) { --pcol: #F59E0B; }
-.gantt-phase:nth-child(4) { --pcol: #E24A28; }
-.gantt-phase:hover { background: #263044; transform: translateY(-2px); }
-.gantt-phase.active { background: var(--pcol); border-color: var(--pcol); color: #FFFDF9; }
-.gantt-wk { display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.88; margin-bottom: 0.25rem; }
-.gantt-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; }
-.gantt-detail {
-  margin-top: 1rem; padding: 1.35rem 1.55rem;
-  background: rgba(255, 255, 255, 0.045); border: 1px solid var(--slate-rule);
-  border-left: 4px solid var(--gcol, #3B82F6); border-radius: 7px;
-  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; align-items: baseline;
-}
-.gantt-detail-tag { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gcol, #60A5FA); }
-.gantt-detail p { font-size: 0.95rem; color: #DCE3F0; line-height: 1.66; }
-
-/* ═══════════════════════════════════════════════════════════════════════
    BAND 5 · CAREER JOURNEY (2007 → NOW · WARM EDITORIAL MONOGRAPH SPREAD)
    ═══════════════════════════════════════════════════════════════════════ */
 .story { --ch-col: var(--cobalt); background: var(--bg); border-bottom: 1.5px solid var(--ink); padding: 5rem 0; }
@@ -793,14 +670,8 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   .rail-node::before { top: auto; left: 0; right: 0; height: 0; width: auto; }
   .rail-node[aria-selected="true"] { padding-left: 0.9rem; }
   .rail-node[aria-selected="true"]::before { height: 4px; width: auto; }
-  .chapter-grid, .ledger-top, .dark-head, .books-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .ledger-top p, .dark-head p { justify-self: start; }
-  .rules-grid { grid-template-columns: 1fr 1fr; }
-  .rule-cell { padding: 1.6rem 1.2rem 1.8rem 0; border-bottom: 1px solid var(--slate-rule); }
-  .rule-cell:nth-child(even) { border-right: none; padding-left: 1.2rem; padding-right: 0; }
-  .rule-cell:nth-child(3) { padding-left: 0; }
-  .gantt-strip { grid-template-columns: 1fr 1fr; }
-  .gantt-detail { grid-template-columns: 1fr; gap: 0.6rem; }
+  .chapter-grid, .ledger-top, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .ledger-top p { justify-self: start; }
   .tile-head { grid-template-columns: 52px minmax(0, 1fr) 38px; }
   .ledger-sub { grid-column: 2; }
   .ledger-toggle { grid-column: 3; grid-row: 1 / span 2; }
@@ -816,7 +687,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 }
 @media (max-width: 600px) {
   .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
-  .story, .work-ledger-sec, .studio-dark, .books-band, .contact { padding: 3.4rem 0; }
+  .story, .work-ledger-sec, .contact { padding: 3.4rem 0; }
   .proof-inner { padding: 1.75rem 0 1.95rem; }
   .hero { padding: 1.65rem 0 2.2rem; }
   .portrait-card { max-width: 100%; }
@@ -828,13 +699,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   .cert-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spread-head { grid-template-columns: 1fr; gap: 0.8rem; }
   .frame-counter { text-align: left; }
-  .book-cover { padding: 1.7rem 1.5rem 1.7rem 2rem; min-height: 300px; }
   #fab-nudge { display: none !important; }
   #chat-pop { right: 0; bottom: 0; width: 100%; }
   #chat-pop .chat-panel { border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book-cover:hover { transform: none !important; }
   .chapter.active { animation: none !important; }
   .tile-body { transition: none !important; }
   #chat-pop.open { animation: none !important; }
@@ -842,10 +711,9 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 </style>
 <link rel="stylesheet" href="/chat.css?v=20261125"/>
 <link rel="stylesheet" href="/fx.css?v=20261126"/>
-<link rel="stylesheet" href="/home-gates.css?v=20261210a"/>
 <link rel="stylesheet" href="/type-system.css?v=20261210b"/>
+<link rel="stylesheet" href="/home-seasons.css?v=20261210a"/>
 <script src="/season-gl.js?v=20261210g" defer></script>
-<script src="/home-gates.js?v=20261210a" defer></script>
 <script src="/fx.js?v=20261209" defer></script>
 </head>
 <body>
@@ -1099,102 +967,6 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   </div>
 </section>
 
-<!-- ── BAND 3: TECHNICAL DEEP DIVES (CLEAN DOORWAY FOR BUILDERS & ARCHITECTS) ── -->
-<section id="turn" class="gate-band">
-  <div class="wrap">
-    <div class="gate-head">
-      <div>
-        <div class="section-eyebrow">Four ways in</div>
-        <h2 data-reveal>Pick a door.</h2>
-      </div>
-      <p data-reveal>This homepage stays executive-level on purpose. For the full record, live system diagrams, the method, or the writing, open any of the four.</p>
-    </div>
-    <div class="gate-grid">
-      <a class="gate" data-season="spring" href="/experience.html">
-        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
-        <div class="gate-body"><span class="gate-k">01 · Experience</span><span class="gate-t">19+ years of making enterprise technology actually work.</span><span class="gate-d">The full record, every act sourced: timeline, leadership scope, certifications.</span><span class="gate-go">Open Experience <i>→</i></span></div>
-      </a>
-      <a class="gate" data-season="summer" href="/projects.html">
-        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
-        <div class="gate-body"><span class="gate-k">02 · Projects</span><span class="gate-t">Every AI build, architecture first.</span><span class="gate-d">16 projects. Click down through layers, data flows and safety controls.</span><span class="gate-go">Open Projects <i>→</i></span></div>
-      </a>
-      <a class="gate" data-season="monsoon" href="/playbook.html">
-        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
-        <div class="gate-body"><span class="gate-k">03 · Playbook</span><span class="gate-t">Building AI that survives production.</span><span class="gate-d">A vendor-neutral blueprint: 15 sections, 94 cited sources.</span><span class="gate-go">Open Playbook <i>→</i></span></div>
-      </a>
-      <a class="gate" data-season="winter" href="/newsletter.html">
-        <canvas class="gate-cv" aria-hidden="true"></canvas><svg class="gate-sil" aria-hidden="true" preserveAspectRatio="none"></svg>
-        <div class="gate-body"><span class="gate-k">04 · Newsletter</span><span class="gate-t">Substance over spin.</span><span class="gate-d">Enterprise AI, Copilot, RPA and governance, analysed. Not hype.</span><span class="gate-go">Open Newsletter <i>→</i></span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── BAND 4: HOW I LEAD (PLAIN HUMAN PRINCIPLES + 12-WEEK ENABLEMENT) ── -->
-<section id="playbook" class="studio-dark">
-  <div class="wrap">
-    <div class="dark-head">
-      <div>
-        <div class="dark-eyebrow">How I work</div>
-        <h2 data-reveal>Four rules I don't bend.</h2>
-      </div>
-      <p data-reveal>Most enterprise AI stalls between an exciting demo and everyday business use. These four habits are how I keep initiatives grounded and moving.</p>
-    </div>
-
-    <div class="rules-grid">
-      <div class="rule-cell" data-reveal>
-        <div class="rule-idx">01</div>
-        <h3>Measure before you launch.</h3>
-        <p>Test accuracy, reliability, and user satisfaction with clear scoring rubrics before rolling anything out to your workforce. Never ship on gut feel.</p>
-      </div>
-      <div class="rule-cell" data-reveal>
-        <div class="rule-idx">02</div>
-        <h3>Build trust in from day one.</h3>
-        <p>Privacy protection, clear approval rules, human sign-off on sensitive actions, and full auditability — engineered in early so security and legal say yes.</p>
-      </div>
-      <div class="rule-cell" data-reveal>
-        <div class="rule-idx">03</div>
-        <h3>Adoption is the real product.</h3>
-        <p>Technology is 30% of the transformation. Readiness, plain communication, peer champions, and leaders modeling usage carry the other 70%.</p>
-      </div>
-      <div class="rule-cell" data-reveal>
-        <div class="rule-idx">04</div>
-        <h3>Respect the budget.</h3>
-        <p>Use simple automation whenever AI is overkill, keep infrastructure lean, and design every initiative so operating costs stay predictable as usage grows.</p>
-      </div>
-    </div>
-
-    <div class="copilot-bench" data-reveal>
-      <div class="bench-top">
-        <h3>The Copilot Enablement Playbook</h3>
-        <span>Interactive 12-Week Rollout · Click any phase</span>
-      </div>
-      <div class="gantt-strip" role="tablist" aria-label="Copilot 12-week phases">
-        <button type="button" class="gantt-phase active" role="tab" aria-selected="true" data-phase="0">
-          <span class="gantt-wk">Weeks 1 – 2</span>
-          <span class="gantt-name">Mobilize</span>
-        </button>
-        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="1">
-          <span class="gantt-wk">Weeks 3 – 6</span>
-          <span class="gantt-name">Skill Foundation</span>
-        </button>
-        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="2">
-          <span class="gantt-wk">Weeks 6 – 9</span>
-          <span class="gantt-name">Embedded Enablement</span>
-        </button>
-        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="3">
-          <span class="gantt-wk">Weeks 10 – 12</span>
-          <span class="gantt-name">Review &amp; Direction</span>
-        </button>
-      </div>
-      <div class="gantt-detail" id="gantt-detail">
-        <span class="gantt-detail-tag" id="gantt-tag">PHASE 01 · MOBILIZE (WEEKS 1–2)</span>
-        <p id="gantt-text">Measure team readiness, align executive sponsors, identify credible peer champions inside each department, and pick real daily workflows (email, meetings, briefs) instead of generic prompt classes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── BAND 5: CAREER JOURNEY (2007 → NOW · WARM EDITORIAL SPREAD) ── -->
 <section id="origin" class="story">
   <div class="wrap">
@@ -1310,8 +1082,6 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
     </div>
 
     <dl class="contact-right">
-      <dt>Availability</dt>
-      <dd>Open to US remote, hybrid &amp; enterprise AI leadership conversations</dd>
       <dt>Want a quick Q&amp;A first?</dt>
       <dd><b>Skipper</b> sits at the bottom-right on every page — my own AI assistant trained strictly on my documented experience.</dd>
     </dl>
@@ -1427,28 +1197,6 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       btn.setAttribute('aria-expanded', String(open));
     });
   });
-
-  /* ── 3. Interactive 12-Week Copilot Schedule ── */
-  (function initCopilotBench() {
-    var phases = [
-      { tag: 'PHASE 01 \u00b7 MOBILIZE (WEEKS 1\u20132)', col: '#3B82F6', text: 'Measure team readiness, align executive sponsors, identify credible peer champions inside each department, and pick real daily workflows (email, meetings, briefs) instead of generic prompt classes.' },
-      { tag: 'PHASE 02 \u00b7 BUILD SKILL FOUNDATION (WEEKS 3\u20136)', col: '#10B981', text: 'Introduce Copilot through the work people already do \u2014 including where it falls short, how to guide it clearly, and how company permissions shape results.' },
-      { tag: 'PHASE 03 \u00b7 EMBEDDED ACTION (WEEKS 6\u20139)', col: '#F59E0B', text: 'Apply it directly to live emails, documents, and client deliverables in small working sessions that remove friction and normalize AI-assisted work across teams.' },
-      { tag: 'PHASE 04 \u00b7 SUSTAIN & REVIEW (WEEKS 10\u201312)', col: '#E24A28', text: 'Peer champions and leaders model usage visibly, backed by real adoption metrics and business outcomes \u2014 sustained by influence rather than mandates.' }
-    ];
-    var btns = Array.prototype.slice.call(document.querySelectorAll('.gantt-phase'));
-    var box = document.getElementById('gantt-detail');
-    var tag = document.getElementById('gantt-tag');
-    var txt = document.getElementById('gantt-text');
-    btns.forEach(function (b, i) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x, j) { x.classList.toggle('active', j === i); x.setAttribute('aria-selected', String(j === i)); });
-        box.style.setProperty('--gcol', phases[i].col);
-        tag.textContent = phases[i].tag;
-        txt.textContent = phases[i].text;
-      });
-    });
-  })();
 
   /* ── 4. Skipper proactive nudge ── */
   var fabNudge = document.getElementById('fab-nudge');
