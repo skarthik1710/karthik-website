@@ -1,0 +1,82 @@
+/* projects-story.css: "Every agent is a stack", a pinned scroll story on the Projects page.
+   One 3D stack (the playbook's reference architecture: six layers, a control plane across them,
+   a delivery plane under them). Scrolling lights up one part at a time. Without JS or with
+   prefers-reduced-motion it is a plain, readable list (no pinning, no 3D). */
+
+.ps { position: relative; border-bottom: 1px solid var(--line); background: transparent; }
+.ps-pin { position: relative; }
+.ps-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; padding-block: 4rem; }
+
+/* ---- copy side ---- */
+.ps-rail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sx-a, #ffd08a); }
+.ps-count b { font-weight: 600; color: #fff; }
+.ps-bar { flex: 1; max-width: 160px; height: 2px; background: rgba(255, 255, 255, 0.14); border-radius: 2px; overflow: hidden; }
+.ps-bar i { display: block; height: 100%; width: calc(var(--ps-p, 0) * 100%); background: linear-gradient(90deg, var(--sx-a, #ffd08a), var(--sx-b, #ff8a3d)); }
+.ps-h { font-family: var(--font-display); font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 500; color: var(--muted); margin-bottom: 1.8rem; max-width: 30em; }
+.ps-steps { position: relative; }
+.ps-step { padding-block: 1.6rem; border-top: 1px solid var(--line); }
+.ps-no { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sx-a, #ffd08a); }
+.ps-step h3 { font-family: var(--font-display); font-weight: 800; font-stretch: 88%; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 0.96; letter-spacing: -0.02em; margin: 0.5rem 0 0.9rem; color: #fff; }
+.ps-step p { font-size: clamp(1.02rem, 1.2vw, 1.15rem); line-height: 1.6; color: var(--text); max-width: 32em; margin-bottom: 1rem; }
+.ps-kw { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; padding: 0; }
+.ps-kw li { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.28rem 0.6rem; border: 1px solid rgba(255, 190, 110, 0.35); border-radius: 999px; color: var(--sx-a, #ffd08a); background: rgba(255, 176, 80, 0.07); }
+.ps-step a { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; color: #fff; text-decoration: none; border-bottom: 1px solid var(--sx-b, #ff8a3d); padding-bottom: 2px; }
+.ps-step a:hover { color: var(--sx-a, #ffd08a); }
+.ps-art { display: none; }
+.ps-cta { padding: 0 0 4rem; }
+.ps-cta .wrap { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.ps-cta strong { font-family: var(--font-display); font-weight: 800; font-stretch: 88%; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; }
+.ps-cta span { color: var(--muted); }
+
+/* ---- pinned mode (JS on, motion allowed) ---- */
+html.ps-on .ps { height: calc(100vh * 8.4); }
+html.ps-on .ps-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+html.ps-on .ps-pin > .wrap { width: 100%; }
+html.ps-on .ps-grid { padding-block: 0; padding-top: 64px; }
+html.ps-on .ps-steps { height: clamp(360px, 52vh, 480px); }
+html.ps-on .ps-step { position: absolute; inset: 0; border-top: 0; padding-block: 0; opacity: 0; transform: translateY(26px); pointer-events: none; transition: opacity 0.6s ease, transform 0.8s cubic-bezier(.16, 1, .3, 1); }
+html.ps-on .ps-step.on { opacity: 1; transform: none; pointer-events: auto; }
+html.ps-on .ps-step.past { transform: translateY(-26px); }
+html.ps-on .ps-art { display: block; position: relative; height: min(76vh, 640px); perspective: 1600px; }
+html.ps-on .ps-cta { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 1.4rem; background: linear-gradient(0deg, var(--bg) 40%, transparent); }
+
+/* ---- the 3D stack ---- */
+.ps-scene { position: absolute; left: 50%; top: 60%; width: 0; height: 0; transform-style: preserve-3d;
+    transform: rotateX(63deg) rotateZ(calc(-40deg + var(--ps-p, 0) * 26deg)) scale(var(--ps-s, 0.9)); transition: transform 0.35s linear; }
+.ps-slab, .ps-base, .ps-cage { position: absolute; left: -190px; top: -190px; width: 380px; height: 380px; transform-style: preserve-3d; }
+.ps-slab {
+    border-radius: 20px; border: 1px solid rgba(255, 205, 140, 0.55);
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 220, 160, 0.10) 0 1px, transparent 1px 38px),
+        repeating-linear-gradient(90deg, rgba(255, 220, 160, 0.10) 0 1px, transparent 1px 38px),
+        linear-gradient(135deg, rgba(255, 186, 96, 0.30), rgba(214, 100, 40, 0.14));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35) inset;
+    opacity: 0.42; transition: transform 0.9s cubic-bezier(.16, 1, .3, 1), opacity 0.6s ease, box-shadow 0.6s ease, border-color 0.6s;
+    transform: translateZ(calc(var(--z) * 1px));
+}
+.ps-slab.on, .ps-all .ps-slab { opacity: 1; border-color: rgba(255, 226, 170, 0.95); box-shadow: 0 0 46px rgba(255, 170, 70, 0.55), 0 0 0 1px rgba(255, 240, 200, 0.5) inset; }
+.ps-slab.on { transform: translateZ(calc(var(--z) * 1px + 34px)); }
+.ps-chip { position: absolute; width: 42px; height: 26px; border-radius: 6px; background: rgba(255, 222, 170, 0.18); border: 1px solid rgba(255, 222, 170, 0.45); transition: background 0.5s, transform 0.6s; }
+.ps-slab.on .ps-chip { background: rgba(255, 236, 190, 0.9); transform: translateZ(10px); animation: psPulse 2.4s ease-in-out infinite; }
+@keyframes psPulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.ps-num { position: absolute; left: 16px; bottom: 12px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.12em; color: rgba(255, 236, 200, 0.9); }
+.ps-base { border-radius: 26px; width: 440px; height: 440px; left: -220px; top: -220px; border: 1px solid rgba(255, 140, 70, 0.4); background: radial-gradient(circle at 50% 50%, rgba(255, 120, 50, 0.18), rgba(255, 120, 50, 0.04)); transform: translateZ(-60px); transition: box-shadow 0.6s, border-color 0.6s, background 0.6s; }
+.ps-base.on { border-color: rgba(255, 160, 90, 1); box-shadow: 0 0 60px rgba(255, 110, 40, 0.65); background: radial-gradient(circle at 50% 50%, rgba(255, 130, 60, 0.4), rgba(255, 120, 50, 0.1)); }
+.ps-post { position: absolute; width: 3px; height: var(--h, 330px); background: linear-gradient(0deg, rgba(255, 240, 200, 0.2), rgba(255, 240, 200, 0.85)); box-shadow: 0 0 12px rgba(255, 230, 170, 0.5); transform-origin: 50% 100%; transform: rotateX(-90deg); opacity: 0.35; transition: opacity 0.6s, box-shadow 0.6s; }
+.ps-cage.on .ps-post { opacity: 1; box-shadow: 0 0 24px rgba(255, 235, 180, 0.95); }
+.ps-ring { position: absolute; inset: -12px; border: 1.5px solid rgba(255, 240, 200, 0.5); border-radius: 26px; opacity: 0.3; transition: opacity 0.6s, box-shadow 0.6s; }
+.ps-cage.on .ps-ring { opacity: 1; box-shadow: 0 0 30px rgba(255, 235, 180, 0.8), 0 0 30px rgba(255, 235, 180, 0.6) inset; }
+.ps-packet { position: absolute; width: 14px; height: 14px; left: 183px; top: 183px; border-radius: 4px; background: #fff3d6; box-shadow: 0 0 16px #ffb25a; opacity: 0; transform: translateZ(-60px); }
+.ps-base.on ~ .ps-packet { animation: psRise 2.2s ease-in infinite; }
+.ps-base.on ~ .ps-packet:nth-of-type(2) { animation-delay: 0.7s; }
+@keyframes psRise { 0% { opacity: 0; transform: translateZ(-60px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateZ(360px); } }
+
+@media (max-width: 900px) {
+    .ps-grid { grid-template-columns: minmax(0, 1fr); }
+    html.ps-on .ps-grid { align-items: start; padding-top: 70px; gap: 0; }
+    html.ps-on .ps-art { order: -1; height: 36vh; --ps-s: 0.55; }
+    html.ps-on .ps-steps { height: 44vh; }
+    html.ps-on .ps-step h3 { font-size: clamp(2rem, 9vw, 2.8rem); }
+    html.ps-on .ps-h { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ps-slab, .ps-base, .ps-step { transition: none; } .ps-chip, .ps-packet { animation: none !important; } }
