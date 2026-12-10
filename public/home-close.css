@@ -1,0 +1,41 @@
+/* home-close.css: the homepage's closing area: résumé link in the hero, a balanced contact band,
+   and a fuller footer. */
+
+/* hero: a quiet résumé link beside the two buttons */
+.hero-resume { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--vermilion); padding: 0.2rem 0; margin-left: 0.4rem; white-space: nowrap; }
+.hero-resume:hover { color: var(--vermilion); }
+.hero-resume i { font-style: normal; display: inline-block; transition: transform 0.2s; }
+.hero-resume:hover i { transform: translateY(2px); }
+
+/* story: tighter bottom so the band doesn't trail off */
+html body .story { padding-bottom: 3.6rem; }
+
+/* contact band: one clear message on the left, two aligned cards on the right */
+html body .contact { padding: 5rem 0 5.2rem; }
+html body .contact-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3.2rem; align-items: start; }
+.contact-side { display: grid; gap: 1rem; }
+.contact-card { border: 1px solid rgba(255, 253, 249, 0.16); border-radius: 6px; padding: 1.35rem 1.5rem 1.4rem; background: rgba(255, 253, 249, 0.04); }
+.cc-k { display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #94A3B8; margin-bottom: 0.55rem; }
+.contact-card p { font-size: 0.95rem; line-height: 1.6; color: #E2E8F0; margin-bottom: 0.95rem; }
+.contact-card p:last-child { margin-bottom: 0; }
+.contact-card b { color: #FFFDF9; }
+.cc-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.contact .btn-sm.btn-ghost { box-shadow: none; }
+
+/* footer: identity, links, and a way back up */
+html body footer { padding: 2.2rem 0 2.4rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.foot-id { display: grid; gap: 0.15rem; }
+.foot-id b { font-family: var(--font-display); font-size: 1.05rem; color: #F3EDE7; letter-spacing: -0.01em; }
+.foot-id span { font-size: 0.82rem; color: #8B96A8; }
+.foot-grid .foot-links { justify-content: center; }
+.foot-end { display: grid; gap: 0.2rem; justify-items: end; font-size: 0.8rem; color: #8B96A8; }
+.foot-end a { color: #CBD5E1; text-decoration: none; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.foot-end a:hover { color: #FF8A68; }
+
+@media (max-width: 900px) {
+    html body .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); text-align: left; }
+    .foot-grid .foot-links { justify-content: flex-start; }
+    .foot-end { justify-items: start; }
+}
