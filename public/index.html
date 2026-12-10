@@ -142,7 +142,7 @@ a { color: inherit; }
    ═══════════════════════════════════════════════════════════════════════ */
 .hero {
   position: relative;
-  padding: 3.1rem 0 3.8rem;
+  padding: 2.25rem 0 2.65rem;
   overflow: hidden;
   border-bottom: 1.5px solid var(--ink);
   background:
@@ -154,33 +154,33 @@ a { color: inherit; }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.84fr);
-  gap: 3rem;
+  gap: 2.8rem;
   align-items: center;
 }
 .hero-role-tag {
   display: inline-flex; align-items: center; gap: 0.65rem;
   font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobalt);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 .color-bars { display: inline-flex; gap: 3px; }
 .color-bars i { width: 11px; height: 4px; display: block; border-radius: 1px; }
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4.7vw, 3.95rem);
+  font-size: clamp(2.55rem, 4.6vw, 3.85rem);
   font-weight: 800; line-height: 1.02; letter-spacing: -0.04em;
-  color: var(--ink); margin-bottom: 1.25rem;
+  color: var(--ink); margin-bottom: 1.1rem;
 }
 .hero h1 .dot-accent { color: var(--vermilion); }
 .hero-sub {
-  font-size: 1.08rem; color: var(--body); line-height: 1.68;
-  max-width: 35em; margin-bottom: 1.8rem;
+  font-size: 1.06rem; color: var(--body); line-height: 1.65;
+  max-width: 35em; margin-bottom: 1.55rem;
 }
 .hero-sub strong { color: var(--ink); font-weight: 700; }
 
 .hero-metrics {
-  margin-top: 2.25rem; padding-top: 1.45rem;
+  margin-top: 1.9rem; padding-top: 1.3rem;
   border-top: 1px solid var(--rule);
 }
 .hx-stats {
@@ -193,18 +193,18 @@ a { color: inherit; }
 .hx-stat:nth-child(3) { border-left-color: var(--vermilion); }
 .hx-num {
   font-family: var(--font-display); font-weight: 800;
-  font-size: 1.48rem; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink);
+  font-size: 1.45rem; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink);
   white-space: nowrap;
 }
 .hx-stat:nth-child(1) .hx-num em { color: var(--cobalt); font-style: normal; }
 .hx-stat:nth-child(2) .hx-num em { color: var(--emerald); font-style: normal; }
 .hx-stat:nth-child(3) .hx-num em { color: var(--vermilion); font-style: normal; }
-.hx-lbl { font-size: 0.78rem; color: var(--muted); line-height: 1.35; margin-top: 0.24rem; }
+.hx-lbl { font-size: 0.78rem; color: var(--muted); line-height: 1.35; margin-top: 0.22rem; }
 
 /* ── EDITORIAL PORTRAIT & 75-SECOND VIDEO STORY CARD ── */
 .portrait-card {
   width: 100%;
-  max-width: 388px;
+  max-width: 384px;
   margin-left: auto;
   background: var(--surface);
   border: 1.5px solid var(--ink);
@@ -214,7 +214,7 @@ a { color: inherit; }
 }
 .portrait-head {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-  padding: 0.68rem 1.05rem;
+  padding: 0.62rem 1rem;
   background: var(--bench);
   border-bottom: 1.5px solid var(--ink);
   font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
@@ -223,7 +223,7 @@ a { color: inherit; }
 .portrait-head span:last-child { color: var(--muted); font-weight: 500; }
 
 .portrait-media {
-  padding: 0.85rem 0.85rem 0;
+  padding: 0.78rem 0.78rem 0;
   background: var(--surface);
 }
 .portrait-img-wrap {
@@ -231,17 +231,17 @@ a { color: inherit; }
   border-radius: 10px;
   overflow: hidden;
   background: #171A21;
-  aspect-ratio: 570 / 520;
+  aspect-ratio: 570 / 480;
 }
 .portrait-img {
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 14%;
+  object-position: center 13%;
   display: block;
 }
 .portrait-quote {
-  padding: 0.88rem 1.05rem 0.92rem;
-  font-size: 0.86rem; line-height: 1.52;
+  padding: 0.76rem 1rem 0.8rem;
+  font-size: 0.85rem; line-height: 1.5;
   color: var(--body);
 }
 
@@ -252,7 +252,7 @@ a { color: inherit; }
   border-top: 1.5px solid var(--ink);
   background: var(--slate);
   color: #FFFDF9;
-  padding: 0.88rem 1.05rem;
+  padding: 0.82rem 1rem;
   display: flex; align-items: center; gap: 0.85rem;
   text-align: left; cursor: pointer;
   font-family: var(--font-body);
@@ -261,7 +261,7 @@ a { color: inherit; }
 .portrait-story-btn:hover { background: #1F2636; }
 .portrait-story-btn:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -3px; }
 .story-play-badge {
-  width: 40px; height: 40px; flex-shrink: 0;
+  width: 38px; height: 38px; flex-shrink: 0;
   border-radius: 9px;
   background: var(--vermilion);
   border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -277,12 +277,12 @@ a { color: inherit; }
 .story-btn-copy { flex: 1; min-width: 0; }
 .story-btn-title {
   display: block;
-  font-family: var(--font-display); font-weight: 700; font-size: 0.96rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
   line-height: 1.2; color: #FFFDF9;
 }
 .story-btn-meta {
-  display: block; margin-top: 0.18rem;
-  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500;
+  display: block; margin-top: 0.16rem;
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500;
   letter-spacing: 0.08em; text-transform: uppercase;
   color: rgba(246, 242, 234, 0.72);
 }
@@ -294,20 +294,113 @@ a { color: inherit; }
 .portrait-story-btn:hover .story-btn-go { transform: translateX(3px); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BAND 1 · 10-SECOND EXECUTIVE BRIEF (FULL-BLEED, ONLY PDF CTA ON PAGE)
+   BAND 1 · SKILLS, CERTIFICATIONS & RECOGNITION (RIGHT BELOW PHOTO)
    ═══════════════════════════════════════════════════════════════════════ */
-.spec-band { background: var(--surface); border-bottom: 1.5px solid var(--ink); }
+.proof-band { background: var(--surface); border-bottom: 1.5px solid var(--ink); }
 .spec-top-strip { display: grid; grid-template-columns: repeat(4, 1fr); height: 5px; }
 .spec-top-strip i:nth-child(1) { background: var(--cobalt); }
 .spec-top-strip i:nth-child(2) { background: var(--emerald); }
 .spec-top-strip i:nth-child(3) { background: var(--marigold); }
 .spec-top-strip i:nth-child(4) { background: var(--vermilion); }
 
-.spec-inner { padding: 2.2rem 0 2.35rem; }
+.proof-inner { padding: 2.1rem 0 2.3rem; }
+.cred-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 2.6rem;
+  align-items: start;
+}
+.cred-col-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600;
+  letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+.cred-col-label span { color: var(--muted); font-weight: 500; font-size: 0.67rem; }
+
+.cap-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1.35rem; list-style: none; }
+.cap-list li {
+  font-size: 0.89rem; font-weight: 500; color: var(--ink);
+  padding: 0.42rem 0; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: 0.55rem; min-width: 0;
+}
+.cap-list li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; background: var(--cobalt); }
+.cap-list li:nth-child(3n+2)::before { background: var(--emerald); }
+.cap-list li:nth-child(3n)::before { background: var(--vermilion); }
+
+.cert-table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink);
+  border-left: 1px solid var(--rule);
+}
+.cert-cell {
+  background: var(--bg);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.7rem 0.68rem;
+  display: flex; align-items: center; gap: 0.48rem;
+  font-size: 0.81rem; font-weight: 600; color: var(--ink);
+  min-width: 0; text-decoration: none;
+}
+.cert-cell > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cert-cell.featured { background: #FFF4EC; }
+.cert-cell b { color: var(--muted); font-weight: 600; font-size: 0.74rem; margin-left: 2px; }
+.cert-cell.cert-cell-all {
+  background: rgba(30, 84, 214, 0.06);
+  color: var(--cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.cert-cell.cert-cell-all:hover { background: var(--cobalt); color: #FFFDF9; }
+.mono-mark {
+  width: 21px; height: 21px; border-radius: 4px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+}
+
+.proof-honors {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.mini-honor {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--vermilion);
+  border-radius: 8px;
+  padding: 0.62rem 0.8rem;
+  min-width: 0;
+}
+.mini-honor.bronze { border-left-color: var(--marigold); }
+.mini-honor-yr {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--vermilion);
+}
+.mini-honor.bronze .mini-honor-yr { color: #B87308; }
+.mini-honor strong {
+  display: block; margin-top: 0.14rem;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+  color: var(--ink); line-height: 1.24;
+}
+.mini-honor small {
+  display: block; margin-top: 0.12rem;
+  font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BAND 2 · 10-SECOND EXECUTIVE BRIEF (FULL-BLEED, ONLY PDF CTA ON PAGE)
+   ═══════════════════════════════════════════════════════════════════════ */
+.spec-band { background: var(--bench); border-bottom: 1.5px solid var(--ink); }
+.spec-inner { padding: 2.05rem 0 2.2rem; }
 .spec-bar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap; padding-bottom: 1.1rem; margin-bottom: 1.4rem;
-  border-bottom: 1px solid var(--rule);
+  gap: 1rem; flex-wrap: wrap; padding-bottom: 1.05rem; margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line-strong);
 }
 .spec-label {
   font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
@@ -316,7 +409,7 @@ a { color: inherit; }
 .spec-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 
 .spec-cols { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr 0.75fr; gap: 1.5rem; }
-.spec-col { padding-right: 1.2rem; border-right: 1px solid var(--rule); }
+.spec-col { padding-right: 1.2rem; border-right: 1px solid var(--line-strong); }
 .spec-col:last-child { border-right: none; padding-right: 0; }
 .spec-col dt {
   font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
@@ -326,7 +419,7 @@ a { color: inherit; }
 .spec-col dd .dim { color: var(--muted); font-weight: 400; }
 
 .spec-open-row {
-  margin-top: 1.45rem; padding-top: 1.15rem; border-top: 1px dashed var(--rule);
+  margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px dashed var(--line-strong);
   display: flex; align-items: baseline; gap: 1.2rem; flex-wrap: wrap;
 }
 .spec-open-row span {
@@ -609,37 +702,6 @@ a { color: inherit; }
 .turn-quote { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; line-height: 1.32; color: var(--ink); border-left: 4px solid var(--vermilion); padding-left: 1.1rem; margin-bottom: 1.4rem; max-width: 34ch; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BAND 6 · RECOGNITION & CREDENTIALS (VALIDATION ZONE)
-   ═══════════════════════════════════════════════════════════════════════ */
-.proof-band { background: var(--surface); border-bottom: 1.5px solid var(--ink); padding: 5rem 0; }
-.proof-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 2px solid var(--ink); margin-bottom: 2.4rem; }
-.proof-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); }
-.proof-head span { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--marigold); }
-
-.honors-strip { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); padding-bottom: 2.4rem; margin-bottom: 2.6rem; }
-.honor-item { padding-right: 2.2rem; border-right: 1px solid var(--rule); }
-.honor-item:last-child { padding-right: 0; padding-left: 2.2rem; border-right: none; }
-.honor-yr { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; color: var(--vermilion); margin-bottom: 0.45rem; }
-.honor-item:last-child .honor-yr { color: var(--marigold); }
-.honor-title { font-family: var(--font-display); font-size: 1.42rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.22; }
-.honor-org { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); margin-top: 0.35rem; }
-
-.cred-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: 3.2rem; align-items: start; }
-.cred-col-label { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 1.1rem; }
-.cap-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1.4rem; list-style: none; }
-.cap-list li { font-size: 0.93rem; font-weight: 500; color: var(--ink); padding: 0.42rem 0; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 0.55rem; }
-.cap-list li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; background: var(--cobalt); }
-.cap-list li:nth-child(3n+2)::before { background: var(--emerald); }
-.cap-list li:nth-child(3n)::before { background: var(--vermilion); }
-
-.cert-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-left: 1px solid var(--rule); }
-.cert-cell { background: var(--bg); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.85rem 0.9rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
-.cert-cell.featured { background: #FFF5EE; }
-.cert-cell b { color: var(--muted); font-weight: 600; font-size: 0.76rem; margin-left: 2px; }
-.mono-mark { width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; }
-.all-certs { display: inline-block; margin-top: 1.15rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--cobalt); text-decoration: none; border-bottom: 1.5px solid var(--cobalt); padding-bottom: 2px; }
-
-/* ═══════════════════════════════════════════════════════════════════════
    BAND 7 · DIRECT LINE (ONLY LINKEDIN & EMAIL ON PAGE)
    ═══════════════════════════════════════════════════════════════════════ */
 .contact { background: var(--slate); color: #F6F2EA; padding: 5.2rem 0; }
@@ -718,9 +780,10 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 
 /* ─────────────────────────  RESPONSIVE  ───────────────────────── */
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero-grid > * { min-width: 0; max-width: 100%; }
   .portrait-card { margin: 0 auto; max-width: 400px; }
+  .cred-split { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
   .spec-cols { grid-template-columns: 1fr 1fr; }
   .spec-col { border-right: none; padding-right: 0; }
   .story-split { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
@@ -730,7 +793,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   .rail-node::before { top: auto; left: 0; right: 0; height: 0; width: auto; }
   .rail-node[aria-selected="true"] { padding-left: 0.9rem; }
   .rail-node[aria-selected="true"]::before { height: 4px; width: auto; }
-  .chapter-grid, .ledger-top, .dark-head, .honors-strip, .cred-split, .books-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .chapter-grid, .ledger-top, .dark-head, .books-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .ledger-top p, .dark-head p { justify-self: start; }
   .rules-grid { grid-template-columns: 1fr 1fr; }
   .rule-cell { padding: 1.6rem 1.2rem 1.8rem 0; border-bottom: 1px solid var(--slate-rule); }
@@ -738,8 +801,6 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   .rule-cell:nth-child(3) { padding-left: 0; }
   .gantt-strip { grid-template-columns: 1fr 1fr; }
   .gantt-detail { grid-template-columns: 1fr; gap: 0.6rem; }
-  .honor-item { padding-right: 0; border-right: none; padding-bottom: 1.4rem; }
-  .honor-item:last-child { padding-left: 0; padding-bottom: 0; }
   .tile-head { grid-template-columns: 52px minmax(0, 1fr) 38px; }
   .ledger-sub { grid-column: 2; }
   .ledger-toggle { grid-column: 3; grid-row: 1 / span 2; }
@@ -755,15 +816,16 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 }
 @media (max-width: 600px) {
   .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
-  .story, .work-ledger-sec, .studio-dark, .proof-band, .books-band, .contact { padding: 3.4rem 0; }
-  .hero { padding: 1.8rem 0 2.6rem; }
+  .story, .work-ledger-sec, .studio-dark, .books-band, .contact { padding: 3.4rem 0; }
+  .proof-inner { padding: 1.75rem 0 1.95rem; }
+  .hero { padding: 1.65rem 0 2.2rem; }
   .portrait-card { max-width: 100%; }
   .hx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; min-width: 0; width: 100%; }
   .hx-stat { padding-left: 0.45rem; }
   .hx-num { font-size: 1.05rem; white-space: normal; }
-  .spec-cols, .rules-grid, .cap-list { grid-template-columns: 1fr; }
+  .spec-cols, .rules-grid, .cap-list, .proof-honors { grid-template-columns: 1fr; }
   .rule-cell, .rule-cell:nth-child(even) { padding: 1.5rem 0; border-right: none; }
-  .cert-table { grid-template-columns: 1fr 1fr; }
+  .cert-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spread-head { grid-template-columns: 1fr; gap: 0.8rem; }
   .frame-counter { text-align: left; }
   .book-cover { padding: 1.7rem 1.5rem 1.7rem 2rem; min-height: 300px; }
@@ -858,9 +920,82 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   </div>
 </header>
 
-<!-- ── BAND 1: 10-SECOND EXECUTIVE BRIEF (ONLY PDF CTA ON PAGE) ── -->
-<section id="brief" class="spec-band">
+<!-- ── BAND 1: SKILLS, CERTIFICATIONS & RECOGNITION (RIGHT BELOW PORTRAIT) ── -->
+<section id="proof" class="proof-band" aria-label="Skills, certifications, and awards">
   <div class="spec-top-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap proof-inner">
+    <div class="cred-split">
+      <div>
+        <div class="cred-col-label">Core strengths &amp; skills <span>Strategy to shipped</span></div>
+        <ul class="cap-list">
+          <li>AI Practice Leadership</li>
+          <li>Executive Advisory &amp; Pre-sales</li>
+          <li>Enterprise AI Platforms</li>
+          <li>AI Governance &amp; Risk</li>
+          <li>Claude &amp; Anthropic</li>
+          <li>Microsoft Copilot Ecosystem</li>
+          <li>Google Gemini Enterprise</li>
+          <li>Large-Scale Program Delivery</li>
+          <li>Process Automation (RPA)</li>
+          <li>Adoption &amp; Change Leadership</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="cred-col-label">Certified across 7 platforms <span>13 verified · 2 awards</span></div>
+        <div class="cert-table">
+          <div class="cert-cell featured" title="Anthropic: Claude Certified Associate — Foundations (CCAO-F)">
+            <span class="mono-mark" style="background:#D97757; color:#fff;">A</span>
+            <span>Anthropic</span>
+          </div>
+          <div class="cert-cell" title="Microsoft: AI Transformation Leader, AI-900, AZ-900, PowerUp, Power Platform">
+            <svg viewBox="0 0 21 21" width="16" height="16" style="flex-shrink:0" role="img" aria-label="Microsoft"><rect x="0" y="0" width="10" height="10" fill="#F25022"/><rect x="11" y="0" width="10" height="10" fill="#7FBA00"/><rect x="0" y="11" width="10" height="10" fill="#00A4EF"/><rect x="11" y="11" width="10" height="10" fill="#FFB900"/></svg>
+            <span>Microsoft<b>×5</b></span>
+          </div>
+          <div class="cert-cell" title="Google Cloud: Generative AI Leader">
+            <svg viewBox="0 0 48 48" width="16" height="16" style="flex-shrink:0" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Google Cloud</span>
+          </div>
+          <div class="cert-cell" title="UiPath: RPA Developer Foundation, SAP Automation, Business Analyst">
+            <span class="mono-mark" style="background:#FA4616; color:#fff;">Ui</span>
+            <span>UiPath<b>×3</b></span>
+          </div>
+          <div class="cert-cell" title="PRINCE2 Foundation — Axelos">
+            <span class="mono-mark" style="background:#82154D; color:#fff;">P2</span>
+            <span>PRINCE2</span>
+          </div>
+          <div class="cert-cell" title="Professional Scrum Master I — Scrum.org">
+            <span class="mono-mark" style="background:#1F6F43; color:#fff;">SM</span>
+            <span>Scrum.org</span>
+          </div>
+          <div class="cert-cell" title="Atos Lean">
+            <span class="mono-mark" style="background:#0073C6; color:#fff;">At</span>
+            <span>Atos Lean</span>
+          </div>
+          <a class="cert-cell cert-cell-all" href="/experience.html#certifications">
+            <span>All 13 certs →</span>
+          </a>
+        </div>
+
+        <div class="proof-honors">
+          <div class="mini-honor">
+            <span class="mini-honor-yr">2025 · Winner</span>
+            <strong>Most Impactful Business Solution</strong>
+            <small>Atos North America AI Challenge</small>
+          </div>
+          <div class="mini-honor bronze">
+            <span class="mini-honor-yr">2024 · Bronze (Team Award)</span>
+            <strong>Atos Copilot Challenge</strong>
+            <small>Atos Global / North America</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAND 2: 10-SECOND EXECUTIVE BRIEF (ONLY PDF CTA ON PAGE) ── -->
+<section id="brief" class="spec-band">
   <div class="wrap spec-inner">
     <div class="spec-bar">
       <span class="spec-label">10-Second Executive Brief</span>
@@ -1179,83 +1314,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   </div>
 </section>
 
-<!-- ── BAND 6: RECOGNITION & CREDENTIALS (VALIDATION ZONE) ── -->
-<section id="proof" class="proof-band">
-  <div class="wrap">
-    <div class="proof-head">
-      <h2 data-reveal>Recognition &amp; credentials.</h2>
-      <span>2 Awards · 13 Certifications</span>
-    </div>
-
-    <div class="honors-strip" data-reveal>
-      <div class="honor-item">
-        <div class="honor-yr">2025 · WINNER</div>
-        <div class="honor-title">Most Impactful Business Solution</div>
-        <div class="honor-org">Atos North America AI Challenge</div>
-      </div>
-      <div class="honor-item">
-        <div class="honor-yr">2024 · BRONZE (TEAM AWARD)</div>
-        <div class="honor-title">Atos Copilot Challenge</div>
-        <div class="honor-org">Atos Global / North America</div>
-      </div>
-    </div>
-
-    <div class="cred-split" data-reveal>
-      <div>
-        <div class="cred-col-label">Core strengths</div>
-        <ul class="cap-list">
-          <li>AI Practice Leadership</li>
-          <li>Executive Advisory &amp; Pre-sales</li>
-          <li>Enterprise AI Platforms</li>
-          <li>AI Governance &amp; Risk</li>
-          <li>Claude &amp; Anthropic</li>
-          <li>Microsoft Copilot Ecosystem</li>
-          <li>Google Gemini Enterprise</li>
-          <li>Large-Scale Program Delivery</li>
-          <li>Process Automation (RPA)</li>
-          <li>Adoption &amp; Change Leadership</li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="cred-col-label">Certified across 7 platforms</div>
-        <div class="cert-table">
-          <div class="cert-cell featured" title="Anthropic: Claude Certified Associate — Foundations (CCAO-F)">
-            <span class="mono-mark" style="background:#D97757; color:#fff;">A</span>
-            <span>Anthropic</span>
-          </div>
-          <div class="cert-cell" title="Microsoft: AI Transformation Leader, AI-900, AZ-900, PowerUp, Power Platform">
-            <svg viewBox="0 0 21 21" width="17" height="17" role="img" aria-label="Microsoft"><rect x="0" y="0" width="10" height="10" fill="#F25022"/><rect x="11" y="0" width="10" height="10" fill="#7FBA00"/><rect x="0" y="11" width="10" height="10" fill="#00A4EF"/><rect x="11" y="11" width="10" height="10" fill="#FFB900"/></svg>
-            <span>Microsoft<b>×5</b></span>
-          </div>
-          <div class="cert-cell" title="Google Cloud: Generative AI Leader">
-            <svg viewBox="0 0 48 48" width="17" height="17" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            <span>Google Cloud</span>
-          </div>
-          <div class="cert-cell" title="UiPath: RPA Developer Foundation, SAP Automation, Business Analyst">
-            <span class="mono-mark" style="background:#FA4616; color:#fff;">Ui</span>
-            <span>UiPath<b>×3</b></span>
-          </div>
-          <div class="cert-cell" title="PRINCE2 Foundation — Axelos">
-            <span class="mono-mark" style="background:#82154D; color:#fff;">P2</span>
-            <span>PRINCE2</span>
-          </div>
-          <div class="cert-cell" title="Professional Scrum Master I — Scrum.org">
-            <span class="mono-mark" style="background:#1F6F43; color:#fff;">SM</span>
-            <span>Scrum.org</span>
-          </div>
-          <div class="cert-cell" title="Atos Lean">
-            <span class="mono-mark" style="background:#0073C6; color:#fff;">At</span>
-            <span>Atos Lean</span>
-          </div>
-        </div>
-        <a class="all-certs" href="/experience.html#certifications">View all 13 verified certifications →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── BAND 7: DIRECT LINE (ONLY LINKEDIN & EMAIL ON PAGE) ── -->
+<!-- ── DIRECT LINE (ONLY LINKEDIN & EMAIL ON PAGE) ── -->
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
     <div>
