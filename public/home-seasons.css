@@ -2,14 +2,14 @@
    the year from top to bottom: spring (hero) > summer (proof) > monsoon (brief and work) > winter (story),
    then all four meet in the contact band. Loaded after the page's own styles. */
 html:root {
-    --spring: #E4609A;  --spring-leaf: #3F9E62;
+    --spring: #3E7B46;  --spring-leaf: #3F9E62;
     --summer: #EE9A1E;  --summer-ember: #E24A28;
     --monsoon: #2E78B7; --monsoon-teal: #2A9DA8;
-    --winter: #7B88F0;  --winter-ice: #B9C8FF;
+    --winter: #5B67C9;  --winter-ice: #B9C8FF;
     --seasons: linear-gradient(90deg, var(--spring), var(--summer), var(--monsoon-teal), var(--winter));
     /* the page's four accent tokens now carry the seasons */
     --cobalt: var(--monsoon);
-    --emerald: var(--spring-leaf);
+    --emerald: var(--spring);
     --marigold: var(--summer);
 }
 
@@ -20,10 +20,10 @@ html body .nav::after { content: ""; position: absolute; left: 0; right: 0; bott
 /* hero: spring */
 html body .hero {
     background:
-        radial-gradient(640px circle at 86% 18%, rgba(228, 96, 154, 0.16), transparent 58%),
-        radial-gradient(560px circle at 78% 92%, rgba(63, 158, 98, 0.15), transparent 58%),
-        radial-gradient(520px circle at 8% 16%, rgba(238, 154, 30, 0.12), transparent 56%),
-        radial-gradient(480px circle at 4% 96%, rgba(123, 136, 240, 0.10), transparent 56%),
+        radial-gradient(640px circle at 86% 18%, rgba(62, 123, 70, 0.13), transparent 58%),
+        radial-gradient(560px circle at 78% 92%, rgba(238, 154, 30, 0.12), transparent 58%),
+        radial-gradient(520px circle at 8% 16%, rgba(46, 120, 183, 0.10), transparent 56%),
+        radial-gradient(480px circle at 4% 96%, rgba(91, 103, 201, 0.09), transparent 56%),
         var(--bg);
 }
 html body .hero h1 .dot-accent { background: var(--seasons); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
@@ -56,10 +56,10 @@ html body .story .meter-lbl b { color: var(--winter); }
 /* contact: all four seasons meet */
 html body .contact {
     background:
-        radial-gradient(720px circle at 6% 0%, rgba(228, 96, 154, 0.30), transparent 60%),
-        radial-gradient(700px circle at 96% 8%, rgba(238, 154, 30, 0.28), transparent 60%),
-        radial-gradient(760px circle at 4% 100%, rgba(42, 157, 168, 0.28), transparent 60%),
-        radial-gradient(700px circle at 98% 100%, rgba(123, 136, 240, 0.30), transparent 60%),
+        radial-gradient(720px circle at 6% 0%, rgba(62, 123, 70, 0.24), transparent 60%),
+        radial-gradient(700px circle at 96% 8%, rgba(238, 154, 30, 0.24), transparent 60%),
+        radial-gradient(760px circle at 4% 100%, rgba(42, 157, 168, 0.25), transparent 60%),
+        radial-gradient(700px circle at 98% 100%, rgba(91, 103, 201, 0.26), transparent 60%),
         var(--slate);
     position: relative;
 }

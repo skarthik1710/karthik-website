@@ -6,10 +6,10 @@ html body .hero > .wrap { position: relative; z-index: 1; }
 .hero::before {
     content: ""; position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none;
     background:
-        radial-gradient(40% 50% at 18% 30%, rgba(228, 96, 154, 0.22), transparent 70%),
-        radial-gradient(38% 46% at 82% 22%, rgba(238, 154, 30, 0.20), transparent 70%),
-        radial-gradient(42% 50% at 76% 82%, rgba(42, 157, 168, 0.20), transparent 70%),
-        radial-gradient(40% 48% at 22% 86%, rgba(123, 136, 240, 0.20), transparent 70%);
+        radial-gradient(40% 50% at 18% 30%, rgba(62, 123, 70, 0.16), transparent 70%),
+        radial-gradient(38% 46% at 82% 22%, rgba(238, 154, 30, 0.17), transparent 70%),
+        radial-gradient(42% 50% at 76% 82%, rgba(42, 157, 168, 0.16), transparent 70%),
+        radial-gradient(40% 48% at 22% 86%, rgba(91, 103, 201, 0.15), transparent 70%);
     filter: blur(8px);
     animation: hoDrift 36s ease-in-out infinite alternate;
 }
