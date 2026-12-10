@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet"/>
 
     <style>
@@ -446,6 +447,7 @@
     <link rel="stylesheet" href="/weather.css?v=20261211b"/>
     <script src="/weather.js?v=20261211c" defer></script>
     <link rel="stylesheet" href="/newsletter-calm.css?v=20261210a"/>
+    <link rel="stylesheet" href="/newsletter-paper.css?v=20261211a"/>
     <script src="/fx.js?v=20261126" defer></script>
     <style>.page-hero { position: relative; overflow: hidden; isolation: isolate; } .page-hero > :not(canvas) { position: relative; z-index: 1; }</style>
 </head>
@@ -466,18 +468,19 @@
 </nav>
 
 <!-- ── PAGE HERO ── -->
-<header class="page-hero">
+<header class="page-hero np-mast">
     <div class="wrap">
-        <div class="kicker">The Newsletter</div>
-        <h1>Substance over <span class="accent">spin</span>.</h1>
-        <p>
-            Enterprise AI, Copilot, RPA, and governance — analyzed by someone who's been
-            working in real enterprise IT for 19+ years — and building and governing this technology today. Not hype. Not press releases.
-        </p>
-        <form class="subscribe-form" onsubmit="handleSubscribe(event)">
-            <input placeholder="your@email.com" required type="email"/>
-            <button type="submit">Subscribe</button>
-        </form>
+        <div class="np-ears">
+            <div class="np-ear l"><b>The Newsletter</b><br/>Enterprise AI &middot; Copilot<br/>RPA &middot; Governance</div>
+            <h1>Substance over <em>Spin</em></h1>
+            <div class="np-ear r"><b>Not hype.</b><br/>Not press releases.</div>
+        </div>
+        <p class="np-motto">Analysis from someone who has worked in real enterprise IT for 19+ years, and builds and governs this technology today.</p>
+        <div class="np-dateline">
+            <span>Published every Friday</span>
+            <span id="np-edition">Latest edition</span>
+            <span>By Karthikeyan Selvam</span>
+        </div>
     </div>
 </header>
 
@@ -491,14 +494,26 @@
         <button class="filter-tab" onclick="filterArticles('enterprise', event)">Enterprise</button>
     </div>
 
-    <div class="this-week" id="this-week" style="display:none;"></div>
+    <div class="np-front solo" id="np-front">
+        <div id="np-lead"></div>
+        <div class="this-week" id="this-week"></div>
+    </div>
 
+    <div class="np-more-label" id="np-more-label" style="display:none;">More from the desk</div>
     <div class="articles-grid" id="newsletter-articles">
         <div class="articles-loading">● loading articles…</div>
     </div>
 
     <div class="load-more-row">
-        <button class="load-more-btn" id="load-more-btn" onclick="loadMoreArticles()" style="display:none;">Load earlier articles</button>
+        <button class="load-more-btn" id="load-more-btn" onclick="loadMoreArticles()" style="display:none;">From the archive</button>
+    </div>
+
+    <div class="np-subscribe">
+        <div><b>Delivered every Friday.</b><span>One email a week. Analysis, a hype check and what to do about it.</span></div>
+        <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+            <input placeholder="your@email.com" required type="email" aria-label="Email address"/>
+            <button type="submit">Subscribe</button>
+        </form>
     </div>
 </div>
 
@@ -632,29 +647,22 @@
         const excerpt = d.excerpt || d.summary || (d.body ? d.body.substring(0, 180) + '...' : '');
         const color = (d.category_key === 'rpa' || d.category === 'rpa') ? '#D9A441' : '#FF6B35';
         const cat = (d.category || 'AI').toUpperCase().substring(0, 10);
+        const words = d.body ? String(d.body).trim().split(/\s+/).length : 0;
+        const mins = words ? Math.max(1, Math.round(words / 220)) : 0;
         const takeaway = d.takeaway ? `<p class="article-takeaway">${esc(d.takeaway)}</p>` : '';
         return `
         <article class="article-card ${isFirst ? 'featured' : ''}" data-category="${esc(d.category_key || 'ai')}">
-            <div class="article-banner">
-                <svg class="banner-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="400" height="200" fill="#201B18"/>
-                    <circle cx="200" cy="100" r="65" fill="none" stroke="${color}" stroke-width="1" opacity="0.4"/>
-                    <circle cx="200" cy="100" r="40" fill="none" stroke="${color}" stroke-width="1" opacity="0.25"/>
-                    <circle cx="200" cy="100" r="18" fill="${color}15"/>
-                    <text x="200" y="104" text-anchor="middle" fill="${color}" font-size="9" font-family="monospace" letter-spacing="2">${esc(cat)}</text>
-                </svg>
-            </div>
             <div class="article-content">
                 <div class="article-meta">
                     <span class="article-cat">${esc(d.category || 'AI')}</span>
                     <span class="article-date">${esc(d.date || '')}</span>
                 </div>
-                <h3 class="article-title">${esc(d.title || '')}</h3>
+                <h3 class="article-title" onclick="openArticle('${docSnap.id}')">${esc(d.title || '')}</h3>
                 ${takeaway}
                 <p class="article-excerpt">${esc(excerpt)}</p>
                 <div class="article-footer">
-                    <span class="article-source">Analysis by Karthikeyan Selvam</span>
-                    <button class="read-more" onclick="openArticle('${docSnap.id}')">Read analysis &rarr;</button>
+                    <span class="article-source">By Karthikeyan Selvam${mins ? ' &middot; ' + mins + ' min read' : ''}</span>
+                    <button class="read-more" onclick="openArticle('${docSnap.id}')">Continue reading &rarr;</button>
                 </div>
             </div>
         </article>`;
@@ -684,7 +692,7 @@
                 ${items}
             </div>`;
         }
-        if (html) { band.innerHTML = html; band.style.display = 'grid'; }
+        if (html) { band.innerHTML = html; document.getElementById('np-front').classList.remove('solo'); }
     }
 
     const isArticle = d => !d.type || d.type === 'article';
@@ -700,15 +708,22 @@
                 return;
             }
             // Pull the latest hype check + links for the "This Week" band, then render articles only.
-            let hype = null, links = null, html = '', isFirst = true;
+            let hype = null, links = null, html = '', lead = '', isFirst = true;
             snapshot.forEach(docSnap => {
                 const d = docSnap.data();
                 if (d.type === 'hype_check') { if (!hype) hype = d; return; }
                 if (d.type === 'links')      { if (!links) links = d; return; }
-                html += buildCard(docSnap, isFirst); isFirst = false;
+                if (isFirst) {
+                    lead = buildCard(docSnap, true); isFirst = false;
+                    if (d.date) document.getElementById('np-edition').textContent = 'Latest edition: ' + d.date;
+                    return;
+                }
+                html += buildCard(docSnap, false);
             });
+            document.getElementById('np-lead').innerHTML = lead;
+            if (html) document.getElementById('np-more-label').style.display = '';
             renderThisWeek(hype, links);
-            grid.innerHTML = html || '<div class="articles-empty"><p>Fresh articles are on their way!</p><span>New AI insights published every Friday</span></div>';
+            grid.innerHTML = html || (lead ? '' : '<div class="articles-empty"><p>Fresh articles are on their way!</p><span>New AI insights published every Friday</span></div>');
             lastVisible = snapshot.docs[snapshot.docs.length - 1];
             if (snapshot.size === 12) document.getElementById('load-more-btn').style.display = 'inline-block';
         } catch(err) {
@@ -732,12 +747,12 @@
             snapshot.forEach(docSnap => { if (isArticle(docSnap.data())) html += buildCard(docSnap, false); });
             grid.innerHTML += html;
             lastVisible = snapshot.docs[snapshot.docs.length - 1];
-            btn.textContent = 'Load earlier articles';
+            btn.textContent = 'From the archive';
             btn.disabled = false;
             if (snapshot.size < 9) btn.style.display = 'none';
         } catch(err) {
             console.error('Load more error:', err);
-            btn.textContent = 'Load earlier articles';
+            btn.textContent = 'From the archive';
             btn.disabled = false;
         }
     };
@@ -757,11 +772,16 @@
                 const d = snap.data();
                 document.getElementById('modal-category').textContent = d.category || '';
                 document.getElementById('modal-title').textContent = d.title || '';
-                document.getElementById('modal-date').textContent = d.date || '';
+                const w = d.body ? String(d.body).trim().split(/\s+/).length : 0;
+                document.getElementById('modal-date').textContent = ['By Karthikeyan Selvam', d.date, w ? Math.max(1, Math.round(w / 220)) + ' min read' : ''].filter(Boolean).join('  ·  ');
                 const takeawayEl = document.getElementById('modal-takeaway');
                 if (d.takeaway) { takeawayEl.textContent = d.takeaway; takeawayEl.style.display = 'block'; }
                 else { takeawayEl.style.display = 'none'; }
-                document.getElementById('modal-body').textContent = d.body || '';
+                const bodyEl = document.getElementById('modal-body');
+                bodyEl.textContent = '';
+                String(d.body || '').split(/\n\s*\n|\n/).map(t => t.trim()).filter(Boolean).forEach(t => {
+                    const para = document.createElement('p'); para.textContent = t; bodyEl.appendChild(para);
+                });
                 const actionEl = document.getElementById('modal-action');
                 if (d.action) { document.getElementById('modal-action-text').textContent = d.action; actionEl.style.display = 'block'; }
                 else { actionEl.style.display = 'none'; }
