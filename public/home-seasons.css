@@ -1,0 +1,67 @@
+/* home-seasons.css: the homepage palette is a blend of all four seasons, and the page passes through
+   the year from top to bottom: spring (hero) > summer (proof) > monsoon (brief and work) > winter (story),
+   then all four meet in the contact band. Loaded after the page's own styles. */
+html:root {
+    --spring: #E4609A;  --spring-leaf: #3F9E62;
+    --summer: #EE9A1E;  --summer-ember: #E24A28;
+    --monsoon: #2E78B7; --monsoon-teal: #2A9DA8;
+    --winter: #7B88F0;  --winter-ice: #B9C8FF;
+    --seasons: linear-gradient(90deg, var(--spring), var(--summer), var(--monsoon-teal), var(--winter));
+    /* the page's four accent tokens now carry the seasons */
+    --cobalt: var(--monsoon);
+    --emerald: var(--spring-leaf);
+    --marigold: var(--summer);
+}
+
+/* nav: a thin four-season line under it */
+html body .nav { position: sticky; }
+html body .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--seasons); opacity: 0.85; pointer-events: none; }
+
+/* hero: spring */
+html body .hero {
+    background:
+        radial-gradient(640px circle at 86% 18%, rgba(228, 96, 154, 0.16), transparent 58%),
+        radial-gradient(560px circle at 78% 92%, rgba(63, 158, 98, 0.15), transparent 58%),
+        radial-gradient(520px circle at 8% 16%, rgba(238, 154, 30, 0.12), transparent 56%),
+        radial-gradient(480px circle at 4% 96%, rgba(123, 136, 240, 0.10), transparent 56%),
+        var(--bg);
+}
+html body .hero h1 .dot-accent { background: var(--seasons); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html body .color-bars i:nth-child(1) { background: var(--spring) !important; }
+html body .color-bars i:nth-child(2) { background: var(--summer) !important; }
+html body .color-bars i:nth-child(3) { background: var(--monsoon-teal) !important; }
+html body .color-bars i:nth-child(4) { background: var(--winter) !important; }
+
+/* the band divider strip */
+html body .spec-top-strip i:nth-child(1) { background: var(--spring); }
+html body .spec-top-strip i:nth-child(2) { background: var(--summer); }
+html body .spec-top-strip i:nth-child(3) { background: var(--monsoon-teal); }
+html body .spec-top-strip i:nth-child(4) { background: var(--winter); }
+
+/* proof band: summer */
+html body .proof-band { background: linear-gradient(180deg, #FFF4E1 0%, #FFFBF3 100%); }
+html body .cap-list li:nth-child(3n+1)::before { background: var(--summer); }
+html body .cap-list li:nth-child(3n+2)::before { background: var(--spring); }
+html body .cap-list li:nth-child(3n)::before { background: var(--monsoon-teal); }
+
+/* brief: monsoon */
+html body .spec-band { background: linear-gradient(180deg, #E6F0F6 0%, #EEF4F7 100%); }
+html body .work-ledger-sec { background: linear-gradient(180deg, #EEF4F7 0%, #F3F1F6 100%); }
+
+/* the story: winter */
+html body .story { --ch-col: var(--winter); background: linear-gradient(180deg, #EEF0FC 0%, #F6F4FB 100%); }
+html body .story .meter-after { background: var(--winter); }
+html body .story .meter-lbl b { color: var(--winter); }
+
+/* contact: all four seasons meet */
+html body .contact {
+    background:
+        radial-gradient(720px circle at 6% 0%, rgba(228, 96, 154, 0.30), transparent 60%),
+        radial-gradient(700px circle at 96% 8%, rgba(238, 154, 30, 0.28), transparent 60%),
+        radial-gradient(760px circle at 4% 100%, rgba(42, 157, 168, 0.28), transparent 60%),
+        radial-gradient(700px circle at 98% 100%, rgba(123, 136, 240, 0.30), transparent 60%),
+        var(--slate);
+    position: relative;
+}
+html body .contact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--seasons); }
+html body .contact-right { border-left-color: transparent; border-image: linear-gradient(180deg, var(--spring), var(--summer), var(--monsoon-teal), var(--winter)) 1; }

@@ -1,0 +1,51 @@
+/* practice-band.css: "How I work" (four rules) and the Copilot Enablement Playbook, moved to the
+   bottom of the Projects page. Colours follow the four seasons. */
+.practice { --pr-rule: rgba(255, 255, 255, 0.14); --pr-card: rgba(255, 255, 255, 0.045); padding: 5rem 0 5.4rem; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25)); position: relative; }
+.practice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #E4609A, #EE9A1E, #2A9DA8, #7B88F0); }
+.practice .dark-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; padding-bottom: 2.2rem; border-bottom: 1px solid var(--pr-rule); }
+.practice .dark-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #ffb3d0; margin-bottom: 0.65rem; }
+.practice .dark-head h2 { color: #fff; }
+.practice .dark-head p { font-size: 1.01rem; color: var(--muted); max-width: 44ch; justify-self: end; }
+
+.practice .rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--pr-rule); }
+.practice .rule-cell { padding: 2.2rem 1.6rem 2.4rem 0; border-right: 1px solid var(--pr-rule); }
+.practice .rule-cell:not(:first-child) { padding-left: 1.6rem; }
+.practice .rule-cell:last-child { border-right: none; padding-right: 0; }
+.practice .rule-idx { font-family: var(--font-display); font-stretch: 88%; font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.95rem; color: var(--rcol); }
+.practice .rule-cell:nth-child(1) { --rcol: #ffb3d0; }
+.practice .rule-cell:nth-child(2) { --rcol: #ffd08a; }
+.practice .rule-cell:nth-child(3) { --rcol: #9fd0ff; }
+.practice .rule-cell:nth-child(4) { --rcol: #b9c4ff; }
+.practice .rule-cell h3 { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-bottom: 0.72rem; line-height: 1.2; }
+.practice .rule-cell p { font-size: 0.92rem; color: var(--text); opacity: 0.85; line-height: 1.66; }
+
+.practice .copilot-bench { margin-top: 3.4rem; }
+.practice .bench-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+.practice .bench-top h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; color: #fff; }
+.practice .bench-top span { font-family: var(--font-mono); font-size: 0.72rem; color: #ffd08a; letter-spacing: 0.12em; text-transform: uppercase; }
+.practice .gantt-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
+.practice .gantt-phase { appearance: none; text-align: left; cursor: pointer; background: var(--pr-card); border: 1.5px solid var(--pr-rule); border-top: 4px solid var(--pcol); border-radius: 8px; padding: 0.95rem 1.05rem; color: var(--text); font-family: var(--font-body); transition: transform 0.14s, background 0.16s, border-color 0.16s; }
+.practice .gantt-phase:nth-child(1) { --pcol: #E4609A; }
+.practice .gantt-phase:nth-child(2) { --pcol: #EE9A1E; }
+.practice .gantt-phase:nth-child(3) { --pcol: #2A9DA8; }
+.practice .gantt-phase:nth-child(4) { --pcol: #7B88F0; }
+.practice .gantt-phase:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-2px); }
+.practice .gantt-phase.active { background: var(--pcol); border-color: var(--pcol); color: #fff; }
+.practice .gantt-phase.active .gantt-wk, .practice .gantt-phase.active .gantt-name { color: #fff; }
+.practice .gantt-wk { display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; margin-bottom: 0.25rem; }
+.practice .gantt-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+.practice .gantt-detail { margin-top: 1rem; padding: 1.35rem 1.55rem; background: var(--pr-card); border: 1px solid var(--pr-rule); border-left: 4px solid var(--gcol, #E4609A); border-radius: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; align-items: baseline; }
+.practice .gantt-detail-tag { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gcol, #ffb3d0); }
+.practice .gantt-detail p { font-size: 0.96rem; color: var(--text); line-height: 1.66; }
+
+@media (max-width: 900px) {
+    .practice { padding: 3.4rem 0; }
+    .practice .dark-head { grid-template-columns: minmax(0, 1fr); }
+    .practice .dark-head p { justify-self: start; }
+    .practice .rules-grid { grid-template-columns: 1fr 1fr; }
+    .practice .rule-cell { padding: 1.6rem 1.2rem 1.8rem 0; border-bottom: 1px solid var(--pr-rule); }
+    .practice .rule-cell:nth-child(even) { border-right: none; padding-left: 1.2rem; padding-right: 0; }
+    .practice .rule-cell:nth-child(3) { padding-left: 0; }
+    .practice .gantt-strip { grid-template-columns: 1fr 1fr; }
+    .practice .gantt-detail { grid-template-columns: 1fr; gap: 0.6rem; }
+}
