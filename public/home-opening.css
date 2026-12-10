@@ -1,0 +1,59 @@
+/* home-opening.css: the homepage opening. Masked headline reveal, a slow four-season sky behind
+   the hero, and a "just ask" entry that hands straight to Skipper. */
+
+/* ---- ambient sky: four seasons drifting behind the hero ---- */
+html body .hero > .wrap { position: relative; z-index: 1; }
+.hero::before {
+    content: ""; position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(40% 50% at 18% 30%, rgba(228, 96, 154, 0.22), transparent 70%),
+        radial-gradient(38% 46% at 82% 22%, rgba(238, 154, 30, 0.20), transparent 70%),
+        radial-gradient(42% 50% at 76% 82%, rgba(42, 157, 168, 0.20), transparent 70%),
+        radial-gradient(40% 48% at 22% 86%, rgba(123, 136, 240, 0.20), transparent 70%);
+    filter: blur(8px);
+    animation: hoDrift 36s ease-in-out infinite alternate;
+}
+@keyframes hoDrift {
+    0%   { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
+    50%  { transform: translate3d(2%, 2%, 0) rotate(4deg) scale(1.06); }
+    100% { transform: translate3d(-1%, 3%, 0) rotate(-3deg) scale(1.02); }
+}
+
+/* ---- headline: masked word reveal ---- */
+.ho-split .ho-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.ho-split .ho-wi { display: inline-block; transform: translateY(112%); animation: hoWord 1s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
+@keyframes hoWord { to { transform: translateY(0); } }
+.ho-rise { opacity: 0; transform: translateY(16px); animation: hoRise 0.9s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(var(--r) * 110ms + 650ms); }
+@keyframes hoRise { to { opacity: 1; transform: none; } }
+
+/* ---- "just ask" entry ---- */
+.hero-ask { margin: 1.6rem 0 0.2rem; max-width: 36rem; }
+.hero-ask-label { display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
+.ask-row {
+    display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+    background: var(--surface); border: 1.5px solid var(--ink); border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink); transition: box-shadow 0.18s, transform 0.18s, border-color 0.18s;
+}
+.ask-row:focus-within { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink), 0 0 0 4px rgba(228, 96, 154, 0.18); }
+.ask-spark { width: 18px; height: 18px; flex: none; color: var(--spring); }
+.ask-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: var(--font-body); font-size: 1rem; color: var(--ink); padding: 0.55rem 0; }
+.ask-row input::placeholder { color: var(--dim); opacity: 1; }
+.ask-row button { flex: none; border: 0; cursor: pointer; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; color: #FFFDF9; background: var(--vermilion); border-radius: 999px; padding: 0.62rem 1.15rem; transition: background 0.15s, transform 0.15s; }
+.ask-row button:hover { background: var(--vermilion-dark); }
+.ask-row button:active { transform: scale(0.97); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+.ask-chip { font-family: var(--font-body); font-size: 0.82rem; cursor: pointer; background: transparent; border: 1.5px solid var(--cc, var(--line-strong)); color: var(--body); border-radius: 999px; padding: 0.3rem 0.8rem; transition: background 0.15s, color 0.15s, transform 0.15s; }
+.ask-chip:nth-child(1) { --cc: var(--spring); }
+.ask-chip:nth-child(2) { --cc: var(--summer); }
+.ask-chip:nth-child(3) { --cc: var(--monsoon-teal); }
+.ask-chip:hover, .ask-chip:focus-visible { background: var(--cc); color: #fff; transform: translateY(-1px); outline: none; }
+
+@media (max-width: 760px) { .hero-ask { max-width: none; } .ask-row button { padding-inline: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) {
+    .hero::before { animation: none; }
+    .ho-split .ho-wi, .ho-rise { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* the homepage headline shares the display scale but sits beside the portrait, so it runs a step smaller */
+html body .hero h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); max-width: 13em; }
+@media (max-width: 760px) { html body .hero h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); } }

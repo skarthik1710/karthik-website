@@ -713,6 +713,8 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 <link rel="stylesheet" href="/fx.css?v=20261126"/>
 <link rel="stylesheet" href="/type-system.css?v=20261210b"/>
 <link rel="stylesheet" href="/home-seasons.css?v=20261210a"/>
+<link rel="stylesheet" href="/home-opening.css?v=20261210b"/>
+<script src="/home-opening.js?v=20261210a" defer></script>
 <script src="/season-gl.js?v=20261210g" defer></script>
 <script src="/fx.js?v=20261209" defer></script>
 </head>
@@ -753,6 +755,20 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       <div class="hero-actions">
         <a href="#lead" class="btn btn-solid">See the work I own ↓</a>
         <a href="#origin" class="btn btn-ghost">2007 → Now trajectory ↓</a>
+      </div>
+
+      <div class="hero-ask">
+        <span class="hero-ask-label">Or just ask</span>
+        <form class="ask-row" id="hero-ask-form" autocomplete="off">
+          <svg class="ask-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path fill="currentColor" opacity=".55" d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          <input id="hero-ask-input" type="text" maxlength="500" placeholder="Ask about his work…" aria-label="Ask Skipper, my AI assistant, a question about my work"/>
+          <button type="submit">Ask Skipper</button>
+        </form>
+        <div class="ask-chips" role="group" aria-label="Starter questions">
+          <button type="button" class="ask-chip">Why hire him as an AI leader?</button>
+          <button type="button" class="ask-chip">What AI projects has he built?</button>
+          <button type="button" class="ask-chip">How does he approach AI governance?</button>
+        </div>
       </div>
 
       <div class="hero-metrics">
