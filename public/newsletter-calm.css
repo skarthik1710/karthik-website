@@ -1,0 +1,44 @@
+/* newsletter-calm.css: the Newsletter on winter paper (pale frost, indigo accent). Article cards are flat
+ * paper; the generated banners are redrawn in ink and indigo instead of dark tiles with orange rings. */
+
+html[data-calm="winter"] .nav, html[data-calm="winter"] .page-hero, html[data-calm="winter"] main,
+html[data-calm="winter"] .content-grid, html[data-calm="winter"] footer, html[data-calm="winter"] .newsletter-main { position: relative; z-index: 1; }
+html[data-calm="winter"] .nav { position: sticky; }
+
+/* chat and buttons that carried dark glyphs on the old orange */
+html[data-calm] .chat-input-row button { color: #FFFDF9; }
+html[data-calm] .chat-input-row button:hover:not(:disabled) { background: #A33C21; }
+html[data-calm] #chat-fab .ic-close { stroke: #FFFDF9; }
+html[data-calm] #chat-fab:hover { background: #A33C21; }
+html[data-calm] #chat-fab, html[data-calm] #fab-caption { box-shadow: 0 6px 18px rgba(27, 31, 51, 0.25); }
+html[data-calm] #chat-pop .chat-panel { box-shadow: 0 24px 60px rgba(27, 31, 51, 0.28); }
+
+/* subscribe form */
+html[data-calm] .subscribe-form input { background: var(--surface); border: 1px solid var(--line-strong); color: var(--text); border-radius: 4px; }
+html[data-calm] .subscribe-form button { background: var(--accent); color: #FFFDF9; border-radius: 4px; box-shadow: 0 2px 0 #962F16; }
+html[data-calm] .subscribe-form button:hover { background: #A33C21; }
+
+/* filters */
+html[data-calm] .filter-tab { border-color: var(--line-strong); background: transparent; color: var(--muted); border-radius: 3px; }
+html[data-calm] .filter-tab:hover, html[data-calm] .filter-tab.active { background: var(--tone); border-color: var(--tone); color: #fff; }
+
+/* hype check / worth your time */
+html[data-calm] .hype-card, html[data-calm] .worth-card { background: var(--surface); border-color: var(--line); border-radius: 4px; box-shadow: none; }
+
+/* article cards */
+html[data-calm] .article-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+html[data-calm] .article-card:hover { background: var(--surface); border-color: var(--tone); box-shadow: 0 14px 26px -20px rgba(27, 31, 51, 0.5); transform: translateY(-2px); }
+html[data-calm] .article-banner { background: var(--surface-2); border-color: var(--line); }
+html[data-calm] .banner-svg rect { fill: var(--surface-2); }
+html[data-calm] .banner-svg circle { stroke: var(--tone); }
+html[data-calm] .banner-svg circle:nth-of-type(3) { fill: var(--tone-faint); stroke: none; }
+html[data-calm] .banner-svg text { fill: var(--tone); }
+html[data-calm] .article-cat { color: var(--tone); background: var(--tone-faint); border-color: transparent; border-radius: 3px; }
+html[data-calm] .article-takeaway { border-left-color: var(--accent); }
+
+/* reading modal */
+html[data-calm] .modal-overlay { background: rgba(27, 31, 51, 0.5); }
+html[data-calm] .modal { box-shadow: 0 30px 80px rgba(27, 31, 51, 0.35); border-radius: 6px; }
+
+/* footer */
+html[data-calm] footer { background: var(--surface-2); color: var(--muted); }

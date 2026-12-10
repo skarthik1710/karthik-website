@@ -20,6 +20,7 @@
     var TINT = [[243, 198, 216], [255, 214, 138], [155, 180, 207], [232, 160, 90], [201, 217, 242]];   // spring, summer, monsoon, autumn, winter
     var MAXC = [110, 0, 520, 75, 300];                                                                  // particle budget per season (summer is a light pass)
 
+    var READ = location.pathname === '/playbook.html' ? 0.55 : 1;          // long reading page: lighter weather
     var tint = document.createElement('div'); tint.className = 'wx-tint'; tint.setAttribute('aria-hidden', 'true');
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wx-toggle';
     btn.innerHTML = '<i></i><span>Weather</span>';
@@ -99,7 +100,7 @@
         u = ((u % 5) + 5) % 5;
         var w = weights(u);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        var areaK = Math.min(1.4, (W * H) / (1440 * 900)) * q;
+        var areaK = Math.min(1.4, (W * H) / (1440 * 900)) * q * READ;
 
         if (SP && w[1] > 0.02) {                               // summer: sun light and drifting motes
             gl.useProgram(SP);
