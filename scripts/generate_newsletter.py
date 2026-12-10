@@ -241,10 +241,14 @@ BODY:
 """
 
 
+TRANSIENT_ERRORS = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "INTERNAL", "overloaded")
+
+
 # ── 5. GENERATE ARTICLE VIA GEMINI ────────────────────────────────────────────
 def generate_article(topic, relevant_news, recent_titles, today):
     prompt = build_prompt(topic, relevant_news, recent_titles, today)
-    for attempt in range(3):
+    last = None
+    for attempt in range(5):
         try:
             response = client.models.generate_content(
                 model=WRITER_MODEL,
@@ -252,13 +256,15 @@ def generate_article(topic, relevant_news, recent_titles, today):
             )
             return response.text
         except Exception as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+            last = e
+            # Quota and "model overloaded" errors are transient: wait and try again.
+            if any(k in str(e) for k in TRANSIENT_ERRORS):
                 wait = 60 * (attempt + 1)
-                print(f"Rate limit. Waiting {wait}s...")
+                print(f"Transient model error ({str(e)[:80]}). Waiting {wait}s...")
                 time.sleep(wait)
             else:
                 raise e
-    return None
+    raise RuntimeError(f"model still unavailable after 5 attempts: {str(last)[:200]}")
 
 
 # ── 6. PARSE GEMINI RESPONSE ──────────────────────────────────────────────────
