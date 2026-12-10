@@ -1,6 +1,6 @@
-/* weather.css: the seasonal weather layer drifts quietly on the paper behind portraits, cards, and text. */
-.wx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.58; }
-.wx-tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.065; transition: opacity 0.6s; }
+/* weather.css: the seasonal weather layer sits above the page and below the nav and chat. It is full strength in the margins, thins out over the reading column, and keeps clear of the portrait (see weather.js). */
+.wx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
+.wx-tint { position: fixed; inset: 0; z-index: 59; pointer-events: none; mix-blend-mode: multiply; opacity: 0.065; transition: opacity 0.6s; }
 /* ensure content wrappers on every page sit cleanly in front of the background weather canvas */
 .hero > .wrap, .proof-band > .wrap, .spec-band > .wrap, .work-ledger-sec > .wrap, .books-band > .wrap, .story > .wrap, .contact > .wrap,
 html[data-calm] .page-hero, html[data-calm] .content-grid, html[data-calm] main, html[data-calm] .ps, html[data-calm] .proj-main, html[data-calm] .pb-glance, html[data-calm] .practice, footer {
