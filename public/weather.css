@@ -1,0 +1,17 @@
+/* weather.css: the seasonal weather layer sits above the page and below the nav and chat. */
+.wx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
+.wx-tint { position: fixed; inset: 0; z-index: 59; pointer-events: none; mix-blend-mode: multiply; opacity: 0.085; transition: opacity 0.6s; }
+.wx-toggle {
+    position: fixed; left: 18px; bottom: 18px; z-index: 880; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0.5rem 0.8rem; border-radius: 999px; cursor: pointer;
+    background: var(--surface, #fffdf9); color: var(--text, #161922); border: 1px solid var(--line-strong, #c2b9a8);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08); transition: background 0.15s, transform 0.15s;
+}
+.wx-toggle i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim, #999); transition: background 0.2s; }
+.wx-toggle[aria-pressed="true"] i { background: var(--tone, #3E6B3A); }
+.wx-toggle:hover { transform: translateY(-1px); }
+.wx-toggle:focus-visible { outline: 2px solid var(--text, #161922); outline-offset: 2px; }
+html.wx-off .wx-canvas, html.wx-off .wx-tint { display: none; }
+@media (max-width: 640px) { .wx-toggle span { display: none; } .wx-toggle { padding: 0.55rem; } }
+@media print { .wx-canvas, .wx-tint, .wx-toggle { display: none !important; } }
