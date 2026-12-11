@@ -1,0 +1,42 @@
+{
+  "issue_id": "2026-12-11",
+  "corrections": [
+    {
+      "type": "article",
+      "title": "The SaaSpocalypse Exposes the Flaws in Seat-Based AI Workplace Productivity",
+      "replace": [
+        {
+          "field": "body",
+          "old": "after a breach hit three companies through a flaw that had been fixed weeks earlier.",
+          "new": "after CrowdStrike reported AI-assisted intrusions at three companies, likely through a flaw that had been fixed weeks earlier."
+        }
+      ],
+      "append_body": "Correction, 11 December 2026: an earlier version of this piece said a breach hit three companies through a flaw fixed weeks earlier. CrowdStrike reported intrusions at three companies and described the fixed flaw as the likely entry point."
+    },
+    {
+      "type": "article",
+      "title": "Multi-Model Agent Frameworks Arrive — And Your Governance Policy is Already Behind",
+      "replace": [
+        {
+          "field": "body",
+          "old": "with support for Anthropic and OpenAI alongside new Minis for individual employees tells us",
+          "new": "with opt-in Anthropic models, OpenAI models announced for preview, and new Minis for individuals and teams tells us"
+        },
+        {
+          "field": "excerpt",
+          "old": "with explicit support for Anthropic and OpenAI models, alongside new Minis for individual employees.",
+          "new": "with opt-in Anthropic models, OpenAI models announced for preview, and new Minis for individuals and teams."
+        }
+      ],
+      "append_body": "Correction, 11 December 2026: an earlier version of this piece said the agent launched with support for Anthropic and OpenAI. Anthropic's models were available to opt in to at launch; OpenAI's were announced for a later preview."
+    },
+    {
+      "type": "links",
+      "title": "Worth your time",
+      "prefix_item_take": [
+        { "url": "https://venturebeat.com/infrastructure/ai-needs-an-architecture-that-keeps-its-options-open", "prefix": "Sponsored post, presented by Nutanix. " },
+        { "url": "https://venturebeat.com/infrastructure/the-retrieval-architecture-that-gets-ai-to-production", "prefix": "Sponsored post, presented by Elastic. " }
+      ]
+    }
+  ]
+}

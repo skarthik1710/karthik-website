@@ -1,0 +1,33 @@
+name: Correct Published Newsletter Items
+
+# Applies a reviewed corrections file (content/corrections/<issue>.json) to items that are
+# already published. Dry run by default; it never emails anyone.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Corrections file, e.g. content/corrections/2026-12-11.json"
+        required: true
+        type: string
+      apply:
+        description: "Write the corrections (leave off for a dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  correct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install firebase-admin
+      - env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CORRECTIONS_FILE: ${{ inputs.file }}
+          APPLY: ${{ inputs.apply }}
+        run: python scripts/correct_articles.py
