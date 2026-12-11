@@ -516,18 +516,18 @@ a { color: inherit; }
 }
 .frame-counter small { display: block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; color: var(--dim); margin-top: 0.35rem; }
 
-.story-split { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 3rem; align-items: start; }
+.story-split { display: grid; grid-template-columns: 295px minmax(0, 1fr); gap: 2.8rem; align-items: start; }
 .rail { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
 .rail-node {
   appearance: none; background: none; border: none; border-bottom: 1px solid var(--rule);
-  padding: 0.85rem 0.75rem; display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0.8rem 0.75rem; display: flex; align-items: baseline; justify-content: space-between;
   gap: 0.75rem; cursor: pointer; text-align: left; font-family: var(--font-body); position: relative;
   transition: background 0.15s, padding-left 0.18s;
 }
 .rail-node::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ch-col); transition: width 0.18s; }
 .rail-node:hover { background: rgba(22, 25, 34, 0.035); }
-.rail-node b { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--ink); }
-.rail-node span { font-size: 0.83rem; color: var(--muted); }
+.rail-node b { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--ink); flex-shrink: 0; }
+.rail-node span { font-size: 0.81rem; color: var(--muted); text-align: right; line-height: 1.28; }
 .rail-node[aria-selected="true"] { background: var(--surface); padding-left: 1.15rem; }
 .rail-node[aria-selected="true"]::before { width: 4px; }
 .rail-node[aria-selected="true"] b { color: var(--ch-col); }
@@ -659,6 +659,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
   .rail { flex-direction: row; overflow-x: auto; scrollbar-width: none; border-top: none; border-bottom: 1.5px solid var(--ink); }
   .rail::-webkit-scrollbar { display: none; }
   .rail-node { flex-shrink: 0; border-bottom: none; flex-direction: column; gap: 0.15rem; padding: 0.7rem 0.9rem; }
+  .rail-node span { text-align: left; }
   .rail-node::before { top: auto; left: 0; right: 0; height: 0; width: auto; }
   .rail-node[aria-selected="true"] { padding-left: 0.9rem; }
   .rail-node[aria-selected="true"]::before { height: 4px; width: auto; }
@@ -984,11 +985,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
           <button class="rail-node" role="tab" id="t-2011" aria-controls="p-2011" aria-selected="false" tabindex="-1" data-yr="2011" data-idx="02" data-col="#3B49C8"><b>2011</b><span>HP · Finance</span></button>
           <button class="rail-node" role="tab" id="t-2015" aria-controls="p-2015" aria-selected="false" tabindex="-1" data-yr="2015" data-idx="03" data-col="#B8472A"><b>2015</b><span>Atos · Finance</span></button>
           <button class="rail-node" role="tab" id="t-2017" aria-controls="p-2017" aria-selected="false" tabindex="-1" data-yr="2017" data-idx="04" data-col="#0C8C66"><b>2017</b><span>Atos · Automation</span></button>
-          <button class="rail-node" role="tab" id="t-2022" aria-controls="p-2022" aria-selected="false" tabindex="-1" data-yr="2022" data-idx="05" data-col="#2A9DA8"><b>2022</b><span>US · Onboarding</span></button>
-          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="06" data-col="#0E7490"><b>2023</b><span>Utility · IT Ops</span></button>
-          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="07" data-col="#1E54D6"><b>2024</b><span>Microsoft · AI</span></button>
-          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="08" data-col="#E09112"><b>2025</b><span>Healthcare</span></button>
-          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="09" data-col="#E24A28"><b>Now</b><span>Practice Head</span></button>
+          <button class="rail-node" role="tab" id="t-2022" aria-controls="p-2022" aria-selected="false" tabindex="-1" data-yr="2022" data-idx="05" data-col="#2A9DA8"><b>2022</b><span>Atos · Utility Corp — Onboarding</span></button>
+          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="06" data-col="#0E7490"><b>2023</b><span>Atos · Utility Corp — IT Ops / Backup</span></button>
+          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="07" data-col="#1E54D6"><b>2024</b><span>Atos · Microsoft · AI</span></button>
+          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="08" data-col="#E09112"><b>2025</b><span>Atos · Healthcare</span></button>
+          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="09" data-col="#E24A28"><b>Now</b><span>Atos · Practice Head</span></button>
         </div>
         <div class="rail-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> or pick a year</div>
       </div>
@@ -1042,14 +1043,14 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
         </article>
 
         <article class="chapter" role="tabpanel" id="p-2023" aria-labelledby="t-2023" hidden>
-          <div class="m-year">2023 · ENERGY UTILITY — PREDICTIVE IT OPERATIONS</div>
+          <div class="m-year">2023 · ATOS — UTILITY CORP · IT OPS / BACKUP</div>
           <h3>Proactive operations across a 40,000-device estate.</h3>
           <p>Continued with the same energy utility leading AIOps (Nexthink &amp; ServiceNow) alongside enterprise backup and recovery — shifting IT operations from reactive firefighting to measured, proactive reliability across 40,000 devices.</p>
           <div class="chapter-fact"><span>40,000-device estate</span><span>Predictive IT operations &amp; resilience</span></div>
         </article>
 
         <article class="chapter" role="tabpanel" id="p-2024" aria-labelledby="t-2024" hidden>
-          <div class="m-year">2024 · MICROSOFT — COPILOT FOR ENTRA</div>
+          <div class="m-year">2024 · ATOS — MICROSOFT COPILOT FOR ENTRA</div>
           <h3>Helping grade an AI product before the world used it.</h3>
           <p>My first direct step into generative AI. I led the team partnering with Microsoft Engineering to evaluate Copilot for Entra before general release — scoring accuracy, correctness, and user satisfaction. We logged 83 bugs and saw 19 resolved (6 critical) ahead of launch.</p>
           <div class="meter-box" aria-label="Response satisfaction rose from about 42% to 57%">
