@@ -197,6 +197,7 @@
         .result-line { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.03em; }
         .result-line.live { color: var(--accent); }
         .result-line.gone { color: var(--red); }
+        .unreviewed-warn { border: 1px solid var(--red); border-left-width: 4px; border-radius: 6px; padding: 0.7rem 0.9rem; margin: 0 0 1rem; color: var(--red); font-weight: 600; font-size: 0.9rem; line-height: 1.5; }
 
         /* ── ISSUE PANEL + REVIEWS ── */
         .issue {
@@ -516,14 +517,27 @@
         if (focus) document.getElementById("issue-" + focus)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    window.approveIssue = async function(id) {
-        if (!confirm("Publish this issue and email every subscriber now?")) return;
+    window.approveIssue = async function(id, allowUnreviewed) {
+        if (!allowUnreviewed && !confirm("Publish this issue and email every subscriber now?")) return;
         const actions = document.getElementById("issue-actions-" + id);
         actions.innerHTML = "<span class='result-line live'>Publishing and sending…</span>";
         try {
-            const r = (await httpsCallable(fns, "approveIssue", { timeout: 540000 })({ issueId: id })).data;
+            const r = (await httpsCallable(fns, "approveIssue", { timeout: 540000 })({ issueId: id, allowUnreviewed: allowUnreviewed === true })).data;
             showToast(r.status === "sent" ? `Published. Sent to ${r.sent} subscriber(s).` : (r.message || `Status: ${r.status}`), r.status !== "sent");
-        } catch (e) { console.error(e); showToast("Error: " + e.message, true); }
+        } catch (e) {
+            console.error(e);
+            // The server refuses an issue whose reviewers errored. Sending it anyway takes a typed confirmation.
+            if (String(e.message || "").startsWith("UNREVIEWED")) {
+                const list = ((e.details || {}).unreviewed || []).map(t => "  • " + t).join("\n");
+                await reload();
+                const typed = prompt("NOT FACT-CHECKED\n\nThe reviewers errored on these items, so no claim in them was checked:\n" + list +
+                    "\n\nSafer: re-run the newsletter workflow with force, or reject the issue.\nTo send it anyway, type SEND UNREVIEWED");
+                if ((typed || "").trim() === "SEND UNREVIEWED") return window.approveIssue(id, true);
+                showToast("Not sent. The issue is still awaiting approval.", true);
+                return;
+            }
+            showToast("Error: " + e.message, true);
+        }
         await reload();
     };
 
@@ -585,9 +599,31 @@
         } catch (e) { console.error(e); showToast("Error: " + e.message, true); }
     };
 
+    // Same rule as the server: a reviewer that errored (or never ran) checked nothing.
+    let unreviewedByIssue = {};
+    function isUnreviewed(d) {
+        const r = d && d.review;
+        if (!r || typeof r !== "object") return true;
+        const v = Object.values(r).map(x => (x && x.verdict) || "error");
+        return v.length === 0 || v.includes("error");
+    }
+    function markUnreviewed() {
+        Object.keys(unreviewedByIssue).forEach(id => {
+            const box = document.getElementById("issue-" + id);
+            if (!box || box.querySelector(".unreviewed-warn")) return;
+            const w = document.createElement("p");
+            w.className = "unreviewed-warn";
+            w.textContent = "Not fact-checked: the reviewers errored on " + unreviewedByIssue[id] +
+                " item(s) in this issue, so no claim in them was checked. Re-run the newsletter workflow with force, or reject the issue. Approving will ask you to type a confirmation.";
+            box.insertBefore(w, box.querySelector(".actions"));
+        });
+    }
+
     async function reload() {
         try { await loadIssues(); } catch (e) { console.error(e); }
+        unreviewedByIssue = {};
         await loadArticles();
+        markUnreviewed();
         setTimeout(handleIntent, 50);   // after the cards (and item note boxes) exist
     }
 
@@ -613,6 +649,7 @@
                 ).join("") || "<span class='none'>No sources recorded</span>";
 
                 const inOpenIssue = d.issue_id && pendingIssueIds.has(d.issue_id);
+                if (inOpenIssue && d.status === "pending_review" && isUnreviewed(d)) unreviewedByIssue[d.issue_id] = (unreviewedByIssue[d.issue_id] || 0) + 1;
                 const actions = inOpenIssue && status === "pending_review"
                     ? `<button class="btn btn-danger" onclick="rejectArticle('${id}')">Drop from issue</button>
                        <span class="result-line">Goes live when issue ${esc(d.issue_id)} is approved.</span>

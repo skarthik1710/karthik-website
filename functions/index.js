@@ -145,7 +145,19 @@ exports.sendNewsletter = onRequest({ secrets: MAIL_SECRETS }, async (req, res) =
 });
 
 // ────────────────────────────────────────────────────────────────────────────
+// An item is "unreviewed" when a reviewer errored (quota, outage) or never ran, so
+// nothing in it was fact-checked. Exported for tests.
+function isUnreviewed(item) {
+    const r = item && item.review;
+    if (!r || typeof r !== "object") return true;
+    const verdicts = Object.values(r).map((v) => (v && v.verdict) || "error");
+    return verdicts.length === 0 || verdicts.includes("error");
+}
+exports.isUnreviewed = isUnreviewed;
+
 // approveIssue — the ONLY path that emails subscribers. Admin-only callable.
+// Guard: a weekly issue with unreviewed items is refused unless the admin passes
+// allowUnreviewed, and that override is recorded on the issue.
 // Idempotent: a transaction claims the issue, and each delivery is recorded so a
 // retry (status send_incomplete) never emails anyone twice.
 exports.approveIssue = onCall({ secrets: MAIL_SECRETS, timeoutSeconds: 540 }, async (request) => {
@@ -155,6 +167,22 @@ exports.approveIssue = onCall({ secrets: MAIL_SECRETS, timeoutSeconds: 540 }, as
 
     const db = getFirestore();
     const issueRef = db.collection("newsletter_issues").doc(issueId);
+
+    // 0. Guard against sending an issue nobody checked.
+    let unreviewedTitles = [];
+    const pre = await issueRef.get();
+    if (pre.exists && pre.data().status === "awaiting_approval" && pre.data().kind !== "custom") {
+        const ids = pre.data().item_ids || [];
+        const snaps = ids.length ? await db.getAll(...ids.map((id) => db.collection("newsletter_articles").doc(id))) : [];
+        unreviewedTitles = snaps
+            .filter((s) => s.exists && s.data().status === "pending_review" && isUnreviewed(s.data()))
+            .map((s) => String(s.data().title || s.data().claim || s.data().type || s.id).slice(0, 120));
+        if (unreviewedTitles.length && (request.data || {}).allowUnreviewed !== true) {
+            throw new HttpsError("failed-precondition",
+                `UNREVIEWED: ${unreviewedTitles.length} item(s) were not fact-checked because a reviewer errored.`,
+                { unreviewed: unreviewedTitles });
+        }
+    }
 
     // 1. Claim the issue (awaiting_approval | send_incomplete → publishing).
     const issue = await db.runTransaction(async (tx) => {
@@ -174,6 +202,7 @@ exports.approveIssue = onCall({ secrets: MAIL_SECRETS, timeoutSeconds: 540 }, as
             publishing_lease_until: Timestamp.fromMillis(Date.now() + 10 * 60 * 1000),
             approved_at: d.approved_at || FieldValue.serverTimestamp(),
             approved_by: request.auth.token.email,
+            ...(unreviewedTitles.length ? { approved_unreviewed: unreviewedTitles } : {}),
         });
         return d;
     });
