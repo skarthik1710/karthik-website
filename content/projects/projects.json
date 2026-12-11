@@ -1027,7 +1027,12 @@
         "n8n",
         "GitHub Actions",
         "Docker"
-      ]
+      ],
+      "related": {
+        "text": "Built on the governed agent framework.",
+        "href": "#agent-framework",
+        "label": "See the framework"
+      }
     },
     {
       "id": "licence-fit-analyzer",
@@ -1664,7 +1669,12 @@
         "LiteLLM",
         "Langfuse",
         "GitHub Actions"
-      ]
+      ],
+      "related": {
+        "text": "Built on the governed agent framework.",
+        "href": "#agent-framework",
+        "label": "See the framework"
+      }
     },
     {
       "id": "proposal-completeness",
