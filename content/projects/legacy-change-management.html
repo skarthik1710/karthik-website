@@ -1,9 +1,9 @@
 <section class="proj" id="change-management" aria-labelledby="change-management-title">
 <div class="proj-head">
 <div class="proj-meta"><span class="sec-idx">02 / 06</span>
-<a class="proj-chip link" href="#platform">Runs on the platform <span aria-hidden="true">↑</span></a>
+<a class="proj-chip link" href="#agent-framework">Runs on the first-generation platform <span aria-hidden="true">↑</span></a>
 </div>
-<h2 class="proj-title" id="change-management-title">Change Management (OCM) Agent</h2>
+<h2 class="proj-title" id="change-management-title">Change management agent</h2>
 <p class="proj-tagline">Turns a formal four-phase change-management methodology into software: each deliverable is generated from a versioned methodology document and stamped with the version that produced it.</p></div>
 <div class="pwv">
 <div class="pwv-card problem"><h3>Problem</h3><p>Change-management deliverables, such as stakeholder matrices, impact assessments, and communication and training plans, take a senior consultant weeks to produce, and quality depends on who writes them. Generic AI chat produces generic content, invents stakeholders and figures, and can&#x27;t show which methodology it followed.</p></div>
@@ -12,9 +12,9 @@
 </div>
 <figure class="arch">
 <div class="arch-head"><span class="arch-dot" aria-hidden="true"></span><span>Architecture — layered view</span><span class="arch-stack">8 layers · 16 components</span><span class="arch-swipe" aria-hidden="true">swipe →</span></div>
-<div class="dg-scroll" tabindex="0" role="region" aria-label="Change Management (OCM) Agent architecture diagram (scrolls sideways on small screens)">
+<div class="dg-scroll" tabindex="0" role="region" aria-label="Change management agent architecture diagram (scrolls sideways on small screens)">
 <svg class="dg" viewBox="0 0 1000 914" role="group" aria-labelledby="change-management-dg-title change-management-dg-desc">
-<title id="change-management-dg-title">Change Management (OCM) Agent: layered architecture</title>
+<title id="change-management-dg-title">Change management agent: layered architecture</title>
 <desc id="change-management-dg-desc">Layers from top to bottom: Experience, API, Methodology engine, Ingestion, Generation pipeline, Model access, State, Outputs. Numbered arrows follow the key flow listed below the diagram. Components outlined in orange link to the playbook section on how that part is built.</desc>
 <defs><marker id="change-management-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-arrow"/></marker></defs>
 <rect class="dg-band" x="144.0" y="14.0" width="460.0" height="139.0" rx="12"/>
@@ -92,7 +92,7 @@
 </div>
 <figcaption class="arch-legend"><span><i class="lg-badge" aria-hidden="true">1</i> numbered arrow = flow step</span><span><i class="lg-node pb" aria-hidden="true"></i> orange outline = opens its playbook section</span><span><i class="lg-dash" aria-hidden="true"></i> dashed = deploy or check path</span></figcaption>
 </figure>
-<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How a request moves through it</h3>
+<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How an engagement moves through it</h3>
 <ol class="flow" data-proj="change-management">
 <li class="flow-step" data-step="1" tabindex="0"><span class="flow-n" aria-hidden="true">1</span><span class="flow-txt"><span class="sr-only">Step 1: </span>The consultant signs in through the platform and creates an engagement in a 3-step wizard: details and change type, features from the library and/or custom modules, then review.</span></li>
 <li class="flow-step" data-step="2" tabindex="0"><span class="flow-n" aria-hidden="true">2</span><span class="flow-txt"><span class="sr-only">Step 2: </span>Optionally, the AI recommends a feature set based on the description, documents and interview. Suggestions not in the catalog are discarded, and the consultant accepts or edits the rest.</span></li>

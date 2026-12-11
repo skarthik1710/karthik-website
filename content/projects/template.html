@@ -26,7 +26,7 @@
     <script src="/weather.js?v=20261211d" defer></script>
     <link rel="stylesheet" href="/projects-story.css?v=20261210b"/>
     <link rel="stylesheet" href="/practice-band.css?v=20261210a"/>
-    <link rel="stylesheet" href="/projects-calm.css?v=20261210b"/>
+    <link rel="stylesheet" href="/projects-calm.css?v=20261211b"/>
     <script src="/practice-band.js?v=20261210a" defer></script>
     <script src="/projects-story.js?v=20261210b" defer></script>
     <script src="/fx.js" defer></script>
@@ -882,7 +882,7 @@
 <main class="wrap proj-main">
 <section class="pgrid-wrap" id="project-index" aria-labelledby="grid-title">
     <div class="pgrid-head">
-        <div class="kicker"><!--PROJECT_COUNT--> projects · strongest first</div>
+        <div class="kicker"><!--PROJECT_COUNT--> projects · the framework first, then the agents</div>
         <h2 id="grid-title">Pick a project. Every click goes one layer deeper.</h2>
     </div>
 <!--PROJECT_CARDS-->
@@ -1103,6 +1103,7 @@
         var body = dlg.querySelector('.pdlg-body'), pos = dlg.querySelector('.pdlg-pos');
         var barTitle = dlg.querySelector('.pdlg-title'), navs = dlg.querySelectorAll('.pdlg-nav');
         var cur = null, opener = null, closing = false;
+        var alias = /*PROJECT_ALIASES*/{};   // ids of projects that were merged into another one
         arts.forEach(function (a) { a.hidden = true; });
         function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -1160,6 +1161,7 @@
         });
         function sync() {
             var id = decodeURIComponent(location.hash.slice(1));
+            if (alias[id]) { id = alias[id]; history.replaceState(null, '', '#' + id); }
             if (ids.indexOf(id) >= 0) { if (cur !== id) show(id, 'none'); }
             else if (dlg.open) hide();
         }

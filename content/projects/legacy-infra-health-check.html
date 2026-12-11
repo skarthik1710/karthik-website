@@ -1,9 +1,9 @@
 <section class="proj" id="infra-health-check" aria-labelledby="infra-health-check-title">
 <div class="proj-head">
 <div class="proj-meta"><span class="sec-idx">04 / 06</span>
-<a class="proj-chip link" href="#platform">Runs on the platform <span aria-hidden="true">↑</span></a>
+<a class="proj-chip link" href="#agent-framework">Runs on the first-generation platform <span aria-hidden="true">↑</span></a>
 </div>
-<h2 class="proj-title" id="infra-health-check-title">Infra Health Check Agent</h2>
+<h2 class="proj-title" id="infra-health-check-title">Infra health check agent</h2>
 <p class="proj-tagline">Turns raw multi-site infrastructure health-check exports into structured, severity-labeled findings, issues tracked across runs, and reports ready to share.</p></div>
 <div class="pwv">
 <div class="pwv-card problem"><h3>Problem</h3><p>Routine health checks across multi-site hyperconverged infrastructure (servers where compute and storage are combined) produce large raw JSON exports from automated check scripts, one per site, host or scan. Engineers read them by hand, so issues get skimmed or missed. A problem that keeps coming back looks new each time, and turning the output into a stakeholder report is manual work repeated every cycle.</p></div>
@@ -12,9 +12,9 @@
 </div>
 <figure class="arch">
 <div class="arch-head"><span class="arch-dot" aria-hidden="true"></span><span>Architecture — layered view</span><span class="arch-stack">6 layers · 15 components</span><span class="arch-swipe" aria-hidden="true">swipe →</span></div>
-<div class="dg-scroll" tabindex="0" role="region" aria-label="Infra Health Check Agent architecture diagram (scrolls sideways on small screens)">
+<div class="dg-scroll" tabindex="0" role="region" aria-label="Infra health check agent architecture diagram (scrolls sideways on small screens)">
 <svg class="dg" viewBox="0 0 1000 740" role="group" aria-labelledby="infra-health-check-dg-title infra-health-check-dg-desc">
-<title id="infra-health-check-dg-title">Infra Health Check Agent: layered architecture</title>
+<title id="infra-health-check-dg-title">Infra health check agent: layered architecture</title>
 <desc id="infra-health-check-dg-desc">Layers from top to bottom: Experience, Access &amp; governance, Input safety, Orchestration, Reasoning, Storage &amp; outputs. Numbered arrows follow the key flow listed below the diagram. Components outlined in orange link to the playbook section on how that part is built.</desc>
 <defs><marker id="infra-health-check-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-arrow"/></marker></defs>
 <rect class="dg-band" x="28.0" y="14.0" width="228.0" height="155.0" rx="12"/>
@@ -88,7 +88,7 @@
 </div>
 <figcaption class="arch-legend"><span><i class="lg-badge" aria-hidden="true">1</i> numbered arrow = flow step</span><span><i class="lg-node pb" aria-hidden="true"></i> orange outline = opens its playbook section</span><span><i class="lg-dash" aria-hidden="true"></i> dashed = deploy or check path</span></figcaption>
 </figure>
-<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How a request moves through it</h3>
+<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How a health check moves through it</h3>
 <ol class="flow" data-proj="infra-health-check">
 <li class="flow-step" data-step="1" tabindex="0"><span class="flow-n" aria-hidden="true">1</span><span class="flow-txt"><span class="sr-only">Step 1: </span>An engineer drops one or more health-check JSON exports into the console. The browser joins them, adds a header for each file and compresses the payload.</span></li>
 <li class="flow-step" data-step="2" tabindex="0"><span class="flow-n" aria-hidden="true">2</span><span class="flow-txt"><span class="sr-only">Step 2: </span>The API checks the user against the allowlist, applies the per-user upload rate limit and decompresses the payload.</span></li>
