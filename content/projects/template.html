@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-season="summer">
+<html lang="en" data-calm="summer">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -16,10 +16,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet"/>
     <script>if ('showModal' in document.createElement('dialog')) document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="/fx.css"/>
-    <link rel="stylesheet" href="/seasons.css?v=20261126s"/>
-    <script src="/seasons.js?v=20261126s" defer></script>
+    <link rel="stylesheet" href="/type-system.css?v=20261210b"/>
+    <link rel="stylesheet" href="/calm.css?v=20261210d"/>
+    <script src="/calm.js?v=20261210b" defer></script>
+    <link rel="stylesheet" href="/weather.css?v=20261211d"/>
+    <script src="/weather.js?v=20261211d" defer></script>
+    <link rel="stylesheet" href="/projects-story.css?v=20261210b"/>
+    <link rel="stylesheet" href="/practice-band.css?v=20261210a"/>
+    <link rel="stylesheet" href="/projects-calm.css?v=20261211b"/>
+    <script src="/practice-band.js?v=20261210a" defer></script>
+    <script src="/projects-story.js?v=20261210b" defer></script>
     <script src="/fx.js" defer></script>
     <style>
         /* ── DESIGN TOKENS (Ember) ── */
@@ -813,7 +822,6 @@
 
 <!-- ── PAGE HERO ── -->
 <header class="page-hero">
-    <canvas class="fx-embers" aria-hidden="true"></canvas>
     <div class="wrap hero-split">
         <div>
             <div class="kicker">Projects · Architecture in detail</div>
@@ -846,11 +854,35 @@
     </div>
 </header>
 
+<!-- ── SCROLL STORY: THE STACK ── -->
+<section class="ps" id="stack-story" aria-label="The shape of every build: six layers, a control plane and a delivery plane">
+  <div class="ps-pin">
+    <div class="wrap ps-grid">
+      <div class="ps-copy">
+        <div class="ps-rail"><span class="ps-count"><b>01</b> / 08</span><span class="ps-bar"><i></i></span></div>
+        <p class="ps-h">Every agent I build is a stack. Scroll to read it layer by layer, then open any project below to see its own.</p>
+        <div class="ps-steps">
+          <article class="ps-step"><span class="ps-no">Layer 1</span><h3>Channels &amp; experience</h3><p>Where people meet the agent, and how work reaches it without anyone asking.</p><ul class="ps-kw"><li>Chat</li><li>Embedded UI</li><li>Email</li><li>Tickets</li><li>Event and schedule triggers</li><li>Streaming</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 2</span><h3>Orchestration</h3><p>Plain, deterministic workflow decides the path, so the model is not asked to do what code can do reliably.</p><ul class="ps-kw"><li>Deterministic workflow</li><li>Routing</li><li>Durable execution</li><li>Waiting for a human</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 3</span><h3>Agent harness</h3><p>The reasoning loop, held to a budget and a typed output.</p><ul class="ps-kw"><li>Reasoning loop</li><li>Context assembly</li><li>Memory access</li><li>Budgets</li><li>Structured output</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 4</span><h3>Model access</h3><p>Every model call goes through one gateway, so identity, limits and cost are controlled in one place.</p><ul class="ps-kw"><li>Model gateway</li><li>Routing</li><li>Version pinning</li><li>Quotas</li><li>Failover</li><li>Chargeback</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 5</span><h3>Tools &amp; interoperability</h3><p>The agent reaches real systems only through typed, registered tools.</p><ul class="ps-kw"><li>Tool gateway</li><li>MCP servers</li><li>A2A agents</li><li>Code sandboxes</li><li>Curated registry</li></ul><a href="/playbook.html#integration-and-interoperability">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Layer 6</span><h3>Knowledge &amp; state</h3><p>What the agent remembers, and who is allowed to see it.</p><ul class="ps-kw"><li>Session event log</li><li>Long-term memory</li><li>Artifacts</li><li>Permission-aware retrieval</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Across every layer</span><h3>Control plane</h3><p>The controls that hold the whole stack to account.</p><ul class="ps-kw"><li>Identity</li><li>Policy-as-code</li><li>Audit</li><li>Telemetry</li><li>Evals</li><li>Agent registry</li><li>Kill switch</li></ul><a href="/playbook.html#the-production-control-stack">How to build this →</a></article>
+          <article class="ps-step"><span class="ps-no">Underneath</span><h3>Delivery plane</h3><p>How it ships: every change gated, signed and repeatable.</p><ul class="ps-kw"><li>CI/CD</li><li>Supply chain</li><li>GitOps</li><li>Eval gates</li><li>AI-BOMs</li><li>Signed artefacts</li></ul><a href="/playbook.html#the-delivery-pipeline-commit-to-production">How to build this →</a></article>
+        </div>
+      </div>
+      <div class="ps-art" aria-hidden="true"><div class="ps-scene"></div></div>
+    </div>
+  </div>
+  <div class="ps-cta"><div class="wrap"><strong>Now see it in the builds.</strong><span>Every project below is drawn as its own stack, layer by layer.</span></div></div>
+</section>
+
 <!-- ── PROJECT GRID ── -->
 <main class="wrap proj-main">
 <section class="pgrid-wrap" id="project-index" aria-labelledby="grid-title">
     <div class="pgrid-head">
-        <div class="kicker"><!--PROJECT_COUNT--> projects · strongest first</div>
+        <div class="kicker"><!--PROJECT_COUNT--> projects · the framework first, then the agents</div>
         <h2 id="grid-title">Pick a project. Every click goes one layer deeper.</h2>
     </div>
 <!--PROJECT_CARDS-->
@@ -861,6 +893,70 @@
     stack and the delivery pipeline these projects use, in a vendor-neutral form you can apply to your own agents.</p>
 </div>
 </main>
+
+<section id="how-i-work" class="practice studio-dark" aria-label="How I work: four rules and the Copilot enablement playbook">
+  <div class="wrap">
+    <div class="dark-head">
+      <div>
+        <div class="dark-eyebrow">How I work</div>
+        <h2 data-reveal>Four rules I don't bend.</h2>
+      </div>
+      <p data-reveal>Most enterprise AI stalls between an exciting demo and everyday business use. These four habits are how I keep initiatives grounded and moving.</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-cell" data-reveal>
+        <div class="rule-idx">01</div>
+        <h3>Measure before you launch.</h3>
+        <p>Test accuracy, reliability, and user satisfaction with clear scoring rubrics before rolling anything out to your workforce. Never ship on gut feel.</p>
+      </div>
+      <div class="rule-cell" data-reveal>
+        <div class="rule-idx">02</div>
+        <h3>Build trust in from day one.</h3>
+        <p>Privacy protection, clear approval rules, human sign-off on sensitive actions, and full auditability — engineered in early so security and legal say yes.</p>
+      </div>
+      <div class="rule-cell" data-reveal>
+        <div class="rule-idx">03</div>
+        <h3>Adoption is the real product.</h3>
+        <p>Technology is 30% of the transformation. Readiness, plain communication, peer champions, and leaders modeling usage carry the other 70%.</p>
+      </div>
+      <div class="rule-cell" data-reveal>
+        <div class="rule-idx">04</div>
+        <h3>Respect the budget.</h3>
+        <p>Use simple automation whenever AI is overkill, keep infrastructure lean, and design every initiative so operating costs stay predictable as usage grows.</p>
+      </div>
+    </div>
+
+    <div class="copilot-bench" data-reveal>
+      <div class="bench-top">
+        <h3>The Copilot Enablement Playbook</h3>
+        <span>Interactive 12-Week Rollout · Click any phase</span>
+      </div>
+      <div class="gantt-strip" role="tablist" aria-label="Copilot 12-week phases">
+        <button type="button" class="gantt-phase active" role="tab" aria-selected="true" data-phase="0">
+          <span class="gantt-wk">Weeks 1 – 2</span>
+          <span class="gantt-name">Mobilize</span>
+        </button>
+        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="1">
+          <span class="gantt-wk">Weeks 3 – 6</span>
+          <span class="gantt-name">Skill Foundation</span>
+        </button>
+        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="2">
+          <span class="gantt-wk">Weeks 6 – 9</span>
+          <span class="gantt-name">Embedded Enablement</span>
+        </button>
+        <button type="button" class="gantt-phase" role="tab" aria-selected="false" data-phase="3">
+          <span class="gantt-wk">Weeks 10 – 12</span>
+          <span class="gantt-name">Review &amp; Direction</span>
+        </button>
+      </div>
+      <div class="gantt-detail" id="gantt-detail">
+        <span class="gantt-detail-tag" id="gantt-tag">PHASE 01 · MOBILIZE (WEEKS 1–2)</span>
+        <p id="gantt-text">Measure team readiness, align executive sponsors, identify credible peer champions inside each department, and pick real daily workflows (email, meetings, briefs) instead of generic prompt classes.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ── PROJECT DETAIL (dialog; shown inline when JavaScript or <dialog> is unavailable) ── -->
 <dialog id="proj-dialog" class="pdlg" aria-labelledby="grid-title">
@@ -1007,6 +1103,7 @@
         var body = dlg.querySelector('.pdlg-body'), pos = dlg.querySelector('.pdlg-pos');
         var barTitle = dlg.querySelector('.pdlg-title'), navs = dlg.querySelectorAll('.pdlg-nav');
         var cur = null, opener = null, closing = false;
+        var alias = /*PROJECT_ALIASES*/{};   // ids of projects that were merged into another one
         arts.forEach(function (a) { a.hidden = true; });
         function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -1064,6 +1161,7 @@
         });
         function sync() {
             var id = decodeURIComponent(location.hash.slice(1));
+            if (alias[id]) { id = alias[id]; history.replaceState(null, '', '#' + id); }
             if (ids.indexOf(id) >= 0) { if (cur !== id) show(id, 'none'); }
             else if (dlg.open) hide();
         }

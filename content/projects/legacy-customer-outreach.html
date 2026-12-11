@@ -1,10 +1,12 @@
 <section class="proj" id="customer-outreach" aria-labelledby="customer-outreach-title">
 <div class="proj-head">
 <div class="proj-meta"><span class="sec-idx">06 / 06</span>
+<span class="proj-chip">Built</span>
 <span class="proj-chip">Vertex AI</span>
 </div>
-<h2 class="proj-title" id="customer-outreach-title">Customer Outreach Agent</h2>
+<h2 class="proj-title" id="customer-outreach-title">Customer outreach agent</h2>
 <p class="proj-tagline">Evidence-gated customer outreach: research, score, then draft, with a human reviewing every message.</p></div>
+<div class="built-on"><h3>My role</h3><p>Built it.</p></div>
 <div class="pwv">
 <div class="pwv-card problem"><h3>Problem</h3><p>Researching an account properly before reaching out takes hours per customer. You have to work out its current strategic priorities and which services actually fit them. Without that research, outreach at scale turns into generic, low-relevance messages.</p></div>
 <div class="pwv-card what-it-does"><h3>What it does</h3><p>For each target account, the agent researches the customer&#x27;s current strategic priorities using real-time web search, maps them to a service portfolio, and scores the fit out of 100. Only opportunities scoring 80 or above go on to drafting. For those, the agent writes personalized outreach grounded in the customer&#x27;s actual goals, and a human reviews every draft before anything reaches a customer. Research, scoring and drafting run end to end from a single command. I designed and built it.</p></div>
@@ -12,9 +14,9 @@
 </div>
 <figure class="arch">
 <div class="arch-head"><span class="arch-dot" aria-hidden="true"></span><span>Architecture — layered view</span><span class="arch-stack">5 layers · 7 components</span><span class="arch-swipe" aria-hidden="true">swipe →</span></div>
-<div class="dg-scroll" tabindex="0" role="region" aria-label="Customer Outreach Agent architecture diagram (scrolls sideways on small screens)">
+<div class="dg-scroll" tabindex="0" role="region" aria-label="Customer outreach agent architecture diagram (scrolls sideways on small screens)">
 <svg class="dg" viewBox="0 0 1000 506" role="group" aria-labelledby="customer-outreach-dg-title customer-outreach-dg-desc">
-<title id="customer-outreach-dg-title">Customer Outreach Agent: layered architecture</title>
+<title id="customer-outreach-dg-title">Customer outreach agent: layered architecture</title>
 <desc id="customer-outreach-dg-desc">Layers from top to bottom: Trigger, Research, Reasoning and scoring, Generation, Human review. Numbered arrows follow the key flow listed below the diagram. Components outlined in orange link to the playbook section on how that part is built.</desc>
 <defs><marker id="customer-outreach-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-arrow"/></marker></defs>
 <rect class="dg-band" x="260.0" y="14.0" width="228.0" height="126.0" rx="12"/>
@@ -58,7 +60,7 @@
 </div>
 <figcaption class="arch-legend"><span><i class="lg-badge" aria-hidden="true">1</i> numbered arrow = flow step</span><span><i class="lg-node pb" aria-hidden="true"></i> orange outline = opens its playbook section</span><span><i class="lg-dash" aria-hidden="true"></i> dashed = deploy or check path</span></figcaption>
 </figure>
-<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How a request moves through it</h3>
+<div class="block"><h3 class="block-title"><span class="bt-k">Flow</span>How an account moves through it</h3>
 <ol class="flow" data-proj="customer-outreach">
 <li class="flow-step" data-step="1" tabindex="0"><span class="flow-n" aria-hidden="true">1</span><span class="flow-txt"><span class="sr-only">Step 1: </span>A single command starts a run over the target accounts.</span></li>
 <li class="flow-step" data-step="2" tabindex="0"><span class="flow-n" aria-hidden="true">2</span><span class="flow-txt"><span class="sr-only">Step 2: </span>For each account, the agent researches the customer&#x27;s current strategic priorities using real-time web search.</span></li>

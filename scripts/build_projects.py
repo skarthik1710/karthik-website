@@ -4,7 +4,7 @@
     python3 scripts/build_projects.py
 
 Inputs (all in content/projects/):
-  template.html          page frame with <!--PROJECT_CARDS-->, <!--PROJECT_DETAILS-->, <!--PROJECT_STATS--> and
+  template.html          page frame with /*PROJECT_ALIASES*/{} (old ids that open a merged project), <!--PROJECT_CARDS-->, <!--PROJECT_DETAILS-->, <!--PROJECT_STATS--> and
                          <!--PROJECT_COUNT--> markers
   projects.json          "order" (rank, best first), index labels, and specs for projects rendered here
   legacy-<id>.html       hand-built sections kept verbatim (only their "NN / MM" index is renumbered)
@@ -220,7 +220,13 @@ def section(p):
     out.append("\n".join(comp))
     rows = [f'<div class="scope-row"><div class="scope-key">{E(c["name"])}</div><div class="scope-val">{E(c["how"])}'
             f'{pb_link(c["pb"]) if c.get("pb") else ""}</div></div>' for c in p["controls"]]
-    out.append('<div class="block"><h3 class="block-title"><span class="bt-k">Controls</span>Guardrails built in</h3><div class="scope controls">\n'
+    if p.get("framework"):
+        items = ", ".join(p["framework"])
+        rows.insert(0, f'<div class="scope-row from-fw"><div class="scope-key">From the framework</div><div class="scope-val">{E(items)} '
+                       f'come from the <a class="inline-link" href="#agent-framework">governed agent framework →</a>'
+                       f'{pb_link("the-production-control-stack")}</div></div>')
+    title = "What this agent adds" if p.get("framework") else "Guardrails built in"
+    out.append(f'<div class="block"><h3 class="block-title"><span class="bt-k">Controls</span>{title}</h3><div class="scope controls">\n'
                + "\n".join(rows) + "\n</div></div>")
     out.append('<div class="hitl"><div class="hitl-k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/>'
                '<path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Human in the loop</div>'
@@ -391,7 +397,14 @@ def main():
     sections = [re.sub(r'<span class="sec-idx">\d+ / \d+</span>', f'<span class="sec-idx">{i:02d} / {total:02d}</span>', s, count=1)
                 for i, s in enumerate(sections, 1)]
     parts = [Parts(s, pid) for s, pid in zip(sections, order)]
-    cards = '<ol class="pgrid">\n' + "\n".join(card(p) for p in parts) + "\n</ol>"
+    by_id = {p.pid: p for p in parts}
+    groups = spec.get("groups") or [{"title": "", "ids": order}]
+    if [i for g in groups for i in g["ids"]] != order:
+        sys.exit("build_projects: groups must list every project exactly once, in order")
+    cards = "\n".join(
+        (f'<h3 class="pg-group">{E(g["title"])}</h3>\n' if g["title"] else "")
+        + f'<ol class="pgrid{" pgrid-lead" if len(g["ids"]) == 1 else ""}">\n' + "\n".join(card(by_id[i]) for i in g["ids"]) + "\n</ol>"
+        for g in groups)
     details = "\n".join(detail(p) for p in parts)
     stats = (f'<div class="ph-stat"><b>{total}</b><span>projects</span></div>'
              f'<div class="ph-stat"><b>{sum(len(p.layers) for p in parts)}</b><span>architecture layers</span></div>'
@@ -400,6 +413,11 @@ def main():
     for marker in ("<!--PROJECT_CARDS-->", "<!--PROJECT_DETAILS-->", "<!--PROJECT_STATS-->", "<!--PROJECT_COUNT-->"):
         if marker not in tpl:
             sys.exit(f"build_projects: template is missing {marker}")
+    aliases = spec.get("aliases", {})
+    for old, new_id in aliases.items():
+        if new_id not in order or old in order:
+            sys.exit(f"build_projects: bad alias {old} -> {new_id}")
+    tpl = tpl.replace("/*PROJECT_ALIASES*/{}", json.dumps(aliases, sort_keys=True))
     page = (tpl.replace("<!--PROJECT_CARDS-->", cards).replace("<!--PROJECT_DETAILS-->", details)
             .replace("<!--PROJECT_STATS-->", stats).replace("<!--PROJECT_COUNT-->", str(total)))
     ids = re.findall(r'\sid="([^"]+)"', page)
