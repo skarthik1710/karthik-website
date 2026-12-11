@@ -973,7 +973,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       </div>
       <div class="frame-counter" id="frame-counter" aria-live="polite">
         2007
-        <small id="frame-sub">CHAPTER 01 / 08</small>
+        <small id="frame-sub">CHAPTER 01 / 09</small>
       </div>
     </div>
 
@@ -984,10 +984,11 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
           <button class="rail-node" role="tab" id="t-2011" aria-controls="p-2011" aria-selected="false" tabindex="-1" data-yr="2011" data-idx="02" data-col="#3B49C8"><b>2011</b><span>HP · Finance</span></button>
           <button class="rail-node" role="tab" id="t-2015" aria-controls="p-2015" aria-selected="false" tabindex="-1" data-yr="2015" data-idx="03" data-col="#B8472A"><b>2015</b><span>Atos · Finance</span></button>
           <button class="rail-node" role="tab" id="t-2017" aria-controls="p-2017" aria-selected="false" tabindex="-1" data-yr="2017" data-idx="04" data-col="#0C8C66"><b>2017</b><span>Atos · Automation</span></button>
-          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="05" data-col="#0E7490"><b>2023</b><span>Utility · IT Ops</span></button>
-          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="06" data-col="#1E54D6"><b>2024</b><span>Microsoft · AI</span></button>
-          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="07" data-col="#E09112"><b>2025</b><span>Healthcare</span></button>
-          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="08" data-col="#E24A28"><b>Now</b><span>Practice Head</span></button>
+          <button class="rail-node" role="tab" id="t-2022" aria-controls="p-2022" aria-selected="false" tabindex="-1" data-yr="2022" data-idx="05" data-col="#2A9DA8"><b>2022</b><span>US · Onboarding</span></button>
+          <button class="rail-node" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1" data-yr="2023" data-idx="06" data-col="#0E7490"><b>2023</b><span>Utility · IT Ops</span></button>
+          <button class="rail-node" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1" data-yr="2024" data-idx="07" data-col="#1E54D6"><b>2024</b><span>Microsoft · AI</span></button>
+          <button class="rail-node" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1" data-yr="2025" data-idx="08" data-col="#E09112"><b>2025</b><span>Healthcare</span></button>
+          <button class="rail-node now" role="tab" id="t-now" aria-controls="p-now" aria-selected="false" tabindex="-1" data-yr="NOW" data-idx="09" data-col="#E24A28"><b>Now</b><span>Practice Head</span></button>
         </div>
         <div class="rail-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> or pick a year</div>
       </div>
@@ -1033,10 +1034,17 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
           <div class="chapter-fact"><span>50+ → 140+ automations</span><span>16 business units</span></div>
         </article>
 
+        <article class="chapter" role="tabpanel" id="p-2022" aria-labelledby="t-2022" hidden>
+          <div class="m-year">2022 · ATOS NORTH AMERICA — ENERGY UTILITY ONBOARDING</div>
+          <h3>Day-one ready, before a new hire opens their laptop.</h3>
+          <p>Moved to North America in Apr 2022 as Senior Automation Consultant for a major energy utility's employee onboarding program — leading an onshore/offshore ServiceNow squad to automate end-to-end provisioning and cut lead time so every new hire's equipment and system accesses were ready and working on Day 1.</p>
+          <div class="chapter-fact"><span>Apr 2022 – Apr 2023 · North America</span><span>ServiceNow Day-1 onboarding automation</span></div>
+        </article>
+
         <article class="chapter" role="tabpanel" id="p-2023" aria-labelledby="t-2023" hidden>
           <div class="m-year">2023 · ENERGY UTILITY — PREDICTIVE IT OPERATIONS</div>
           <h3>Proactive operations across a 40,000-device estate.</h3>
-          <p>Led AIOps (Nexthink &amp; ServiceNow) alongside enterprise backup and recovery for a major energy utility — shifting IT operations from reactive firefighting to measured, proactive reliability.</p>
+          <p>Continued with the same energy utility leading AIOps (Nexthink &amp; ServiceNow) alongside enterprise backup and recovery — shifting IT operations from reactive firefighting to measured, proactive reliability across 40,000 devices.</p>
           <div class="chapter-fact"><span>40,000-device estate</span><span>Predictive IT operations &amp; resilience</span></div>
         </article>
 
@@ -1186,7 +1194,7 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
       });
       var col = tabs[i].getAttribute('data-col');
       if (story && col) story.style.setProperty('--ch-col', col);
-      if (counter) counter.innerHTML = tabs[i].getAttribute('data-yr') + '<small id="frame-sub">CHAPTER ' + tabs[i].getAttribute('data-idx') + ' / 08</small>';
+      if (counter) counter.innerHTML = tabs[i].getAttribute('data-yr') + '<small id="frame-sub">CHAPTER ' + tabs[i].getAttribute('data-idx') + ' / 09</small>';
       if (focus) tabs[i].focus();
     }
     tabs.forEach(function (t, i) {
