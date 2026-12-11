@@ -137,8 +137,8 @@ html[data-calm] .modal-byline { font-family: var(--np-serif); font-style: italic
     html[data-calm] .np-mast .wrap { padding: 0 1.2rem; }
     html[data-calm] .np-dateline { grid-template-columns: 1fr; text-align: center; gap: 0.15rem; }
     html[data-calm] .np-dateline span:first-child, html[data-calm] .np-dateline span:last-child { text-align: center; }
-    html[data-calm] .filter-row { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
-    html[data-calm] .filter-tab { white-space: nowrap; padding: 0.35rem 0.8rem; }
+    html[data-calm] .filter-row { justify-content: center; overflow-x: auto; flex-wrap: nowrap; }
+    html[data-calm] .filter-tab { white-space: nowrap; padding: 0.35rem 0.5rem; font-size: 0.66rem; letter-spacing: 0.09em; }
     html[data-calm] .articles-grid { grid-template-columns: 1fr; }
     html[data-calm] .articles-grid .article-card, html[data-calm] .articles-grid .article-card:nth-child(n) { padding: 0 0 1.3rem; border-right: none; }
     html[data-calm] .np-subscribe .subscribe-form { flex-wrap: wrap; }
