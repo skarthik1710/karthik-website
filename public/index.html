@@ -712,6 +712,26 @@ footer { background: #0E121B; color: #8B96A8; border-top: 1px solid rgba(255, 25
 <script src="/weather.js?v=20261211d" defer></script>
 <script src="/home-opening.js?v=20261210b" defer></script>
 <script src="/fx.js?v=20261209" defer></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXE4XL3D58"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QXE4XL3D58');
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/\/resume\/|\.(pdf|docx)(\?|$)/i.test(href)) {
+          gtag('event', 'resume_download', { link_url: href });
+        } else if (/^mailto:/i.test(href)) {
+          gtag('event', 'contact_email_click', { link_url: href });
+        } else if (/linkedin\.com|github\.com|credly\.com/i.test(href)) {
+          gtag('event', 'outbound_profile_click', { link_url: href });
+        }
+      });
+    </script>
 </head>
 <body>
 

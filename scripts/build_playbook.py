@@ -827,6 +827,26 @@ def main():
       "description": "{DESCRIPTION}", "author": {{"@type": "Person", "name": "Karthikeyan Selvam",
       "url": "https://karthikeyanselvam.com/"}}, "datePublished": "2026-11-25", "url": "{URL}"}}
     </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXE4XL3D58"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', 'G-QXE4XL3D58');
+      document.addEventListener('click', function(e) {{
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/\/resume\/|\.(pdf|docx)(\?|$)/i.test(href)) {{
+          gtag('event', 'resume_download', {{ link_url: href }});
+        }} else if (/^mailto:/i.test(href)) {{
+          gtag('event', 'contact_email_click', {{ link_url: href }});
+        }} else if (/linkedin\.com|github\.com|credly\.com/i.test(href)) {{
+          gtag('event', 'outbound_profile_click', {{ link_url: href }});
+        }}
+      }});
+    </script>
 </head>
 <body>
 
