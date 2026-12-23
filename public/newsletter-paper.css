@@ -145,4 +145,138 @@ html[data-calm] .modal-byline { font-family: var(--np-serif); font-style: italic
     html[data-calm] .np-subscribe .subscribe-form input { min-width: 0; flex: 1 1 100%; }
     html[data-calm] .modal-box { padding: 2rem 1.3rem 2.2rem; }
     html[data-calm] .modal-body { font-size: 1.06rem; }
+    .np-section-tabs { gap: 0.4rem; }
+    .np-sec-tab { padding: 0.65rem 0.9rem; font-size: 0.68rem; }
+    .guide-head { flex-direction: column; align-items: flex-start; }
+    .guide-ch summary { padding: 1rem 0.9rem; }
+    .guide-ch-body { padding: 0 0.9rem 1.2rem; }
 }
+
+/* ── top-level section switcher: Weekly Newsletter | Enterprise AI Guide ── */
+.np-section-tabs {
+    display: flex; justify-content: center; align-items: center; gap: 0.8rem;
+    padding: 0.85rem 0; border-bottom: 2px solid var(--np-rule); margin-bottom: 0.2rem;
+}
+.np-sec-tab {
+    background: none; border: 1px solid transparent; cursor: pointer;
+    padding: 0.55rem 1.25rem;
+    font-family: var(--font-mono, monospace); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.np-sec-tab:hover { color: var(--np-ink); border-color: var(--line-strong); }
+.np-sec-tab.active {
+    color: #fff; background: var(--np-ink); border-color: var(--np-ink);
+}
+.np-sec-tab .tab-pill {
+    margin-left: 0.5rem; font-size: 0.62rem; opacity: 0.78;
+}
+
+/* ── Enterprise AI Guide (15 chapters) ── */
+.guide-section { padding: 2.2rem 0 3.2rem; }
+.guide-section[hidden] { display: none; }
+.guide-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem;
+    padding-bottom: 1.4rem; margin-bottom: 1.6rem; border-bottom: 3px double var(--np-rule);
+}
+.guide-kicker {
+    font-family: var(--font-mono, monospace); font-size: 0.68rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.45rem;
+}
+.guide-head h2 {
+    font-family: var(--np-display); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    line-height: 1.08; color: var(--np-ink); margin: 0 0 0.5rem;
+}
+.guide-head p {
+    font-family: var(--np-serif); font-size: 1.04rem; line-height: 1.55;
+    color: #3b4152; max-width: 46em; margin: 0;
+}
+.guide-controls { display: flex; gap: 0.5rem; flex: none; }
+.guide-btn {
+    background: none; border: 1px solid var(--np-rule); cursor: pointer;
+    padding: 0.45rem 0.9rem; font-family: var(--font-mono, monospace);
+    font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--np-ink); transition: background 0.15s, color 0.15s;
+}
+.guide-btn:hover { background: var(--np-ink); color: #fff; }
+
+.guide-intro {
+    font-family: var(--np-serif); font-size: 1.04rem; line-height: 1.68;
+    color: #262b3a; margin-bottom: 1.8rem; padding: 1.1rem 1.35rem;
+    border-left: 3px solid var(--accent); background: rgba(23, 26, 38, 0.03);
+}
+.guide-intro p + p { margin-top: 0.75rem; }
+
+.guide-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.guide-ch {
+    border: 1px solid var(--line-strong); background: #fbfaf6;
+    transition: border-color 0.18s;
+}
+.guide-ch[open] { border-color: var(--np-rule); }
+.guide-ch summary {
+    list-style: none; cursor: pointer; padding: 1.1rem 1.4rem;
+    display: flex; align-items: baseline; gap: 1rem;
+    font-family: var(--np-display); font-weight: 700; font-size: 1.2rem;
+    line-height: 1.25; color: var(--np-ink); user-select: none;
+}
+.guide-ch summary::-webkit-details-marker { display: none; }
+.guide-ch-num {
+    font-family: var(--font-mono, monospace); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.1em; color: var(--accent); flex: none; min-width: 2rem;
+}
+.guide-ch-title { flex: 1; }
+.guide-ch-toggle {
+    font-family: var(--font-mono, monospace); font-size: 0.85rem; color: var(--muted);
+    flex: none; transition: transform 0.2s;
+}
+.guide-ch[open] .guide-ch-toggle { transform: rotate(45deg); color: var(--accent); }
+.guide-ch-body {
+    padding: 0.2rem 1.4rem 1.6rem 4.4rem;
+    border-top: 1px dashed var(--line-strong);
+    font-family: var(--np-serif); font-size: 1.03rem; line-height: 1.72; color: #20242f;
+}
+@media (max-width: 720px) { .guide-ch-body { padding: 0.2rem 1rem 1.3rem; } }
+.guide-ch-body > * + * { margin-top: 0.95rem; }
+.guide-ch-body h3 {
+    font-family: var(--np-display); font-weight: 700; font-size: 1.18rem;
+    color: var(--np-ink); margin-top: 1.5rem; margin-bottom: 0.4rem;
+}
+.guide-ch-body h4 {
+    font-family: var(--font-mono, monospace); font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin-top: 1.2rem;
+}
+.guide-ch-body ul, .guide-ch-body ol { padding-left: 1.4rem; }
+.guide-ch-body li + li { margin-top: 0.35rem; }
+.guide-ch-body strong { color: var(--np-ink); }
+.guide-ch-body blockquote {
+    border-left: 3px solid var(--accent); padding: 0.55rem 1rem;
+    background: rgba(23, 26, 38, 0.03); font-style: italic; color: #363c4d;
+}
+.guide-ch-body code {
+    font-family: var(--font-mono, monospace); font-size: 0.86em;
+    background: rgba(23, 26, 38, 0.06); padding: 0.12rem 0.35rem; border-radius: 3px;
+}
+.guide-ch-body pre {
+    background: #171a26; color: #f3ede7; padding: 1rem 1.15rem; overflow-x: auto;
+    font-family: var(--font-mono, monospace); font-size: 0.82rem; line-height: 1.55;
+}
+.guide-ch-body pre code { background: none; padding: 0; color: inherit; }
+.guide-ch-body a { color: var(--accent); text-underline-offset: 3px; }
+.guide-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.guide-ch-body table {
+    width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 0.88rem;
+}
+.guide-ch-body th, .guide-ch-body td {
+    text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line-strong);
+    vertical-align: top;
+}
+.guide-ch-body th {
+    font-family: var(--font-mono, monospace); font-size: 0.7rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--np-ink); border-bottom: 2px solid var(--np-rule);
+}
+.guide-cite {
+    font-family: var(--font-mono, monospace); font-size: 0.76em; color: var(--accent);
+    text-decoration: none; vertical-align: super; padding: 0 0.08em;
+}
+.guide-cite:hover { text-decoration: underline; }
+

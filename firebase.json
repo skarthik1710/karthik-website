@@ -10,6 +10,18 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/playbook.html",
+        "destination": "/newsletter.html#guide",
+        "type": 301
+      },
+      {
+        "source": "/playbook",
+        "destination": "/newsletter.html#guide",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**",

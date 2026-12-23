@@ -1,0 +1,104 @@
+[
+  {
+    "id": "microsoft-copilot-entra",
+    "client": "Microsoft",
+    "period": "Jul 2024 – Mar 2025",
+    "name": "Microsoft Copilot for Entra — Pre-GA Quality & Evaluation",
+    "tagline": "Built the pre-GA evaluation framework, grading rubric, and calibration process directly with Microsoft Engineering to improve Security Copilot for Entra before general availability.",
+    "role": "Technical Service Delivery Manager working directly with Microsoft stakeholders and engineering teams to assess response quality, identify defects, and package a reusable Copilot quality-analysis offering.",
+    "problem": "Before general availability, Copilot for Entra needed structured, repeatable evaluation across language accuracy, technical correctness, and real-world administrator satisfaction — not ad-hoc spot checks.",
+    "what": "Authored the end-to-end delivery plan and multi-dimensional grading rubric (language accuracy, technical correctness, grounding, and user satisfaction), ran evaluator calibration sessions, and triaged defects directly with Microsoft Engineering.",
+    "value": "Logged 83 bugs with Microsoft Engineering (19 resolved, including 6 critical fixes prior to GA), materially lifted pre-GA response quality, and packaged the methodology into a reusable Copilot quality-analysis offering.",
+    "highlights": [
+      "Direct partnership with Microsoft stakeholders & engineering teams",
+      "83 bugs logged · 19 resolved · 6 critical pre-GA fixes",
+      "Reusable Copilot quality-analysis & rubric offering"
+    ],
+    "stack": ["Microsoft Security Copilot", "Microsoft Entra ID", "LLM Evaluation Rubrics", "Quality Calibration", "Defect Triage"]
+  },
+  {
+    "id": "energy-utility-aiops",
+    "client": "Major Energy Utility · UK & US",
+    "period": "Apr 2023 – Jun 2024",
+    "name": "40,000-Device Digital Experience & AIOps Platform",
+    "tagline": "Product Owner and automation lead for a proactive digital experience management and ServiceNow AIOps roadmap spanning 40,000 endpoints across UK and US operations.",
+    "role": "Automation Consultant & Product Owner owning the roadmap, backlog prioritization, and stakeholder alignment across IT operations, engineering, and executive sponsors.",
+    "problem": "Reactive IT support across a 40,000-device utility estate led to recurring endpoint disruptions, slow root-cause diagnosis, and high incident volume.",
+    "what": "Scaled an on-time, on-budget AIOps proof of concept into a proactive Digital Experience Management (DEM) capability combining Nexthink telemetry with ServiceNow AIOps and automated self-healing remediation workflows.",
+    "value": "Shifted workplace operations from reactive ticket firefighting to proactive issue detection and automated remediation across 40,000 devices, earning executive recognition ('lead from the front brilliantly').",
+    "highlights": [
+      "40,000-device estate across UK & US utility operations",
+      "AIOps POC delivered on time and on budget",
+      "Proactive telemetry & automated remediation"
+    ],
+    "stack": ["Nexthink", "ServiceNow AIOps", "Product Ownership", "Endpoint Automation", "Agile Delivery"]
+  },
+  {
+    "id": "energy-utility-backup-recovery",
+    "client": "Major Energy Utility · UK & US",
+    "period": "Apr 2023 – Jun 2024",
+    "name": "Enterprise Backup & Recovery Modernization (Quest)",
+    "tagline": "End-to-end delivery of a Quest enterprise backup and disaster recovery program — covering plans, budgets, vendor management, restoration drills, and failover validation.",
+    "role": "Delivery & Program Lead accountable for schedules, budgets, vendor coordination, executive readiness reviews, and live recovery testing across critical utility infrastructure.",
+    "problem": "Critical enterprise infrastructure required modernized backup controls, predictable recovery objectives, and verified failover readiness under strict regulated-utility reliability expectations.",
+    "what": "Directed the Quest backup and recovery implementation end to end — managing vendor deliverables, budget tracking, runbooks, scheduled restoration drills, and full failover tests.",
+    "value": "Delivered verified, auditable disaster recovery capability and repeatable failover testing discipline across enterprise workloads.",
+    "highlights": [
+      "End-to-end Quest enterprise backup & recovery delivery",
+      "Owned plans, budgets, and vendor governance",
+      "Executed live restoration drills & failover tests"
+    ],
+    "stack": ["Quest Backup & Recovery", "Disaster Recovery", "Failover Testing", "Vendor & Budget Management", "Program Governance"]
+  },
+  {
+    "id": "energy-utility-onboarding",
+    "client": "Major Energy Utility · North America",
+    "period": "Apr 2022 – Apr 2023",
+    "name": "ServiceNow End-to-End Employee Onboarding Automation",
+    "tagline": "Led an onshore/offshore automation squad streamlining ServiceNow employee onboarding so new hires had equipment and system access ready on Day 1.",
+    "role": "Senior Automation Consultant leading a cross-functional onshore/offshore engineering squad and shaping client automation roadmaps and proposals.",
+    "problem": "Fragmented manual handoffs across HR, IT, hardware fulfillment, and identity provisioning caused onboarding delays and left new employees without working laptops or access on their start date.",
+    "what": "Orchestrated end-to-end onboarding workflows in ServiceNow connecting HR intake, hardware provisioning, software entitlements, and access approvals with automated tracking and exception handling.",
+    "value": "Cut onboarding lead time and manual coordination overhead so equipment and accesses were ready and working on Day 1, while establishing a repeatable automation roadmap.",
+    "highlights": [
+      "Led onshore/offshore ServiceNow automation squad",
+      "End-to-end HR-to-IT Day-1 readiness workflow",
+      "Shaped multi-year client automation roadmaps"
+    ],
+    "stack": ["ServiceNow", "Workflow Automation", "Identity & Access Provisioning", "Onshore/Offshore Delivery", "Agile / Scrum"]
+  },
+  {
+    "id": "healthcare-win11-migration",
+    "client": "Large US Healthcare Provider",
+    "period": "Apr 2025 – Nov 2025",
+    "name": "12,000-Device Healthcare Windows 11 Migration",
+    "tagline": "Directed delivery of a 12,000-device Windows 11 migration ahead of Windows 10 end of support using AI-assisted readiness analytics and executive steering.",
+    "role": "Digital Workplace Consultant running end-to-end migration delivery, rollout strategy, daily leadership calls, and weekly executive summaries.",
+    "problem": "A 12,000-endpoint clinical and corporate healthcare estate faced a hard Windows 10 end-of-support deadline with zero tolerance for disrupting patient care.",
+    "what": "Defined phased rollout options with client senior leadership, leveraged AI-assisted readiness analytics to surface hardware and application compatibility blockers early, and ran disciplined daily war-rooms and weekly executive steering.",
+    "value": "Completed the 12,000-device migration ahead of the Windows 10 EOS deadline while protecting clinic uptime and maintaining full executive visibility.",
+    "highlights": [
+      "12,000 clinical & corporate devices migrated ahead of EOS",
+      "AI-assisted hardware & app readiness analytics",
+      "Daily leadership steering & executive reporting"
+    ],
+    "stack": ["Windows 11 Migration", "AI-Assisted Readiness Analytics", "Digital Workplace", "Healthcare IT", "Executive Steering"]
+  },
+  {
+    "id": "enterprise-rpa-coe",
+    "client": "Atos Global · 16 Business Units",
+    "period": "Apr 2017 – Mar 2022",
+    "name": "Enterprise RPA Center of Excellence (140+ Automations)",
+    "tagline": "Built and scaled a cross-functional Robotics & Automation CoE from the ground up — governing a 140+ Group automation portfolio across HR, Finance, and Procurement.",
+    "role": "Progressed from Assistant Manager (Finance Automations) to Manager and Senior Manager — RPA CoE, building teams, governance standards, and enterprise scale across 16 business units.",
+    "problem": "Manual, high-volume processes across Finance, HR, and Procurement created bottlenecks, rework, and inconsistent compliance controls across 16 global business units.",
+    "what": "Built and led cross-functional squads of automation consultants, business analysts, and UiPath developers; established CoE intake, design, testing, and run governance; delivered 50+ core automations and scaled oversight to 140+ Group automations.",
+    "value": "Scaled enterprise automation across 16 business units with standardized governance and earned the 2021 Silver Accolade for delivering a production chatbot in 24 hours.",
+    "highlights": [
+      "140+ Group automations governed across 16 business units",
+      "50+ RPA automations built across HR, Finance & Procurement",
+      "2021 Silver Accolade for 24-hour chatbot delivery"
+    ],
+    "stack": ["UiPath (4x Certified)", "RPA CoE Governance", "Finance & HR Automation", "PRINCE2 / Lean", "Chatbot Delivery"]
+  }
+]

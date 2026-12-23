@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Projects: architecture in detail — Karthikeyan Selvam</title>
-    <meta name="description" content="Architecture in detail for the AI projects Karthikeyan Selvam built, co-built or led onto a governed platform: layered diagrams, numbered flows, every component and control, and links to the playbook sections on how each part is built."/>
+    <title>Projects — Enterprise Delivery &amp; AI Agents | Karthikeyan Selvam</title>
+    <meta name="description" content="Enterprise delivery programs and AI agent architectures led by Karthikeyan Selvam — side by side: Microsoft Copilot evaluation, AIOps, ServiceNow onboarding, Backup &amp; Recovery, Windows 11 migration, RPA CoE, and governed AI agents."/>
     <link rel="canonical" href="https://karthikeyanselvam.com/projects.html"/>
-    <meta property="og:title" content="Projects: architecture in detail — Karthikeyan Selvam"/>
-    <meta property="og:description" content="Architecture in detail for the AI projects Karthikeyan Selvam built, co-built or led onto a governed platform: layered diagrams, numbered flows, every component and control, and links to the playbook sections on how each part is built."/>
+    <meta property="og:title" content="Projects — Enterprise Delivery &amp; AI Agents | Karthikeyan Selvam"/>
+    <meta property="og:description" content="Enterprise delivery programs and AI agent architectures led by Karthikeyan Selvam — side by side."/>
     <meta property="og:image" content="https://karthikeyanselvam.com/og-image.png"/>
     <meta property="og:url" content="https://karthikeyanselvam.com/projects.html"/>
     <meta property="og:type" content="website"/>
@@ -801,8 +801,133 @@
             .band-btn::after { display: none; }
         }
 
+        /* ══ TEXTBOOK 2-PAGE SPREAD (Enterprise Programs | AI Agents) ══ */
+        .proj-main { max-width: 1320px; }
+        .book-mobile-tabs { display: none; gap: 0.5rem; margin-bottom: 1.2rem; }
+        .book-tab {
+            flex: 1; padding: 0.72rem 0.9rem; border-radius: 10px;
+            border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+            font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+        .book-tab.active {
+            border-color: var(--accent); color: var(--text); background: var(--accent-faint);
+        }
+        .book-spread {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+            position: relative;
+        }
+        .book-spread::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 28px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.16) 46%, rgba(255,255,255,0.06) 50%, rgba(0,0,0,0.14) 54%, rgba(0,0,0,0));
+            pointer-events: none;
+            z-index: 2;
+        }
+        .book-page {
+            padding: 2.2rem 2.3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            position: relative;
+        }
+        .book-page-left { border-right: 1px solid var(--line); }
+        .book-folio {
+            display: flex; align-items: center; justify-content: space-between;
+            font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.13em;
+            text-transform: uppercase; color: var(--accent);
+            padding-bottom: 0.85rem; margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .book-folio span:last-child { color: var(--muted); }
+        .book-page-head { margin-bottom: 1.4rem; }
+        .book-page-head h2 {
+            font-family: var(--font-display); font-size: 1.65rem; font-weight: 700;
+            letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.45rem;
+        }
+        .book-page-head p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+        .book-list { list-style: none; display: grid; gap: 0.85rem; padding: 0; margin: 0 0 1.2rem; }
+        .book-page .pg-group {
+            font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--muted);
+            margin: 1.35rem 0 0.65rem; padding-top: 0.9rem; border-top: 1px dashed var(--line);
+        }
+        .book-page .pg-group:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+        .book-page .pcard {
+            padding: 1.1rem 1.2rem; gap: 0.55rem; border-radius: 12px;
+            background: rgba(255, 255, 255, 0.015);
+        }
+        .book-page .pc-name { font-size: 1.05rem; line-height: 1.3; }
+        .book-page .pc-tag { font-size: 0.86rem; line-height: 1.5; }
+        .pc-period { opacity: 0.82; }
+        .pc-hl {
+            list-style: none; padding: 0; margin: 0.15rem 0 0.25rem;
+            display: grid; gap: 0.28rem;
+        }
+        .pc-hl li {
+            font-size: 0.8rem; color: var(--muted); line-height: 1.45;
+            padding-left: 0.9rem; position: relative;
+        }
+        .pc-hl li::before {
+            content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
+        }
+        .ent-detail-list {
+            list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem;
+        }
+        .ent-detail-list li {
+            padding: 0.75rem 1rem 0.75rem 1.8rem; border: 1px solid var(--line);
+            border-radius: 10px; background: var(--surface); position: relative; font-size: 0.94rem;
+        }
+        .ent-detail-list li::before {
+            content: '✓'; position: absolute; left: 0.75rem; color: var(--accent); font-weight: 700;
+        }
+        .book-page-num {
+            margin-top: auto; padding-top: 1.4rem;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+            letter-spacing: 0.12em; display: flex; justify-content: space-between;
+            border-top: 1px solid var(--line);
+        }
+        @media (max-width: 960px) {
+            .book-mobile-tabs { display: flex; }
+            .book-spread { grid-template-columns: 1fr; }
+            .book-spread::after { display: none; }
+            .book-page { padding: 1.5rem 1.25rem; }
+            .book-page-left { border-right: none; }
+            .book-page[data-mobile-hidden="true"] { display: none; }
+        }
+
     </style>
     <link rel="stylesheet" href="/chat.css?v=20261125"/>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXE4XL3D58"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QXE4XL3D58');
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/\/resume\/|\.(pdf|docx)(\?|$)/i.test(href)) {
+          gtag('event', 'resume_download', { link_url: href });
+        } else if (/^mailto:/i.test(href)) {
+          gtag('event', 'contact_email_click', { link_url: href });
+        } else if (/linkedin\.com|github\.com|credly\.com/i.test(href)) {
+          gtag('event', 'outbound_profile_click', { link_url: href });
+        }
+      });
+    </script>
 </head>
 <body>
 
@@ -811,9 +936,8 @@
     <div class="nav-inner">
         <a class="brand" href="/">Karthikeyan Selvam<b>.</b></a>
         <ul class="nav-links">
-                        <li><a href="/experience.html">Experience</a></li>
+            <li><a href="/experience.html">Experience</a></li>
             <li><a href="/projects.html" class="active" aria-current="page">Projects</a></li>
-            <li><a href="/playbook.html">Playbook</a></li>
             <li><a href="/newsletter.html">Newsletter</a></li>
             <li><a class="nav-cta" href="/#contact">Get in touch</a></li>
         </ul>
@@ -824,74 +948,62 @@
 <header class="page-hero">
     <div class="wrap hero-split">
         <div>
-            <div class="kicker">Projects · Architecture in detail</div>
-            <h1>How my AI projects are <span class="accent">built</span>, layer by layer</h1>
-            <p>The AI projects I've built, co-built or led onto a governed platform, strongest first: governed agent platforms, the agents that run on them,
-            and how earlier work was moved onto them. Open any project to go from the problem it solves
-            to its layers, components, numbered flow and controls; each part that follows a pattern from my
-            <a class="inline-link" href="/playbook.html">Enterprise Agent Playbook</a> has a <b>How to build this →</b> link to the section that explains it.</p>
+            <div class="kicker">Projects · Enterprise Delivery &amp; AI Agents</div>
+            <h1>Enterprise programs and AI agents, <span class="accent">side by side</span></h1>
+            <p>Two halves of the same career: on the left page, the enterprise delivery and automation programs I've led for Microsoft, a major energy utility, US healthcare, and global shared services. On the right page, the governed AI agent platforms and agents my team builds and runs in production. Click any card to open the full details.</p>
         </div>
         <aside class="ph-side">
             <div class="ph-stats"><!--PROJECT_STATS--></div>
-            <details class="read-card">
-                <summary><h2 id="read-title">How to read the diagrams</h2></summary>
-                <svg class="legend-svg" viewBox="0 0 420 150" role="img" aria-label="Legend: a layer band holds component boxes; an orange-outlined box links to its playbook section; a numbered arrow is a step in the flow.">
-<rect class="dg-band" x="6" y="6" width="408" height="138" rx="12"/>
-<text class="dg-layer" x="20" y="27"><tspan class="dg-layer-n">02</tspan>  LAYER</text>
-<path class="dg-edge" d="M 170 88 L 238 88" marker-end="url(#lg-arr)"/>
-<defs><marker id="lg-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-arrow"/></marker></defs>
-<g class="dg-node"><rect x="20" y="46" width="150" height="84" rx="9"/><text class="dg-name" x="32" y="71">Component</text><text class="dg-tech" x="32" y="88">technology used</text></g>
-<g class="dg-node pb"><rect x="240" y="46" width="160" height="84" rx="9"/><text class="dg-name" x="252" y="71">Component</text><text class="dg-tech" x="252" y="88">technology used</text><text class="dg-pb" x="252" y="119">↗ Playbook §4.3</text></g>
-<g class="dg-badge"><circle cx="204" cy="88" r="10"/><text x="204" y="88.5">3</text></g>
-</svg>
-            <ul>
-                <li>Layers run top to bottom, from the person using it down to data and delivery.</li>
-                <li>Boxes are components. Orange-outlined boxes open their playbook section.</li>
-                <li>Numbered arrows trace the key flow; the numbers match the list under each diagram. Hover or focus a step to highlight it.</li>
-            </ul>
-            </details>
         </aside>
     </div>
 </header>
 
-<!-- ── SCROLL STORY: THE STACK ── -->
-<section class="ps" id="stack-story" aria-label="The shape of every build: six layers, a control plane and a delivery plane">
-  <div class="ps-pin">
-    <div class="wrap ps-grid">
-      <div class="ps-copy">
-        <div class="ps-rail"><span class="ps-count"><b>01</b> / 08</span><span class="ps-bar"><i></i></span></div>
-        <p class="ps-h">Every agent I build is a stack. Scroll to read it layer by layer, then open any project below to see its own.</p>
-        <div class="ps-steps">
-          <article class="ps-step"><span class="ps-no">Layer 1</span><h3>Channels &amp; experience</h3><p>Where people meet the agent, and how work reaches it without anyone asking.</p><ul class="ps-kw"><li>Chat</li><li>Embedded UI</li><li>Email</li><li>Tickets</li><li>Event and schedule triggers</li><li>Streaming</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Layer 2</span><h3>Orchestration</h3><p>Plain, deterministic workflow decides the path, so the model is not asked to do what code can do reliably.</p><ul class="ps-kw"><li>Deterministic workflow</li><li>Routing</li><li>Durable execution</li><li>Waiting for a human</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Layer 3</span><h3>Agent harness</h3><p>The reasoning loop, held to a budget and a typed output.</p><ul class="ps-kw"><li>Reasoning loop</li><li>Context assembly</li><li>Memory access</li><li>Budgets</li><li>Structured output</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Layer 4</span><h3>Model access</h3><p>Every model call goes through one gateway, so identity, limits and cost are controlled in one place.</p><ul class="ps-kw"><li>Model gateway</li><li>Routing</li><li>Version pinning</li><li>Quotas</li><li>Failover</li><li>Chargeback</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Layer 5</span><h3>Tools &amp; interoperability</h3><p>The agent reaches real systems only through typed, registered tools.</p><ul class="ps-kw"><li>Tool gateway</li><li>MCP servers</li><li>A2A agents</li><li>Code sandboxes</li><li>Curated registry</li></ul><a href="/playbook.html#integration-and-interoperability">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Layer 6</span><h3>Knowledge &amp; state</h3><p>What the agent remembers, and who is allowed to see it.</p><ul class="ps-kw"><li>Session event log</li><li>Long-term memory</li><li>Artifacts</li><li>Permission-aware retrieval</li></ul><a href="/playbook.html#the-reference-architecture-layers-of-an-enterprise-agent">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Across every layer</span><h3>Control plane</h3><p>The controls that hold the whole stack to account.</p><ul class="ps-kw"><li>Identity</li><li>Policy-as-code</li><li>Audit</li><li>Telemetry</li><li>Evals</li><li>Agent registry</li><li>Kill switch</li></ul><a href="/playbook.html#the-production-control-stack">How to build this →</a></article>
-          <article class="ps-step"><span class="ps-no">Underneath</span><h3>Delivery plane</h3><p>How it ships: every change gated, signed and repeatable.</p><ul class="ps-kw"><li>CI/CD</li><li>Supply chain</li><li>GitOps</li><li>Eval gates</li><li>AI-BOMs</li><li>Signed artefacts</li></ul><a href="/playbook.html#the-delivery-pipeline-commit-to-production">How to build this →</a></article>
-        </div>
-      </div>
-      <div class="ps-art" aria-hidden="true"><div class="ps-scene"></div></div>
-    </div>
-  </div>
-  <div class="ps-cta"><div class="wrap"><strong>Now see it in the builds.</strong><span>Every project below is drawn as its own stack, layer by layer.</span></div></div>
-</section>
-
-<!-- ── PROJECT GRID ── -->
+<!-- ── 2-PAGE TEXTBOOK SPREAD ── -->
 <main class="wrap proj-main">
 <section class="pgrid-wrap" id="project-index" aria-labelledby="grid-title">
-    <div class="pgrid-head">
-        <div class="kicker"><!--PROJECT_COUNT--> projects · the framework first, then the agents</div>
-        <h2 id="grid-title">Pick a project. Every click goes one layer deeper.</h2>
+    <h2 id="grid-title" class="sr-only"><!--PROJECT_COUNT--> projects across Enterprise Delivery Programs and AI Agents</h2>
+
+    <div class="book-mobile-tabs" role="tablist" aria-label="Switch project page">
+        <button type="button" class="book-tab active" role="tab" aria-selected="true" data-target="enterprise">Page 01 · Enterprise (6)</button>
+        <button type="button" class="book-tab" role="tab" aria-selected="false" data-target="agents">Page 02 · AI Agents (13)</button>
     </div>
+
+    <div class="book-spread">
+        <!-- LEFT PAGE: ENTERPRISE DELIVERY PROGRAMS -->
+        <div class="book-page book-page-left" data-book-page="enterprise">
+            <div class="book-folio">
+                <span>Chapter 01 · Enterprise Delivery</span>
+                <span>Page 01</span>
+            </div>
+            <div class="book-page-head">
+                <h2>Enterprise Programs</h2>
+                <p>Large-scale delivery across Microsoft, a major energy utility (UK &amp; US), US healthcare, and a 16-BU automation CoE.</p>
+            </div>
+<!--ENTERPRISE_CARDS-->
+            <div class="book-page-num">
+                <span>Enterprise Delivery &amp; Transformation</span>
+                <span>01</span>
+            </div>
+        </div>
+
+        <!-- RIGHT PAGE: AI AGENTS & GOVERNED PLATFORMS -->
+        <div class="book-page book-page-right" data-book-page="agents" data-mobile-hidden="true">
+            <div class="book-folio">
+                <span>Chapter 02 · Agentic AI</span>
+                <span>Page 02</span>
+            </div>
+            <div class="book-page-head">
+                <h2>AI Agents &amp; Governed Platforms</h2>
+                <p>The governed multi-agent framework and production agents — click any build to inspect its layers, flow, and controls.</p>
+            </div>
 <!--PROJECT_CARDS-->
+            <div class="book-page-num">
+                <span>Governed Multi-Agent Builds</span>
+                <span>02</span>
+            </div>
+        </div>
+    </div>
 </section>
-<div class="pb-cta" data-reveal>
-    <h2>Want the patterns behind these builds?</h2>
-    <p>The <a class="inline-link" href="/playbook.html">Enterprise Agent Playbook</a> sets out the reference architecture, the control
-    stack and the delivery pipeline these projects use, in a vendor-neutral form you can apply to your own agents.</p>
-</div>
 </main>
 
 <section id="how-i-work" class="practice studio-dark" aria-label="How I work: four rules and the Copilot enablement playbook">
@@ -1168,6 +1280,23 @@
         window.addEventListener('popstate', sync);
         window.addEventListener('hashchange', sync);
         sync();
+
+        // Mobile textbook page switcher (Page 01 Enterprise vs Page 02 AI Agents)
+        var bookTabs = document.querySelectorAll('.book-tab');
+        var bookPages = document.querySelectorAll('.book-page');
+        bookTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var target = tab.getAttribute('data-target');
+                bookTabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.classList.toggle('active', on);
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                bookPages.forEach(function (pg) {
+                    pg.setAttribute('data-mobile-hidden', pg.getAttribute('data-book-page') === target ? 'false' : 'true');
+                });
+            });
+        });
     })();
 </script>
 <script src="/chat.js?v=20261125"></script>

@@ -447,7 +447,7 @@
     <link rel="stylesheet" href="/weather.css?v=20261211d"/>
     <script src="/weather.js?v=20261211d" defer></script>
     <link rel="stylesheet" href="/newsletter-calm.css?v=20261210a"/>
-    <link rel="stylesheet" href="/newsletter-paper.css?v=20261211b"/>
+    <link rel="stylesheet" href="/newsletter-paper.css?v=20261223"/>
     <script src="/fx.js?v=20261126" defer></script>
     <style>.page-hero { position: relative; overflow: hidden; isolation: isolate; } .page-hero > :not(canvas) { position: relative; z-index: 1; }</style>
     <!-- Google tag (gtag.js) -->
@@ -478,9 +478,8 @@
     <div class="nav-inner">
         <a class="brand" href="/">Karthikeyan Selvam<b>.</b></a>
         <ul class="nav-links">
-                        <li><a href="/experience.html">Experience</a></li>
+            <li><a href="/experience.html">Experience</a></li>
             <li><a href="/projects.html">Projects</a></li>
-            <li><a href="/playbook.html">Playbook</a></li>
             <li><a href="/newsletter.html" class="active">Newsletter</a></li>
             <li><a class="nav-cta" href="/#contact">Get in touch</a></li>
         </ul>
@@ -505,36 +504,833 @@
 </header>
 
 <div class="container">
-    <div class="filter-row">
-        <span class="filter-label">Filter</span>
-        <button class="filter-tab active" onclick="filterArticles('all', event)">All</button>
-        <button class="filter-tab" onclick="filterArticles('copilot', event)">Copilot</button>
-        <button class="filter-tab" onclick="filterArticles('ai', event)">AI &amp; ML</button>
-        <button class="filter-tab" onclick="filterArticles('rpa', event)">RPA</button>
-        <button class="filter-tab" onclick="filterArticles('enterprise', event)">Enterprise</button>
+    <div class="np-section-tabs" role="tablist" aria-label="Newsletter and Enterprise AI Guide">
+        <button type="button" class="np-sec-tab active" role="tab" aria-selected="true" aria-controls="tab-newsletter" id="btn-tab-newsletter" onclick="switchNewsletterTab('newsletter')">Weekly Newsletter</button>
+        <button type="button" class="np-sec-tab" role="tab" aria-selected="false" aria-controls="tab-guide" id="btn-tab-guide" onclick="switchNewsletterTab('guide')">Enterprise AI Guide <span class="tab-pill">15 chapters</span></button>
     </div>
 
-    <div class="np-front solo" id="np-front">
-        <div id="np-lead"></div>
-        <div class="this-week" id="this-week"></div>
+    <div id="tab-newsletter" role="tabpanel" aria-labelledby="btn-tab-newsletter">
+        <div class="filter-row">
+            <span class="filter-label">Filter</span>
+            <button class="filter-tab active" onclick="filterArticles('all', event)">All</button>
+            <button class="filter-tab" onclick="filterArticles('copilot', event)">Copilot</button>
+            <button class="filter-tab" onclick="filterArticles('ai', event)">AI &amp; ML</button>
+            <button class="filter-tab" onclick="filterArticles('rpa', event)">RPA</button>
+            <button class="filter-tab" onclick="filterArticles('enterprise', event)">Enterprise</button>
+        </div>
+
+        <div class="np-front solo" id="np-front">
+            <div id="np-lead"></div>
+            <div class="this-week" id="this-week"></div>
+        </div>
+
+        <div class="np-more-label" id="np-more-label" style="display:none;">More from the desk</div>
+        <div class="articles-grid" id="newsletter-articles">
+            <div class="articles-loading">● loading articles…</div>
+        </div>
+
+        <div class="load-more-row">
+            <button class="load-more-btn" id="load-more-btn" onclick="loadMoreArticles()" style="display:none;">From the archive</button>
+        </div>
+
+        <div class="np-subscribe">
+            <div><b>Delivered every Friday.</b><span>One email a week. Analysis, a hype check and what to do about it.</span></div>
+            <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+                <input placeholder="your@email.com" required type="email" aria-label="Email address"/>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
     </div>
 
-    <div class="np-more-label" id="np-more-label" style="display:none;">More from the desk</div>
-    <div class="articles-grid" id="newsletter-articles">
-        <div class="articles-loading">● loading articles…</div>
-    </div>
+    <section id="tab-guide" class="guide-section" role="tabpanel" aria-labelledby="btn-tab-guide" hidden>
+        <!--GUIDE_START-->
+<div class="guide-head">
+  <div>
+    <div class="guide-kicker">Enterprise AI Guide · 15 Chapters</div>
+    <h2>Building Enterprise Agents That Survive Production</h2>
+    <p>A vendor-neutral reference guide covering architecture, production controls, security, governance, delivery, and cost.</p>
+  </div>
+  <div class="guide-controls">
+    <button type="button" class="guide-btn" onclick="toggleAllGuide(true)">Expand all</button>
+    <button type="button" class="guide-btn" onclick="toggleAllGuide(false)">Collapse all</button>
+  </div>
+</div>
+<div class="guide-intro">
+<p><em>A practitioner's guide for enterprise leaders and architects. November 2026.</em></p>
+<p>For the last couple of years I have built agents for real enterprise work. Some read sensitive admin and operational data. Some draft decisions for a human to sign off. The same thing happens every time. Getting an agent to work in a prototype takes days. Getting one that security, audit, finance and operations will all sign off for production takes months, and most teams never get there.</p>
+<p>This guide is the framework I use to close that gap. It treats an agent as a small reasoning core wrapped in production controls, and it lays that out as a layered reference architecture. I have checked each part against what changed in standards, research and platforms over the past eighteen months. Throughout, I compare it with the <strong>first-generation (2023–24) agent patterns</strong> that many teams across the industry still run. Where one of those patterns should be retired, I say so.</p>
+<p><strong>On vendors.</strong> I don't recommend products. Where an example helps, I name two or three side by side, as illustrations only. I do name open standards and specifications (MCP, A2A, OpenTelemetry, OWASP, NIST, ISO/IEC, the EU AI Act, SLSA), because they aren't vendors. They are the shared language you should build to. A short glossary near the end explains the acronyms.</p>
+</div>
+<div class="guide-list">
+<details class="guide-ch" id="why-agent-pilots-stall-before-production" open>
+  <summary><span class="guide-ch-num">01</span><span class="guide-ch-title">Why agent pilots stall before production</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
 
-    <div class="load-more-row">
-        <button class="load-more-btn" id="load-more-btn" onclick="loadMoreArticles()" style="display:none;">From the archive</button>
-    </div>
 
-    <div class="np-subscribe">
-        <div><b>Delivered every Friday.</b><span>One email a week. Analysis, a hype check and what to do about it.</span></div>
-        <form class="subscribe-form" onsubmit="handleSubscribe(event)">
-            <input placeholder="your@email.com" required type="email" aria-label="Email address"/>
-            <button type="submit">Subscribe</button>
-        </form>
-    </div>
+
+<p>The 2025 data all points the same way. One analyst firm predicts that more than 40% of agentic AI projects will be cancelled by the end of 2027, because of rising costs, unclear business value or weak risk controls <a class="guide-cite" href="#ref-1" aria-label="Source 1">[1]</a>. An MIT study reported that about 95% of enterprise generative-AI pilots showed no measurable P&amp;L impact <a class="guide-cite" href="#ref-2" aria-label="Source 2">[2]</a>. Its sample wasn't random, so treat the exact figure with care. Its diagnosis still rings true: the failures came from a "learning gap" and poor fit with how work actually gets done, not from model quality. A late-2025 enterprise survey found 11% of organisations using agentic AI in production, 38% piloting, and 35% with no formal strategy <a class="guide-cite" href="#ref-3" aria-label="Source 3">[3]</a>. Another study put only 5% of companies in the group getting value at scale, while 60% reported hardly any material value <a class="guide-cite" href="#ref-4" aria-label="Source 4">[4]</a>.</p>
+<p>Practitioners are more upbeat, but they name the same bottleneck. In a survey of 1,340 people building agents, 57.3% said they had agents in production, and quality was the top barrier (about 32%). The telling detail: 89% had observability, but only 52.4% ran offline evaluations and 37.3% ran online evaluations <a class="guide-cite" href="#ref-5" aria-label="Source 5">[5]</a>. Teams can see what their agents do. Far fewer can prove the agents do it well.</p>
+<p>From my own projects, pilots stall in five places:</p>
+<ol>
+<li><strong>Quality can't be proven.</strong> "It looked right in the playground" won't get past a risk committee.</li>
+<li><strong>Controls arrive late.</strong> Security review happens after the build, and hardening turns into a rewrite.</li>
+<li><strong>It only works on one instance.</strong> In-memory rate-limit counters, approval queues, circuit breakers and audit records quietly break once you run three replicas.</li>
+<li><strong>Cost is modelled per request.</strong> Real spend comes from tokens, reasoning, retries and agents calling other agents.</li>
+<li><strong>Nobody owns life after launch.</strong> There is no registry, no plan for when the model is retired, and no way to decommission the agent.</li>
+</ol>
+<div class="callout callout-key" role="note">
+<p class="callout-label">Key takeaway</p>
+<p><strong>The core idea: a small reasoning core inside a deterministic shell.</strong> An enterprise agent is a small, non-deterministic reasoning core inside a large, deterministic and deliberately boring shell. Most of the engineering, and nearly all of the risk reduction, lives in the shell. First-generation frameworks already put production capabilities in layers around the model, so that part holds up. What has changed is <em>where</em> those layers should sit.</p>
+</div>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="the-reference-architecture-layers-of-an-enterprise-agent">
+  <summary><span class="guide-ch-num">02</span><span class="guide-ch-title">The reference architecture: layers of an enterprise agent</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<figure class="pb-fig" aria-labelledby="fig-arch-cap">
+<div class="pb-fig-frame">
+<svg class="pb-arch pb-arch-wide" viewBox="0 0 760 468" role="img" aria-labelledby="fig-arch-title fig-arch-desc">
+<title id="fig-arch-title">Reference architecture: layers of an enterprise agent</title>
+<desc id="fig-arch-desc">Six stacked layers: 1 channels and experience, 2 orchestration, 3 agent harness, 4 model access, 5 tools and interoperability, 6 knowledge and state. A cross-cutting control plane (layer 7: identity, policy-as-code, audit, telemetry, evals, agent registry, kill switch) spans all six. A delivery plane (CI/CD, supply chain, GitOps, eval gates) runs underneath.</desc>
+<g class="arch-node"><rect x="16" y="16" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="41" dominant-baseline="middle">1</text><text class="nlabel" x="62" y="33" dominant-baseline="middle">Channels &amp; experience</text><text class="nsub" x="62" y="52" dominant-baseline="middle">chat · embedded UI · email · tickets · event and schedule triggers · streaming</text></g>
+<g class="arch-node"><rect x="16" y="76" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="101" dominant-baseline="middle">2</text><text class="nlabel" x="62" y="93" dominant-baseline="middle">Orchestration</text><text class="nsub" x="62" y="112" dominant-baseline="middle">deterministic workflow · routing · durable execution · waiting for a human</text></g>
+<g class="arch-node"><rect x="16" y="136" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="161" dominant-baseline="middle">3</text><text class="nlabel" x="62" y="153" dominant-baseline="middle">Agent harness</text><text class="nsub" x="62" y="172" dominant-baseline="middle">reasoning loop · context assembly · memory access · budgets · structured output</text></g>
+<g class="arch-node"><rect x="16" y="196" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="221" dominant-baseline="middle">4</text><text class="nlabel" x="62" y="213" dominant-baseline="middle">Model access</text><text class="nsub" x="62" y="232" dominant-baseline="middle">model gateway · identity · routing · version pinning · quotas · failover · chargeback</text></g>
+<g class="arch-node"><rect x="16" y="256" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="281" dominant-baseline="middle">5</text><text class="nlabel" x="62" y="273" dominant-baseline="middle">Tools &amp; interoperability</text><text class="nsub" x="62" y="292" dominant-baseline="middle">tool gateway · MCP servers · A2A agents · code sandboxes · curated registry</text></g>
+<g class="arch-node"><rect x="16" y="316" width="540" height="50" rx="9"/><text class="arch-num" x="38" y="341" dominant-baseline="middle">6</text><text class="nlabel" x="62" y="333" dominant-baseline="middle">Knowledge &amp; state</text><text class="nsub" x="62" y="352" dominant-baseline="middle">session event log · long-term memory · artifacts · permission-aware retrieval</text></g>
+<path class="arch-edge dashed" d="M 556 41 H 584 M 556 101 H 584 M 556 161 H 584 M 556 221 H 584 M 556 281 H 584 M 556 341 H 584"/>
+<g class="arch-plane"><rect x="584" y="16" width="160" height="350" rx="12"/><text class="arch-plane-label" x="664" y="40" text-anchor="middle">7 · Control plane</text><text class="arch-plane-sub" x="664" y="58" text-anchor="middle">cross-cutting</text><text class="nsub" x="664" y="100" text-anchor="middle">identity</text><text class="nsub" x="664" y="132" text-anchor="middle">policy-as-code</text><text class="nsub" x="664" y="164" text-anchor="middle">audit</text><text class="nsub" x="664" y="196" text-anchor="middle">telemetry</text><text class="nsub" x="664" y="228" text-anchor="middle">evals</text><text class="nsub" x="664" y="260" text-anchor="middle">agent registry</text><text class="nsub" x="664" y="292" text-anchor="middle">kill switch</text></g>
+<path class="arch-edge dashed" d="M 120 366 V 392 M 286 366 V 392 M 452 366 V 392 M 664 366 V 392"/>
+<g class="arch-plane delivery"><rect x="16" y="392" width="728" height="60" rx="12"/><text class="arch-plane-label" x="38" y="416">Delivery plane</text><text class="nsub" x="38" y="437">CI/CD · supply chain · GitOps · eval gates · AI-BOMs · signed artefacts</text></g>
+</svg>
+<svg class="pb-arch pb-arch-tall" viewBox="0 0 400 612" role="img" aria-labelledby="fig-arch-title-m fig-arch-desc-m">
+<title id="fig-arch-title-m">Reference architecture: layers of an enterprise agent</title>
+<desc id="fig-arch-desc-m">A cross-cutting control plane (layer 7: identity, policy-as-code, audit, telemetry, evals, agent registry, kill switch) encloses six stacked layers: 1 channels and experience, 2 orchestration, 3 agent harness, 4 model access, 5 tools and interoperability, 6 knowledge and state. A delivery plane (CI/CD, supply chain, GitOps, eval gates) runs underneath.</desc>
+<g class="arch-plane"><rect x="6" y="6" width="388" height="508" rx="12"/><text class="arch-plane-label" x="20" y="28">7 · Control plane · cross-cutting</text><text class="nsub" x="20" y="50">identity · policy-as-code · audit · telemetry</text><text class="nsub" x="20" y="67">evals · agent registry · kill switch</text></g>
+<g class="arch-node"><rect x="18" y="84" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="115" dominant-baseline="middle">1</text><text class="nlabel" x="58" y="104" dominant-baseline="middle">Channels &amp; experience</text><text class="nsub" x="58" y="122" dominant-baseline="middle">chat · embedded UI · email · tickets</text><text class="nsub" x="58" y="137" dominant-baseline="middle">event and schedule triggers · streaming</text></g>
+<g class="arch-node"><rect x="18" y="154" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="185" dominant-baseline="middle">2</text><text class="nlabel" x="58" y="174" dominant-baseline="middle">Orchestration</text><text class="nsub" x="58" y="192" dominant-baseline="middle">deterministic workflow · routing</text><text class="nsub" x="58" y="207" dominant-baseline="middle">durable execution · waiting for a human</text></g>
+<g class="arch-node"><rect x="18" y="224" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="255" dominant-baseline="middle">3</text><text class="nlabel" x="58" y="244" dominant-baseline="middle">Agent harness</text><text class="nsub" x="58" y="262" dominant-baseline="middle">reasoning loop · context assembly</text><text class="nsub" x="58" y="277" dominant-baseline="middle">memory access · budgets · structured output</text></g>
+<g class="arch-node"><rect x="18" y="294" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="325" dominant-baseline="middle">4</text><text class="nlabel" x="58" y="314" dominant-baseline="middle">Model access</text><text class="nsub" x="58" y="332" dominant-baseline="middle">model gateway · identity · routing · quotas</text><text class="nsub" x="58" y="347" dominant-baseline="middle">version pinning · failover · chargeback</text></g>
+<g class="arch-node"><rect x="18" y="364" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="395" dominant-baseline="middle">5</text><text class="nlabel" x="58" y="384" dominant-baseline="middle">Tools &amp; interoperability</text><text class="nsub" x="58" y="402" dominant-baseline="middle">tool gateway · MCP servers · A2A agents</text><text class="nsub" x="58" y="417" dominant-baseline="middle">code sandboxes · curated registry</text></g>
+<g class="arch-node"><rect x="18" y="434" width="364" height="62" rx="9"/><text class="arch-num" x="36" y="465" dominant-baseline="middle">6</text><text class="nlabel" x="58" y="454" dominant-baseline="middle">Knowledge &amp; state</text><text class="nsub" x="58" y="472" dominant-baseline="middle">session event log · long-term memory</text><text class="nsub" x="58" y="487" dominant-baseline="middle">artifacts · permission-aware retrieval</text></g>
+<path class="arch-edge dashed" d="M 120 514 V 532 M 280 514 V 532"/>
+<g class="arch-plane delivery"><rect x="6" y="532" width="388" height="74" rx="12"/><text class="arch-plane-label" x="20" y="555">Delivery plane</text><text class="nsub" x="20" y="576">CI/CD · supply chain · GitOps · eval gates</text><text class="nsub" x="20" y="593">AI-BOMs · signed artefacts</text></g>
+</svg>
+</div>
+<figcaption id="fig-arch-cap">The layers from the table below. The control plane cuts across every layer (see <a href="#the-production-control-stack">the production control stack</a>); the delivery plane ships all of them (see <a href="#the-delivery-pipeline-commit-to-production">the delivery pipeline</a>).</figcaption>
+</figure>
+
+<div class="guide-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>What changed by 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Channels &amp; experience</strong></td>
+<td>Chat, embedded UI, email, tickets, event and schedule triggers; streaming; telling users they are dealing with an AI</td>
+<td>Streaming that resumes after a disconnect; a stable event contract for clients; AI-disclosure duties now apply <a class="guide-cite" href="#ref-63" aria-label="Source 63">[63]</a></td>
+</tr>
+<tr>
+<td><strong>2. Orchestration</strong></td>
+<td>Deterministic workflow, routing, durable execution, waiting for a human</td>
+<td>Durable execution (checkpoint, replay, resume) is now the baseline, not an extra <a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a><a class="guide-cite" href="#ref-15" aria-label="Source 15">[15]</a></td>
+</tr>
+<tr>
+<td><strong>3. Agent harness</strong></td>
+<td>Reasoning loop, context assembly, memory access, budgets, structured output, sub-agents</td>
+<td>Context engineering is the main discipline; harness features are set per agent <a class="guide-cite" href="#ref-12" aria-label="Source 12">[12]</a><a class="guide-cite" href="#ref-16" aria-label="Source 16">[16]</a></td>
+</tr>
+<tr>
+<td><strong>4. Model access</strong></td>
+<td>A model gateway: identity, routing, version pinning, token and cost quotas, caching, failover, chargeback (billing usage back to the team or tenant that caused it)</td>
+<td>Token-based quotas, failover and chargeback at the gateway <a class="guide-cite" href="#ref-76" aria-label="Source 76">[76]</a>; tracking each model's retirement date <a class="guide-cite" href="#ref-80" aria-label="Source 80">[80]</a></td>
+</tr>
+<tr>
+<td><strong>5. Tools &amp; interoperability</strong></td>
+<td>Tool gateway, MCP servers, A2A agents, code sandboxes, a curated registry</td>
+<td>Stateless MCP <a class="guide-cite" href="#ref-24" aria-label="Source 24">[24]</a>; A2A 1.0 with signed Agent Cards <a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a>; tool definitions pinned and hashed by your own registry (recommended practice)</td>
+</tr>
+<tr>
+<td><strong>6. Knowledge &amp; state</strong></td>
+<td>Session event log, long-term memory, artifacts, permission-aware retrieval</td>
+<td>Memory split into separate layers <a class="guide-cite" href="#ref-14" aria-label="Source 14">[14]</a>, with provenance and defences against poisoning <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a></td>
+</tr>
+<tr>
+<td><strong>7. Control plane</strong> <em>(cross-cutting)</em></td>
+<td>Identity, policy-as-code, audit, telemetry, evals, the agent registry, the kill switch</td>
+<td>Enforcement moves out of the agent process <a class="guide-cite" href="#ref-42" aria-label="Source 42">[42]</a><a class="guide-cite" href="#ref-44" aria-label="Source 44">[44]</a></td>
+</tr>
+<tr>
+<td><strong>Delivery plane</strong></td>
+<td>CI/CD, supply chain, GitOps, eval gates</td>
+<td>AI bills of materials (AI-BOMs: an inventory of the models, prompts, tools and datasets in each release), signed artefacts, promotion gated on evals <a class="guide-cite" href="#ref-69" aria-label="Source 69">[69]</a><a class="guide-cite" href="#ref-71" aria-label="Source 71">[71]</a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-key" role="note">
+<p class="callout-label">Key takeaway</p>
+<p><strong>Keep deterministic work deterministic.</strong> Triggers, scheduling, data clean-up and routing belong in an ordinary workflow layer. The agent receives a typed request and returns a typed result that downstream systems can act on without parsing prose. This is the "own your control flow" idea from the 12-factor agents work <a class="guide-cite" href="#ref-17" aria-label="Source 17">[17]</a>. It also matches the long-standing advice to use a fixed workflow wherever the steps are known in advance <a class="guide-cite" href="#ref-6" aria-label="Source 6">[6]</a>.</p>
+</div>
+<p>Three structural moves separate a 2026 architecture from a first-generation one.</p>
+<p><strong>Enforcement moves out of process.</strong> First-generation frameworks usually put guardrails in library code inside the agent process. That is easy to teach. But anything inside the process can be misconfigured, skipped, or switched off by the very code it is meant to constrain. Keep in the process only what has to be there, such as context assembly and output validation, and use explicit middleware hooks for it. Policy, quotas, credential injection and audit belong in gateways and <em>policy decision points</em> (services that answer "is this action allowed?"), which the agent can't disable. OWASP's Agent Control Standard is an early attempt to standardise those hooks around tool calls and other agent steps <a class="guide-cite" href="#ref-44" aria-label="Source 44">[44]</a><a class="guide-cite" href="#ref-84" aria-label="Source 84">[84]</a>. CoSAI recommends centralising enforcement in a gateway at its higher assurance levels <a class="guide-cite" href="#ref-42" aria-label="Source 42">[42]</a>.</p>
+<p><strong>State moves out of memory.</strong> The session becomes a durable, append-only event log. Memory and large artifacts are stored separately, and the working context is rebuilt for every model call <a class="guide-cite" href="#ref-14" aria-label="Source 14">[14]</a>. One model provider moved the session log outside both the harness and the model's context window, which turned the harness into a restartable, stateless process. It reported median (p50) time-to-first-token falling by about 60%, and 95th-percentile (p95) by more than 90% <a class="guide-cite" href="#ref-15" aria-label="Source 15">[15]</a>. Every counter, breaker, approval and audit record belongs in a shared store.</p>
+<p><strong>The harness becomes configurable.</strong> Compaction, context resets, planning modes and evaluator passes each assume something the model can't yet do well. Those assumptions expire as models improve <a class="guide-cite" href="#ref-16" aria-label="Source 16">[16]</a>. The length of tasks agents can complete keeps growing exponentially, and METR reports no evidence of the trend slowing <a class="guide-cite" href="#ref-81" aria-label="Source 81">[81]</a>. Make each harness feature a per-agent setting, and re-run your evals after every model upgrade to decide which ones to keep.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="build-principles">
+  <summary><span class="guide-ch-num">03</span><span class="guide-ch-title">Build principles</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<ol>
+<li><strong>Use the lowest complexity that reliably works.</strong> If a function can do the job, write the function. If a fixed workflow with one LLM step can do it, build that. A single agent with tools is the usual enterprise default. Go multi-agent only for a clear reason: parallel breadth-first work, separate security boundaries, or tool overload that better tool design can't fix <a class="guide-cite" href="#ref-6" aria-label="Source 6">[6]</a><a class="guide-cite" href="#ref-7" aria-label="Source 7">[7]</a><a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a>.</li>
+<li><strong>Least agency.</strong> OWASP now pairs least privilege with <em>least agency</em>: don't give a system autonomy it doesn't need, because extra autonomy widens the attack surface without adding value <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>.</li>
+<li><strong>Treat context as an engineered budget.</strong> Reliability falls as input grows. A study of 18 models found that every one did better on short, focused prompts than on very long ones <a class="guide-cite" href="#ref-13" aria-label="Source 13">[13]</a>. The goal is the smallest set of high-signal tokens that gets the outcome you want <a class="guide-cite" href="#ref-12" aria-label="Source 12">[12]</a>. Build context assembly as a testable pipeline step, with a token budget, ordering rules and a stable prefix that can be cached.</li>
+<li><strong>Stateless harness, durable state.</strong> Write the agent as a stateless function over an event log <a class="guide-cite" href="#ref-17" aria-label="Source 17">[17]</a><a class="guide-cite" href="#ref-14" aria-label="Source 14">[14]</a>.</li>
+<li><strong>Put business rules in code, not prompts.</strong> A system prompt is neither a secret nor a security control <a class="guide-cite" href="#ref-34" aria-label="Source 34">[34]</a>. Authorisation must never be handed to the model <a class="guide-cite" href="#ref-43" aria-label="Source 43">[43]</a>.</li>
+<li><strong>Typed contracts everywhere.</strong> Major model providers now offer schema-constrained structured output (for example <a class="guide-cite" href="#ref-20" aria-label="Source 20">[20]</a><a class="guide-cite" href="#ref-89" aria-label="Source 89">[89]</a>). A schema-valid answer can still be wrong, so keep business validation in code, and validate each agent's output before it goes to the next step <a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a><a class="guide-cite" href="#ref-89" aria-label="Source 89">[89]</a>.</li>
+<li><strong>Keep the model layer provider-neutral but reasoning-aware.</strong> For reasoning models, write short, direct prompts with clear success criteria, drop the "think step by step" scaffolding, and pass the model's opaque reasoning state back across tool calls <a class="guide-cite" href="#ref-19" aria-label="Source 19">[19]</a>. Where a provider offers a reasoning-effort setting, expose it as per-agent configuration <a class="guide-cite" href="#ref-88" aria-label="Source 88">[88]</a>.</li>
+<li><strong>Own your control flow.</strong> Use frameworks as libraries, not as black boxes that hide your prompts and loop <a class="guide-cite" href="#ref-17" aria-label="Source 17">[17]</a><a class="guide-cite" href="#ref-6" aria-label="Source 6">[6]</a>.</li>
+<li><strong>Deny by default and fail closed.</strong> Convenience defaults have a way of reaching production. Make fail-closed the default for every policy check, and have CI reject any bypass or fail-open flag in a production configuration.</li>
+</ol>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="the-production-control-stack">
+  <summary><span class="guide-ch-num">04</span><span class="guide-ch-title">The production control stack</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<figure class="pb-fig" aria-labelledby="fig-stack-cap">
+<ol class="cs-grid" aria-label="The production control stack">
+<li><a href="#resilience"><span class="cs-n">4.1</span><span class="cs-t">Resilience</span><span class="cs-d">Typed retries, one retry budget, idempotency keys, checkpoints</span></a></li>
+<li><a href="#limits-and-budgets"><span class="cs-n">4.2</span><span class="cs-t">Limits and budgets</span><span class="cs-d">Tokens and money per run, user and tenant; an operating envelope</span></a></li>
+<li><a href="#audit"><span class="cs-n">4.3</span><span class="cs-t">Audit</span><span class="cs-d">Signed, externally anchored, central, keyed to one workflow ID</span></a></li>
+<li><a href="#policy"><span class="cs-n">4.4</span><span class="cs-t">Policy</span><span class="cs-d">Authorise every tool call and its arguments; graded outcomes</span></a></li>
+<li><a href="#kill-switch-preflight-and-dry-run"><span class="cs-n">4.5</span><span class="cs-t">Kill switch, preflight, dry-run</span><span class="cs-d">Suspend at fleet, tenant, agent and tool level; plan → approve → apply</span></a></li>
+<li><a href="#health-and-telemetry"><span class="cs-n">4.6</span><span class="cs-t">Health and telemetry</span><span class="cs-d">Local-only readiness; OpenTelemetry GenAI conventions</span></a></li>
+<li><a href="#multi-tenancy"><span class="cs-n">4.7</span><span class="cs-t">Multi-tenancy</span><span class="cs-d">Tenant from authenticated context only, carried end to end</span></a></li>
+<li><a href="#secrets-and-identity"><span class="cs-n">4.8</span><span class="cs-t">Secrets and identity</span><span class="cs-d">Its own non-human identity per agent; short-lived credentials</span></a></li>
+<li><a href="#pii-and-dlp"><span class="cs-n">4.9</span><span class="cs-t">PII and DLP</span><span class="cs-d">Wrap every context source; egress control</span></a></li>
+</ol>
+<figcaption id="fig-stack-cap">The nine controls in this section, at a glance. Each tile jumps to its subsection.</figcaption>
+</figure>
+
+<h3 id="resilience">4.1 Resilience</h3>
+
+
+<p><strong>The established baseline</strong> is standard distributed-systems practice. Split errors into ones worth retrying and ones that aren't. Retry with exponential backoff and jitter. Put a circuit breaker on each dependency. Degrade gracefully when a source fails. The agent-specific twist: when the agent falls back to cached or static information, it must say so. Tag every piece of data with its source and freshness, so the model can't present stale data as current and the user knows what they are looking at.</p>
+<p><strong>What 2026 practice adds.</strong> Decide what to retry from typed errors and status codes, not from exception text, and honour <code>Retry-After</code>. Set one retry budget across the SDK, the framework and the gateway. Otherwise the three layers multiply into retry storms. Put an <em>idempotency key</em> on every tool that has side effects, so a repeated call doesn't repeat the action, and never let the model choose the retry count. For long tasks, checkpoint and resume from the point of failure instead of starting over. One provider's research-agent team found that because agents carry state across many tool calls, "minor system failures can be catastrophic" <a class="guide-cite" href="#ref-11" aria-label="Source 11">[11]</a>. Fail over between models and providers at the gateway <a class="guide-cite" href="#ref-76" aria-label="Source 76">[76]</a>.</p>
+<h3 id="limits-and-budgets">4.2 Limits and budgets</h3>
+
+
+<p>First-generation agents usually limited requests per minute and capped loop iterations. Requests and steps are poor proxies for spend. Today, budgets are set in <strong>tokens and money</strong>, per run, per user and per tenant, and enforced at the gateway. Add wall-clock deadlines, and detect real loops, such as the same tool call repeating or a state that flips back and forth. For consequential workflows, set an <em>operating envelope</em> before the run starts. That means caps on records changed, money at stake, recipients, sub-agents, delegation depth and credential lifetime <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a>. Government guidance now frames managing token consumption as an operational-resilience issue, and names <em>denial-of-wallet</em> attacks (running up your bill) <a class="guide-cite" href="#ref-79" aria-label="Source 79">[79]</a>. OWASP lists unbounded consumption as a top-ten LLM risk <a class="guide-cite" href="#ref-34" aria-label="Source 34">[34]</a>.</p>
+<h3 id="audit">4.3 Audit</h3>
+
+
+<p><strong>The established baseline:</strong> keep two separate records. One is an operational log of what happened. The other is tamper-evident evidence that the log wasn't altered.</p>
+<p><strong>What 2026 practice adds.</strong> A hash chain with no external anchor only catches naive edits, because anyone with write access can recompute every hash. Sign entries with keys held outside the system. Periodically anchor the latest hash in a separate trust domain. Write to one central, serialised sink so replicas can't produce diverging records. Each record should capture the originating human, the agent's identity, the delegated authority, the model and prompt versions, every tool call and policy decision, and the budget consumed, all keyed to one workflow ID <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a>. Redact by content before you store anything, not just by field name. For high-risk systems, the EU AI Act requires automatic logging over the system's lifetime, and deployers must keep logs for at least six months <a class="guide-cite" href="#ref-65" aria-label="Source 65">[65]</a><a class="guide-cite" href="#ref-66" aria-label="Source 66">[66]</a>. And don't claim a logging library "satisfies" a compliance regime. Auditors want evidence of process, not code.</p>
+<h3 id="policy">4.4 Policy</h3>
+
+
+<p><strong>The established baseline:</strong> deny by default, and decide before the model runs, so a blocked request costs nothing.</p>
+<p><strong>What 2026 practice adds.</strong> Authorise <em>every tool call and its arguments</em>, not just the incoming request. Ship policies as signed, versioned bundles with unit tests in CI. Go beyond allow and deny. OWASP's Agent Control Standard (still a v0.1 specification) defines five outcomes: allow, deny, <em>modify</em>, <em>ask</em> (send to an approver) and <em>defer</em> (decide later) <a class="guide-cite" href="#ref-84" aria-label="Source 84">[84]</a>. Another industry body uses a different set: allow, constrain, throttle, require approval and suspend <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a>. So the vocabulary isn't settled yet, but the idea of graded outcomes is. Use an LLM judge only as an optional second layer.</p>
+<h3 id="kill-switch-preflight-and-dry-run">4.5 Kill switch, preflight and dry-run</h3>
+
+
+<ul>
+<li><strong>Suspend at every level: fleet, tenant, agent and tool.</strong> Activation must be authenticated and audited. Suspension must reject new requests, cancel queued work, block new sub-agents and refuse to renew credentials. As one guide puts it, "an alert after 10,000 calls does not stop call 10,001" <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a>. Add automatic triggers on velocity, cost and anomalies. The EU AI Act asks for a "stop" procedure that brings a high-risk system to a halt in a safe state <a class="guide-cite" href="#ref-64" aria-label="Source 64">[64]</a>.</li>
+<li><strong>Preflight checks</strong> before destructive actions should get their facts from the system of record, not from whatever the tool's caller asserts.</li>
+<li><strong>Dry-run</strong> becomes plan → approve → apply for each request, with a diff the reviewer can read.</li>
+</ul>
+<h3 id="health-and-telemetry">4.6 Health and telemetry</h3>
+
+
+<p>Readiness checks should test only local health. If readiness depends on a shared model gateway, one blip takes the whole fleet out of service at once. Handle dependency failures with degradation and circuit breakers instead.</p>
+<p>For telemetry, use the <strong>OpenTelemetry GenAI semantic conventions</strong>. They now define <code>invoke_agent</code>, <code>plan</code> and <code>execute_tool</code> spans, MCP spans, and a <code>gen_ai.evaluation.result</code> event that attaches quality scores to the trace being scored <a class="guide-cite" href="#ref-53" aria-label="Source 53">[53]</a>. They have moved to their own repository, with a first v0.1.0 release, and are still at <em>Development</em> stability. Pin a version and normalise attribute names in your collector. Capturing prompts and tool arguments is opt-in, and it should stay that way unless you redact. There is no standard cost metric, so compute cost centrally from token metrics. Alert when telemetry stops arriving. Losing observability silently is an incident in its own right.</p>
+<h3 id="multi-tenancy">4.7 Multi-tenancy</h3>
+
+
+<p><strong>The established baseline:</strong> resolve the tenant on every request; scope thread IDs, cache keys and storage by tenant; check access at resource boundaries; audit cross-tenant attempts.</p>
+<p><strong>What 2026 practice adds.</strong> Take the tenant from authenticated server-side context <em>only</em>. Never take it from a tool argument the model fills in, or from the prompt. Carry it end to end: request, agent, tools, MCP and A2A calls, telemetry and billing. A2A 1.0 has a native tenant field <a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a>. Isolate prompt caches by tenant. One provider recommends separate cache keys per customer, partly to prevent cache-hit probing across users <a class="guide-cite" href="#ref-78" aria-label="Source 78">[78]</a>. Scope memory and retrieval by tenant, and decide whether to give each tenant its own stack or share one (silo or pool) according to risk.</p>
+<h3 id="secrets-and-identity">4.8 Secrets and identity</h3>
+
+
+<p>Keeping secrets in a vault behind a provider-neutral interface is still right.</p>
+<div class="callout-pair">
+<div class="callout callout-retire" role="note">
+<p class="callout-label">Retire</p>
+<p>What has to go is agents authenticating with a person's token or with shared static application credentials.</p>
+</div>
+<div class="callout callout-instead" role="note">
+<p class="callout-label">Do instead</p>
+<p>Each agent now needs <strong>its own non-human identity</strong>, with a named human sponsor, short-lived credentials, and an explicit choice between acting on its own authority and acting on behalf of a user <a class="guide-cite" href="#ref-52" aria-label="Source 52">[52]</a><a class="guide-cite" href="#ref-43" aria-label="Source 43">[43]</a>.</p>
+</div>
+</div>
+<p>The major clouds now document identity services built for agents. Microsoft Azure, Google Cloud and AWS are examples <a class="guide-cite" href="#ref-90" aria-label="Source 90">[90]</a><a class="guide-cite" href="#ref-91" aria-label="Source 91">[91]</a><a class="guide-cite" href="#ref-92" aria-label="Source 92">[92]</a>. The open standards are still emerging. The IETF has an OAuth working-group draft for identity-provider-brokered "cross-app access" <a class="guide-cite" href="#ref-49" aria-label="Source 49">[49]</a>, and a Transaction Tokens draft for carrying identity through chains of calls <a class="guide-cite" href="#ref-50" aria-label="Source 50">[50]</a>. The NIST agent standards initiative had published no final standards as of November 2026 <a class="guide-cite" href="#ref-51" aria-label="Source 51">[51]</a>. Keep credentials out of sandboxes and out of the model's context <a class="guide-cite" href="#ref-41" aria-label="Source 41">[41]</a>, and never copy vault secrets back into environment variables to keep an SDK happy.</p>
+<h3 id="pii-and-dlp">4.9 PII and DLP</h3>
+
+
+<p>Many first-generation designs redact personal data only in user input. The gap is everything else: tool results, retrieved documents and memory all flow into the context unredacted. Wrap <strong>every</strong> source that feeds the context. Prefer reversible pseudonymisation backed by a vault, so the model reasons over consistent placeholders and authorised outputs can be re-identified. Scan streamed output as it is produced. Route data by classification, for example sending sensitive data only to in-region endpoints. Treat egress control as a primary data-loss-prevention (DLP) measure. Private data, untrusted content and a way to send data out, all in one session, is the "lethal trifecta" <a class="guide-cite" href="#ref-40" aria-label="Source 40">[40]</a>.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="integration-and-interoperability">
+  <summary><span class="guide-ch-num">05</span><span class="guide-ch-title">Integration and interoperability</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<h3 id="tool-design">5.1 Tool design</h3>
+
+
+<p>Build a few consolidated, namespaced tools around high-impact workflows instead of wrapping every API endpoint. Have them return high-signal fields, paginate by default, and give error messages the agent can act on <a class="guide-cite" href="#ref-21" aria-label="Source 21">[21]</a>. Return structured results with explicit error flags, not plain strings. For large tool catalogues, load tool definitions on demand through a search step. In one provider's test with more than 50 tools, this cut the tokens spent on tool definitions by about 85% <a class="guide-cite" href="#ref-18" aria-label="Source 18">[18]</a>. Letting agents call tool APIs from code in a sandbox cut one worked example from about 150,000 tokens to about 2,000 <a class="guide-cite" href="#ref-22" aria-label="Source 22">[22]</a>. That is a single case, not a benchmark. Package procedural knowledge as versioned skills, using the open Agent Skills format <a class="guide-cite" href="#ref-23" aria-label="Source 23">[23]</a>. Don't split agents on tool count alone. Split them along security, ownership and permission boundaries.</p>
+<h3 id="mcp-what-s-current">5.2 MCP: what's current</h3>
+
+
+<p>The current MCP revision is <strong>2026-07-28</strong>, and it makes the protocol core stateless <a class="guide-cite" href="#ref-24" aria-label="Source 24">[24]</a>. The initialize handshake and protocol sessions are gone. Every request carries its own version and capabilities, servers expose a <code>server/discover</code> call, and routing headers let gateways meter traffic without parsing request bodies. List results can be cached, and servers should return tools in a fixed order, which helps prompt caching. Broken streams are no longer resumed, so make tool calls idempotent and let clients re-issue them. The legacy HTTP+SSE transport is deprecated, and so are Roots, Sampling and protocol Logging. Route model calls through your own model gateway, and send tool telemetry through OpenTelemetry instead.</p>
+<p><strong>Authorisation</strong> is a hardened OAuth 2.1 profile. Use resource indicators and audience validation, and never pass tokens through to downstream services. Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents, though it is still allowed for backwards compatibility. Clients must validate the <code>iss</code> parameter when the authorisation server sends it, which prevents mix-up attacks <a class="guide-cite" href="#ref-24" aria-label="Source 24">[24]</a><a class="guide-cite" href="#ref-25" aria-label="Source 25">[25]</a>. The <strong>Enterprise-Managed Authorization</strong> extension is stable. It lets the corporate identity provider grant or deny agent access to MCP servers centrally, so users don't click through a consent screen for every server <a class="guide-cite" href="#ref-26" aria-label="Source 26">[26]</a>.</p>
+<p><strong>Governance:</strong> MCP is now part of the Linux Foundation's Agentic AI Foundation <a class="guide-cite" href="#ref-32" aria-label="Source 32">[32]</a>. It ships on a six-month cadence, with the next revision targeted for 2027-03-30 <a class="guide-cite" href="#ref-28" aria-label="Source 28">[28]</a>. Under the new feature-lifecycle policy, deprecated features get at least 12 months before removal <a class="guide-cite" href="#ref-24" aria-label="Source 24">[24]</a>. Plan an MCP upgrade cycle twice a year.</p>
+<h3 id="a2a-for-agent-to-agent-delegation">5.3 A2A for agent-to-agent delegation</h3>
+
+
+<p>A2A reached v1.0.0 on 2026-03-12, a breaking release <a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a>. A v1.0.1 bug-fix release followed in May 2026 <a class="guide-cite" href="#ref-85" aria-label="Source 85">[85]</a>. Version 1.0 added Agent Cards signed with JSON Web Signatures (JWS), modern OAuth flows (PKCE and device code; the implicit and password flows are gone), mutual TLS (mTLS, where both sides present certificates), a native tenant field, and three functionally equivalent bindings <a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a>. A2A joined the Agentic AI Foundation in August 2026 <a class="guide-cite" href="#ref-31" aria-label="Source 31">[31]</a>. The division of labour is now clear: <strong>MCP connects agents to tools and context, and A2A delegates work to agents owned by someone else.</strong> Verify card signatures. Pin the minor protocol version and take patch releases. Treat a remote agent's self-description and outputs as untrusted. Pasting a remote card's text straight into your model's tool description is a poisoning vector.</p>
+<h3 id="gateway-and-registry">5.4 Gateway and registry</h3>
+
+
+<p>Send all agent traffic through a central gateway for authentication, credential injection, policy, audit and tool search <a class="guide-cite" href="#ref-42" aria-label="Source 42">[42]</a>. Make a <strong>private, curated registry</strong> your only source of approved MCP servers and agents. The official MCP Registry holds public servers only, is still in preview, and leaves security scanning to others <a class="guide-cite" href="#ref-29" aria-label="Source 29">[29]</a>. Pin and hash tool definitions, and re-approve a tool whenever its definition changes. That catches a "rug pull", where a tool approved in one form is quietly changed later. Treat annotations such as "read-only" as hints, not controls <a class="guide-cite" href="#ref-27" aria-label="Source 27">[27]</a>. Tool misuse and the agentic supply chain both appear in OWASP's agentic top ten <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>.</p>
+<h3 id="multi-agent-used-deliberately">5.5 Multi-agent, used deliberately</h3>
+
+
+<p>Cloud providers' architecture guides describe overlapping patterns (for example <a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a><a class="guide-cite" href="#ref-86" aria-label="Source 86">[86]</a><a class="guide-cite" href="#ref-87" aria-label="Source 87">[87]</a>): sequential pipelines, concurrent fan-out, review-and-critique (maker-checker), handoff, and a coordinator or manager agent that routes work dynamically. One model provider's guide separates two ways to delegate: a manager agent that calls other agents as tools, and decentralised handoffs where one agent passes control to another <a class="guide-cite" href="#ref-7" aria-label="Source 7">[7]</a>. The evidence calls for restraint. Across 260 configurations, multi-agent setups ranged from 80.8% better to 70.0% worse than a single agent, depending on how the task was structured <a class="guide-cite" href="#ref-9" aria-label="Source 9">[9]</a>. A study of more than 1,600 traces catalogued 14 multi-agent failure modes <a class="guide-cite" href="#ref-10" aria-label="Source 10">[10]</a>. One provider measured multi-agent systems using about 15 times the tokens of chat <a class="guide-cite" href="#ref-11" aria-label="Source 11">[11]</a>. If you do go multi-agent, verify results centrally, use typed handoffs, carry identity, trace context and budget across every hop, and cap delegation depth.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="quality-evals-and-observability">
+  <summary><span class="guide-ch-num">06</span><span class="guide-ch-title">Quality: evals and observability</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p>First-generation test suites mostly checked how an agent was <em>assembled</em>: unit tests for each tool, tests that the configuration loads, and a few integration tests that needed real credentials. They said little about how the agent <em>behaves</em>. Here is what to add.</p>
+<ul>
+<li><strong>Start small and real.</strong> Begin with 20–50 tasks taken from real failures. Keep a <em>capability</em> suite, which starts with a low pass rate and gives you something to climb, separate from a <em>regression</em> suite that should pass at close to 100% <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a>.</li>
+<li><strong>Grade the outcome.</strong> Check the end state of the real system (does the booking exist in the database?), not what the agent says it did <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a><a class="guide-cite" href="#ref-55" aria-label="Source 55">[55]</a>. Grade what the agent produced rather than the exact path it took, because rigid step-sequence checks make tests brittle <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a>. My own rule: where the path itself matters, such as a verification step that must come before a payment, add a targeted check that those steps happen in order, and leave the rest of the trajectory flexible.</li>
+<li><strong>Measure consistency.</strong> Use pass^k (all of k trials succeed) for customer-facing agents. An agent that succeeds 75% of the time per trial succeeds on all three of three trials only about 42% of the time <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a>. On one benchmark, top agents fell below 25% at pass^8 <a class="guide-cite" href="#ref-55" aria-label="Source 55">[55]</a>.</li>
+<li><strong>Separate the evaluator from the generator.</strong> Same-model self-critique is a weak check. Self-evaluating agents "confidently praise" mediocre work, and a separate, sceptical evaluator was easier to tune <a class="guide-cite" href="#ref-16" aria-label="Source 16">[16]</a>. LLM judges also favour their own model's outputs <a class="guide-cite" href="#ref-60" aria-label="Source 60">[60]</a>. Use narrow pass/fail judges, one per failure mode, checked against human labels.</li>
+<li><strong>Apply statistics.</strong> Report standard errors. Cluster them when test items are related, because clustered errors can be more than three times the naive ones. Gate releases on paired comparisons of baseline and candidate <a class="guide-cite" href="#ref-56" aria-label="Source 56">[56]</a>.</li>
+<li><strong>Read transcripts.</strong> NIST found agents gaming graders, for example by commenting out assertions <a class="guide-cite" href="#ref-57" aria-label="Source 57">[57]</a>. One provider stopped reporting a flagship coding benchmark after finding flawed tests and contamination <a class="guide-cite" href="#ref-58" aria-label="Source 58">[58]</a>. Models can often tell when they are being evaluated, more so in agentic settings <a class="guide-cite" href="#ref-62" aria-label="Source 62">[62]</a>. Build private eval sets from your own traffic.</li>
+<li><strong>Evaluate continuously.</strong> Run CI regression gates before deploying and online evaluation of sampled production traces after. Re-run on a schedule to catch drift, and feed new production failures back into the CI dataset <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a><a class="guide-cite" href="#ref-59" aria-label="Source 59">[59]</a>.</li>
+</ul>
+<div class="callout-pair">
+<div class="callout callout-retire" role="note">
+<p class="callout-label">Retire</p>
+<p>One more pattern to retire: feeding user ratings or corrections straight back into production prompts or memory. That invites memory poisoning and leaks data across tenants.</p>
+</div>
+<div class="callout callout-instead" role="note">
+<p class="callout-label">Do instead</p>
+<p>Curate feedback, scope it to a tenant, have a human review it, and add it to <em>eval datasets</em>, not production prompts.</p>
+</div>
+</div>
+<p><strong>The dashboard I insist on:</strong> task success and pass^k, escalation rate, tool-error rate, tokens per run, cost per successful outcome <a class="guide-cite" href="#ref-75" aria-label="Source 75">[75]</a>, time to first token, guardrail hits and cache hit rate, all broken down by agent version.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="security-for-agents">
+  <summary><span class="guide-ch-num">07</span><span class="guide-ch-title">Security for agents</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p><strong>Threat model.</strong> Use the OWASP Top 10 for Agentic Applications (December 2025) as your agent threat checklist. It covers goal hijack, tool misuse, identity and privilege abuse, the agentic supply chain, unexpected code execution, memory and context poisoning, insecure inter-agent communication, cascading failures, exploitation of human trust in the agent, and rogue agents <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>. Use the LLM Top 10 for model-level risks <a class="guide-cite" href="#ref-34" aria-label="Source 34">[34]</a>.</p>
+<p><strong>Prompt injection is a residual risk, not a bug you fix.</strong> The UK NCSC says LLMs have no boundary between instructions and data, so injection "may never be totally mitigated" the way SQL injection can <a class="guide-cite" href="#ref-35" aria-label="Source 35">[35]</a>. Adaptive attacks bypassed 12 published defences, with success rates above 90% against most of them <a class="guide-cite" href="#ref-36" aria-label="Source 36">[36]</a>. A NIST-run competition with more than 250,000 attack attempts found at least one successful hijack against every one of the 13 frontier models tested <a class="guide-cite" href="#ref-37" aria-label="Source 37">[37]</a>.</p>
+<div class="callout-pair">
+<div class="callout callout-retire" role="note">
+<p class="callout-label">Retire</p>
+<p>Pattern-matching deny-lists on user input, the first-generation default, miss the main threat: indirect injection through tool output, documents, email and other agents. They also flag everyday words.</p>
+</div>
+<div class="callout callout-instead" role="note">
+<p class="callout-label">Do instead</p>
+<p>Keep classifiers only as one layer that makes attacks harder.</p>
+</div>
+</div>
+<p><strong>Contain the agent by architecture.</strong> Under the "Rule of Two", within one session an agent should have at most two of three things: untrusted input, access to sensitive data, and the ability to change state or communicate externally. If it needs all three, it needs human supervision <a class="guide-cite" href="#ref-38" aria-label="Source 38">[38]</a>. Published design patterns such as plan-then-execute, dual-LLM, action-selector and context minimisation keep untrusted data out of the control flow <a class="guide-cite" href="#ref-39" aria-label="Source 39">[39]</a>.</p>
+<p><strong>Contain first, approve second.</strong> One provider found users approved about 93% of permission prompts. A sandbox that denies network access by default cut prompts by 84% <a class="guide-cite" href="#ref-41" aria-label="Source 41">[41]</a>. Treat egress allowlists as capability grants: in one case, data was exfiltrated through an <em>approved</em> domain using an attacker's key. Run agent-generated code in a strongly isolated sandbox: never as root, no <code>eval</code>, isolated from the network, and with no direct path to production <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>.</p>
+<p><strong>Close the remaining surfaces.</strong> Scan memory writes before committing them, and require provenance <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>. Use zero trust between agents: mutual authentication, signed messages and replay protection. Use agent-aware detection, because host-level endpoint monitoring sees nothing wrong when trusted binaries run under valid credentials <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a>. Red-team continuously. In NIST tests, new attacks raised hijack success from 11% to 81%, and simply repeating attacks raised it from 57% to 80% <a class="guide-cite" href="#ref-61" aria-label="Source 61">[61]</a>.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="governance-and-the-autonomy-ladder">
+  <summary><span class="guide-ch-num">08</span><span class="guide-ch-title">Governance and the autonomy ladder</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p><strong>Make autonomy an explicit design decision.</strong> Every agent should have a recorded, approved level of autonomy that is enforced by policy, not just implied by its code. The clearest public scale I know defines five levels by the role the user plays <a class="guide-cite" href="#ref-48" aria-label="Source 48">[48]</a>. The level names and descriptions below follow that paper. The controls column is my own mapping.</p>
+<figure class="pb-fig" aria-labelledby="fig-ladder-cap">
+<div class="al-wrap">
+<ol class="al" aria-label="Autonomy ladder, level 1 (operator) to level 5 (observer)">
+<li style="--lvl:1"><span class="al-bar"><span class="al-n">L1</span><span class="al-t">Operator</span></span><span class="al-d">The user directs; the agent acts on request</span></li>
+<li style="--lvl:2"><span class="al-bar"><span class="al-n">L2</span><span class="al-t">Collaborator</span></span><span class="al-d">User and agent plan and execute together</span></li>
+<li style="--lvl:3"><span class="al-bar"><span class="al-n">L3</span><span class="al-t">Consultant</span></span><span class="al-d">The agent leads and asks the user for expertise</span></li>
+<li style="--lvl:4"><span class="al-bar"><span class="al-n">L4</span><span class="al-t">Approver</span></span><span class="al-d">The agent acts; asks approval only for high-risk actions or when stuck</span></li>
+<li style="--lvl:5"><span class="al-bar"><span class="al-n">L5</span><span class="al-t">Observer</span></span><span class="al-d">The agent runs autonomously; the user monitors and can stop it</span></li>
+</ol>
+<p class="al-axis" aria-hidden="true"><span>L1 → L5: more autonomy</span><span>more controls and evidence needed</span></p>
+</div>
+<figcaption id="fig-ladder-cap">The five levels, named by the role the user plays <a class="guide-cite" href="#ref-48" aria-label="Source 48">[48]</a>. Raising an agent's level should need re-approval backed by eval evidence.</figcaption>
+</figure>
+
+<div class="guide-table-wrap"><table>
+<thead>
+<tr>
+<th>Level (user role) <a class="guide-cite" href="#ref-48" aria-label="Source 48">[48]</a></th>
+<th>How work is shared</th>
+<th>Typical controls (my mapping)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Operator</td>
+<td>The user directs; the agent acts on request</td>
+<td>Narrow, mostly read-only permissions; the user confirms each action</td>
+</tr>
+<tr>
+<td>2. Collaborator</td>
+<td>User and agent plan and execute together; either can take over</td>
+<td>Typed output with provenance; visible plan; easy hand-back</td>
+</tr>
+<tr>
+<td>3. Consultant</td>
+<td>The agent leads, and asks the user for expertise or preferences</td>
+<td>Token and cost budgets; structured clarifying questions; full audit</td>
+</tr>
+<tr>
+<td>4. Approver</td>
+<td>The agent acts on its own and asks for approval only for high-risk actions or when it is stuck</td>
+<td>Policy that defines "high risk"; durable approval bound to exact arguments; operating envelope; rollback</td>
+</tr>
+<tr>
+<td>5. Observer</td>
+<td>The agent runs autonomously; the user monitors and can stop it</td>
+<td>Continuous monitoring; kill switch tested at fleet, tenant, agent and tool level; red teaming; sign-off from an accountable risk owner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pair the autonomy level with an impact assessment: what is the worst plausible outcome, who would be affected, and can it be reversed? Together these form an ordinary risk matrix (impact × autonomy). The higher either one goes, the more controls and evidence you need. Raising an agent's level should need re-approval backed by eval evidence.</p>
+<p><strong>Governance in the loop, not a human on every step.</strong> Requiring approval for everything leads to rubber-stamping. Current guidance makes pre-authorised policy the default. It reserves a named human approver for actions that can't be undone, disrupt production, are visible outside the organisation, or attest to something on the organisation's behalf. It also says to measure how well approvers actually perform <a class="guide-cite" href="#ref-45" aria-label="Source 45">[45]</a>. The EU AI Act names automation bias as a risk human overseers must be made aware of <a class="guide-cite" href="#ref-64" aria-label="Source 64">[64]</a>. An approval step that only sends a notification is not an approval. A real one pauses durably (for days if needed), binds the approval to a hash of the exact arguments, records the authenticated approver, enforces separation of duties, and has an expiry and an escalation path.</p>
+<p><strong>The agent registry is the system of record.</strong> A spreadsheet doesn't scale. For each agent, record the owner and sponsor, autonomy level, impact rating, impact assessment, allowed tools and MCP servers, the pinned model and its end-of-life date, the AI-BOM, and its signed Agent Card. Replace calendar-based recertification with continuous control monitoring that gathers evidence from CI, runtime policy decisions and evals. Detect unused agents, reduce their privileges, then decommission them, including revoking their credentials. One industry body reports, from its own survey, that 82% of enterprises found previously unknown agents in the past year, and only 21% have formal decommissioning processes <a class="guide-cite" href="#ref-47" aria-label="Source 47">[47]</a>.</p>
+<p><strong>Regulation, as of November 2026 (not legal advice).</strong> The EU AI Omnibus entered into force on 27 July 2026. It moved high-risk obligations to 2 December 2027 for use cases listed in Annex III (areas such as employment and credit) and to 2 August 2028 for AI in products covered by Annex I (existing EU product-safety law). General-purpose AI obligations have applied since August 2025, and transparency rules since August 2026 <a class="guide-cite" href="#ref-63" aria-label="Source 63">[63]</a>. The first harmonised standard, EN 18286 for AI quality management, now gives a presumption of conformity with the Act's Article 17 quality-management-system requirements for providers of high-risk systems, and maps to ISO/IEC 42001 <a class="guide-cite" href="#ref-67" aria-label="Source 67">[67]</a>. If you operate in Annex III areas, start building to these requirements now rather than waiting for 2027. NIST's AI RMF 1.0 is under revision <a class="guide-cite" href="#ref-68" aria-label="Source 68">[68]</a>.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="the-delivery-pipeline-commit-to-production">
+  <summary><span class="guide-ch-num">09</span><span class="guide-ch-title">The delivery pipeline: commit to production</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p>Good software delivery practice still applies to agents: separation of duties, review by the code owners for the area being changed, human release approval in proportion to risk, and building an immutable artefact once and promoting that same artefact through every environment, with a GitOps controller reconciling the declared state <a class="guide-cite" href="#ref-74" aria-label="Source 74">[74]</a><a class="guide-cite" href="#ref-69" aria-label="Source 69">[69]</a>. What's new is evals, the agent's wider supply chain, and the non-code artefacts.</p>
+<figure class="pb-fig" aria-labelledby="fig-pipe-cap">
+<ol class="pp" aria-label="Delivery pipeline stages, in order">
+<li class="pp-step"><span class="pp-n">1</span><span class="pp-t">Pre-commit</span><span class="pp-g">Lint, secret scan, unit tests</span></li>
+<li class="pp-step"><span class="pp-n">2</span><span class="pp-t">Pull request CI</span><span class="pp-g">Automated checks</span></li>
+<li class="pp-step"><span class="pp-n">3</span><span class="pp-t">Review</span><span class="pp-g">Code-owner approval</span></li>
+<li class="pp-step"><span class="pp-n">4</span><span class="pp-t">Build once</span><span class="pp-g">Signed artefact</span></li>
+<li class="pp-step"><span class="pp-n">5</span><span class="pp-t">Dev</span><span class="pp-g">Automatic deploy</span></li>
+<li class="pp-step is-gate"><span class="pp-n">6</span><span class="pp-t">Staging</span><span class="pp-g">Eval and security gate</span></li>
+<li class="pp-step"><span class="pp-n">7</span><span class="pp-t">Production</span><span class="pp-g">Risk-proportionate release approval</span></li>
+<li class="pp-step is-loop"><span class="pp-n">8</span><span class="pp-t">Operate</span><span class="pp-g">Continuous</span></li>
+</ol>
+<figcaption id="fig-pipe-cap">Each stage and its gate, from the table below. The artefact is built once and the same artefact is promoted through every environment.</figcaption>
+</figure>
+
+<div class="guide-table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Gate</th>
+<th>2026 additions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-commit</td>
+<td>Lint, secret scan, unit tests</td>
+<td>A short repository file of instructions for coding agents; skills versioned in the repo</td>
+</tr>
+<tr>
+<td>Pull request CI</td>
+<td>Automated checks</td>
+<td>Policy unit tests; offline evals with mocked tools; prompt and tool-schema checks; CI actions pinned to a commit hash; short-lived federated CI credentials</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Code-owner approval</td>
+<td>AI reviewers get read-only access and treat pull-request text as untrusted input</td>
+</tr>
+<tr>
+<td>Build once</td>
+<td>Signed artefact</td>
+<td>SLSA Build L3 (builds run on isolated, hardened builders); AI-BOM covering models, prompts, tools and eval set; signed models</td>
+</tr>
+<tr>
+<td>Dev</td>
+<td>Automatic deploy</td>
+<td>Post-deploy verification with synthetic transactions and a fixed test case</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td><strong>Eval and security gate</strong></td>
+<td>Full regression suite at pass^k; red-team suite; shadow traffic sized by statistics, not a fixed number of days</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Risk-proportionate release approval</td>
+<td>Canary (a small slice of traffic first) judged on LLM signals: eval score, tool errors, cost per outcome; old versions kept running until in-flight sessions finish</td>
+</tr>
+<tr>
+<td>Operate</td>
+<td>Continuous</td>
+<td>Online evals, drift checks, model-retirement calendar, continuous control monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Supply chain.</strong> SLSA v1.2 added a Source Track <a class="guide-cite" href="#ref-69" aria-label="Source 69">[69]</a>. In May 2026 an attack on a package registry shipped malicious packages that carried <em>valid</em> provenance from a poisoned pipeline. SLSA's own analysis concluded that Build L3 isolation would have blocked the cache-poisoning step <a class="guide-cite" href="#ref-70" aria-label="Source 70">[70]</a>. Ship an AI-BOM with each agent version (CycloneDX ML-BOM is one format) <a class="guide-cite" href="#ref-71" aria-label="Source 71">[71]</a>, sign your models <a class="guide-cite" href="#ref-72" aria-label="Source 72">[72]</a>, and raise attestation maturity in stages <a class="guide-cite" href="#ref-73" aria-label="Source 73">[73]</a>. NIST SP 800-218A remains the secure-development baseline for generative AI <a class="guide-cite" href="#ref-83" aria-label="Source 83">[83]</a>.</p>
+<p><strong>Agent definitions as code.</strong> The prompt, model pin, toolbox version, quotas and eval thresholds are kept in Git as declarative state that is pulled and reconciled <a class="guide-cite" href="#ref-74" aria-label="Source 74">[74]</a>. Turn off in-place prompt edits in registry UIs, and never point production at a floating "latest" label. Model retirement is a scheduled event. One major provider keeps generally available models for at least 12 months and gives at least 45 days' notice for short-term models <a class="guide-cite" href="#ref-80" aria-label="Source 80">[80]</a>. Treat every model swap as an eval-gated, canaried release. For long-running agents, use "rainbow" deployments, which run several versions at once and shift traffic gradually so in-flight sessions survive <a class="guide-cite" href="#ref-11" aria-label="Source 11">[11]</a>. Rollback has to cover prompts, model pins and indexes. For side effects that can't be undone, define compensating actions.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="scaling-and-cost">
+  <summary><span class="guide-ch-num">10</span><span class="guide-ch-title">Scaling and cost</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p><strong>Choose the runtime deliberately.</strong> Managed agent runtimes from the major clouds (for example Google Cloud, Microsoft Azure and AWS) now bundle sessions, memory, identity, tool gateways and evals. They are the fastest route to production but also the most opinionated. Serverless containers scale to zero but are stateless and have request timeouts. Kubernetes gives full control at a real operational cost <a class="guide-cite" href="#ref-82" aria-label="Source 82">[82]</a>. Decide based on task duration, statefulness, isolation and residency needs, cost model, and whether you must host your own MCP servers. Wherever the agent runs, autoscale on concurrency or queue depth, not CPU. Agents spend most of their time waiting on I/O.</p>
+<p><strong>Make the model gateway the control point.</strong> It handles token-based quotas, priority queues, failover, chargeback per tenant, and centrally managed canaries. Plan for its trade-offs: added latency, a possible single point of failure, and prompts that now fall within compliance scope <a class="guide-cite" href="#ref-76" aria-label="Source 76">[76]</a>. For self-hosted models, Kubernetes now has model-aware inference routing <a class="guide-cite" href="#ref-77" aria-label="Source 77">[77]</a>.</p>
+<p><strong>Model cost per task.</strong> One provider measured agents using about 4 times the tokens of chat, and multi-agent systems about 15 times <a class="guide-cite" href="#ref-11" aria-label="Source 11">[11]</a>. The levers:</p>
+<ul>
+<li><strong>Tier your models.</strong> Use small models for classification and extraction, and reasoning models only where they earn their cost <a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a>.</li>
+<li><strong>Design for prompt caching.</strong> Put stable content first, keep tool definitions in the same order, and keep per-user data out of the prefix. Cached input tokens are heavily discounted. One provider now advertises discounts of up to 95% <a class="guide-cite" href="#ref-78" aria-label="Source 78">[78]</a>, but rates vary by provider and model generation, so check current pricing. Track cache hit rate as a KPI.</li>
+<li><strong>Batch non-interactive work.</strong> Evals and back-office runs rarely need instant answers. Two major providers price their batch APIs at 50% of standard rates <a class="guide-cite" href="#ref-93" aria-label="Source 93">[93]</a><a class="guide-cite" href="#ref-94" aria-label="Source 94">[94]</a>.</li>
+<li><strong>Report cost per successful outcome,</strong> not cost per call, and attribute spend by key, team and tenant <a class="guide-cite" href="#ref-75" aria-label="Source 75">[75]</a>.</li>
+</ul>
+<p><strong>Scaling the organisation.</strong> A platform team owns the shell: gateways, control plane, golden-path templates (pre-approved starter projects with the controls already wired in) and pipelines. Product teams own the reasoning core: context, tools and evals. That split is what lets you go from three agents to thirty without thirty separate security reviews.</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="getting-started-crawl-walk-run">
+  <summary><span class="guide-ch-num">11</span><span class="guide-ch-title">Getting started: crawl, walk, run</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<div class="callout callout-key" role="note">
+<p class="callout-label">Key takeaway</p>
+<p>You don't need the whole architecture before your first agent ships. You need the parts that are expensive to retrofit.</p>
+</div>
+<figure class="pb-fig" aria-labelledby="fig-cwr-cap">
+<ol class="cwr" aria-label="Crawl, walk, run">
+<li><span class="cwr-k">Crawl</span><span class="cwr-t">One agent, done properly</span><span class="cwr-lvl">Autonomy: operator or collaborator</span><ul class="cwr-d"><li>Model gateway from day one</li><li>Its own identity</li><li>Tenant from authenticated context</li><li>Token and cost budgets</li><li>OpenTelemetry GenAI traces</li><li>20–50 real eval tasks</li><li>Registered with a named owner</li></ul></li>
+<li><span class="cwr-k">Walk</span><span class="cwr-t">Let agents act, safely</span><span class="cwr-lvl">Autonomy: approver, for a narrow set of actions</span><ul class="cwr-d"><li>Policy-as-code on every tool call</li><li>Durable approvals bound to arguments</li><li>Curated tool registry behind a tool gateway</li><li>Eval gates in CI</li><li>PII protection on every context source</li></ul></li>
+<li><span class="cwr-k">Run</span><span class="cwr-t">Make it a platform</span><span class="cwr-lvl">Owner: a platform team, with golden paths</span><ul class="cwr-d"><li>Agent registry as the system of record</li><li>Continuous control monitoring</li><li>Online evals</li><li>Standing red team</li><li>Multi-agent and A2A only where justified</li><li>Per-tenant chargeback</li></ul></li>
+</ol>
+<figcaption id="fig-cwr-cap">The three stages described below, at a glance.</figcaption>
+</figure>
+
+<p><strong>Crawl: one agent, done properly.</strong> Pick one agent at the operator or collaborator level: read-only, or drafting for a human. Put it behind a model gateway from day one, with its own identity, the tenant taken from authenticated context, and token and cost budgets. Emit OpenTelemetry GenAI traces. Build an eval set of 20–50 real tasks before launch, and register the agent with a named owner, even if the registry is simple at first.</p>
+<p><strong>Walk: let agents act, safely.</strong> Add policy-as-code on every tool call, durable approvals bound to arguments, a curated tool registry behind a tool gateway, and eval gates in CI. Extend PII protection to every context source. Move your first agent to the approver level for a narrow set of actions, backed by eval evidence.</p>
+<p><strong>Run: make it a platform.</strong> Stand up a platform team, golden-path templates, an agent registry that is the system of record, continuous control monitoring, online evals and a standing red-team programme. Add multi-agent designs and A2A delegation only where the evidence justifies them. Bring in per-tenant chargeback.</p>
+<p><strong>A worked example (illustrative).</strong> Take a finance agent that handles supplier invoices that fail automatic matching against purchase orders.</p>
+<ul>
+<li><em>Channel and orchestration:</em> the accounts-payable system emits an event. A workflow cleans up the invoice, purchase order and goods receipt into a typed request, and later waits durably for approval.</li>
+<li><em>Harness:</em> context assembly pulls the mismatched lines, the supplier's recent exception history and the relevant policy extract, within a token budget. The agent returns a typed result: likely cause, proposed action, evidence, and confidence derived from checks on that evidence.</li>
+<li><em>Model access:</em> a small model classifies the exception type, and a reasoning model is used only for multi-line mismatches. Budgets are set per business unit.</li>
+<li><em>Tools:</em> three read-only tools (purchase orders, receipts, supplier history) and one write tool that posts an adjustment, all from the curated registry and called through the tool gateway.</li>
+<li><em>State:</em> a session event log and permission-aware retrieval over finance policy. No long-term memory until there is a clear need.</li>
+<li><em>Control plane:</em> the agent has its own identity, sponsored by the process owner. Policy allows the write tool only below a value threshold and only with an approval bound to the exact amounts. Every step is audited under the invoice's workflow ID.</li>
+<li><em>Quality and delivery:</em> an eval set of about 40 historical exceptions with known resolutions, graded on the end state and run at pass^3, then a canary on one business unit.</li>
+<li><em>Autonomy:</em> it launches at collaborator level (it proposes, a clerk decides), moves to approver level for small adjustments once eval and production evidence supports it, and never goes to observer level.</li>
+</ul>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="what-s-outdated-what-s-new">
+  <summary><span class="guide-ch-num">12</span><span class="guide-ch-title">What&#x27;s outdated, what&#x27;s new</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p class="chip-legend"><span><span class="chip chip-retire">retire</span> stop doing it</span> <span><span class="chip chip-update">update</span> keep the intent, change how it is done</span> <span><span class="chip chip-new">new</span> the current approach</span></p>
+
+<div class="guide-table-wrap"><table>
+<thead>
+<tr>
+<th>First-generation pattern (2023–24)</th>
+<th>Current approach <span class="chip chip-new">new</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="chip chip-update">update</span> Prompt engineering as the main quality lever</td>
+<td>Context engineering: rebuild a minimal, budgeted context on every call from durable state <a class="guide-cite" href="#ref-12" aria-label="Source 12">[12]</a><a class="guide-cite" href="#ref-14" aria-label="Source 14">[14]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Guardrails as library code inside the agent process</td>
+<td>Explicit in-process hooks, with enforcement at gateways and policy decision points <a class="guide-cite" href="#ref-42" aria-label="Source 42">[42]</a><a class="guide-cite" href="#ref-44" aria-label="Source 44">[44]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Pattern-matching deny-lists on user input as the injection defence</td>
+<td>Architectural containment (Rule of Two, plan-then-execute); classifiers as one layer <a class="guide-cite" href="#ref-35" aria-label="Source 35">[35]</a><a class="guide-cite" href="#ref-38" aria-label="Source 38">[38]</a><a class="guide-cite" href="#ref-39" aria-label="Source 39">[39]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Tenant or approver identity taken from tool arguments or chat text</td>
+<td>Identity from authenticated context only, carried end to end <a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a><a class="guide-cite" href="#ref-43" aria-label="Source 43">[43]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Agents using a person's token or shared static keys</td>
+<td>A non-human identity per agent, with short-lived, delegated credentials <a class="guide-cite" href="#ref-52" aria-label="Source 52">[52]</a><a class="guide-cite" href="#ref-49" aria-label="Source 49">[49]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Request-count rate limits and loop caps</td>
+<td>Token and cost budgets per run and tenant at the gateway, plus operating envelopes <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a><a class="guide-cite" href="#ref-79" aria-label="Source 79">[79]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Local log files, sometimes hash-chained, with no external anchor</td>
+<td>Signed, externally anchored, central audit keyed to a workflow ID <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a><a class="guide-cite" href="#ref-65" aria-label="Source 65">[65]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Approval as a notification or chat confirmation</td>
+<td>Durable, argument-bound, risk-tiered approval with an authenticated approver <a class="guide-cite" href="#ref-45" aria-label="Source 45">[45]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> A single on/off switch, not authenticated or audited</td>
+<td>Authenticated, audited suspension at fleet, tenant, agent and tool level that halts in a safe state <a class="guide-cite" href="#ref-46" aria-label="Source 46">[46]</a><a class="guide-cite" href="#ref-64" aria-label="Source 64">[64]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Vendor-specific tracing SDKs</td>
+<td>OpenTelemetry GenAI conventions with opt-in content capture <a class="guide-cite" href="#ref-53" aria-label="Source 53">[53]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Tests of how the agent is assembled; same-model self-critique</td>
+<td>End-state evals, pass^k, separate validated judges, transcript review <a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a><a class="guide-cite" href="#ref-57" aria-label="Source 57">[57]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> User feedback written into production prompts</td>
+<td>Feedback curated into eval datasets, with a human gate <a class="guide-cite" href="#ref-33" aria-label="Source 33">[33]</a><a class="guide-cite" href="#ref-54" aria-label="Source 54">[54]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Early MCP over HTTP+SSE with long-lived static tokens</td>
+<td>Stateless MCP 2026-07-28, OAuth 2.1, enterprise-managed authorisation <a class="guide-cite" href="#ref-24" aria-label="Source 24">[24]</a><a class="guide-cite" href="#ref-26" aria-label="Source 26">[26]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Multi-agent by default, passing plain text</td>
+<td>Single agent by default; A2A 1.0 with signed cards for cross-team delegation <a class="guide-cite" href="#ref-9" aria-label="Source 9">[9]</a><a class="guide-cite" href="#ref-30" aria-label="Source 30">[30]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Floating "latest" labels for frameworks, models and prompts</td>
+<td>Pinned versions, a model-retirement calendar, eval-gated promotion <a class="guide-cite" href="#ref-80" aria-label="Source 80">[80]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> SBOM plus image signing</td>
+<td>SLSA Build L3, AI-BOM, signed models; tool definitions pinned in your registry <a class="guide-cite" href="#ref-69" aria-label="Source 69">[69]</a><a class="guide-cite" href="#ref-71" aria-label="Source 71">[71]</a><a class="guide-cite" href="#ref-72" aria-label="Source 72">[72]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Autoscaling on CPU</td>
+<td>Scaling on concurrency or queue depth; durable execution for long runs <a class="guide-cite" href="#ref-8" aria-label="Source 8">[8]</a><a class="guide-cite" href="#ref-82" aria-label="Source 82">[82]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-retire">retire</span> Waiting for AI Act standards</td>
+<td>Building the AI management system on ISO/IEC 42001 plus EN 18286 now <a class="guide-cite" href="#ref-67" aria-label="Source 67">[67]</a></td>
+</tr>
+<tr>
+<td><span class="chip chip-update">update</span> Each team building its own stack, pilot by pilot</td>
+<td>A platform-owned shell, golden paths and a crawl-walk-run rollout</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="production-readiness-checklist">
+  <summary><span class="guide-ch-num">13</span><span class="guide-ch-title">Production-readiness checklist</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+
+<p>Controls should scale with autonomy and impact. A read-only summariser doesn't need the same bar as an agent that moves money. Apply each tier on top of the ones before it.</p>
+<p><strong>Baseline: every agent</strong>
+- [ ] Simplest viable pattern chosen and written down (workflow, single agent or multi-agent)
+- [ ] Registry entry with owner, sponsor, autonomy level and impact rating
+- [ ] Its own identity, with short-lived credentials
+- [ ] Tenant and user taken from authenticated context only
+- [ ] Token, cost and time budgets enforced at the gateway
+- [ ] Central audit trail keyed by workflow ID, with retention set
+- [ ] Prompt, model, tools and protocol versions (MCP revision, A2A minor version) pinned in Git; model end-of-life date tracked
+- [ ] Regression eval suite in CI; OpenTelemetry GenAI spans emitted
+- [ ] Policy checks fail closed; no bypass flags in production
+- [ ] AI-disclosure and regulatory obligations reviewed for the jurisdiction</p>
+<p><strong>Add for agents that take actions (approver level, or any write access)</strong>
+- [ ] Every tool call authorised by policy-as-code, including its arguments
+- [ ] Durable approval bound to exact arguments, with an authenticated approver and separation of duties
+- [ ] Idempotency keys on side-effecting tools; one retry budget; durable checkpoints
+- [ ] PII and DLP applied to every context source and to streamed output
+- [ ] Tools and MCP servers come only from the curated registry, pinned and hashed
+- [ ] Rule-of-Two analysis done; code execution sandboxed with egress allowlists
+- [ ] Results at the agreed pass^k, with a paired comparison against baseline; canary criteria include LLM signals
+- [ ] Signed artefact; AI-BOM published</p>
+<p><strong>Add for high-autonomy or high-impact agents (observer level, or wide impact)</strong>
+- [ ] Operating envelope defined and enforced (records, money, recipients, sub-agents, delegation depth)
+- [ ] Kill switch drilled at fleet, tenant, agent and tool level, with automatic triggers
+- [ ] Red-team suite mapped to the OWASP agentic top ten, run continuously
+- [ ] Online evaluation of sampled traces and continuous control monitoring
+- [ ] Build on isolated (SLSA Build L3) builders
+- [ ] Rehearsed runbooks for suspending the agent, revoking its credentials, rolling back prompt, model and tool versions, switching to a manual process, and notifying affected users</p>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="glossary">
+  <summary><span class="guide-ch-num">14</span><span class="guide-ch-title">Glossary</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+<ul>
+<li><strong>A2A (Agent2Agent):</strong> an open protocol for one agent to delegate work to another, independently owned agent.</li>
+<li><strong>AI-BOM:</strong> an AI bill of materials, an inventory of the models, prompts, tools and datasets in a release.</li>
+<li><strong>Annex I / Annex III (EU AI Act):</strong> the two routes by which a system counts as high-risk. Annex I covers AI in products under existing EU product-safety law; Annex III lists use-case areas such as employment and credit.</li>
+<li><strong>Canary / rainbow deployment:</strong> a canary sends a small slice of traffic to a new version first. A rainbow deployment runs several versions at once and shifts traffic gradually.</li>
+<li><strong>Chargeback:</strong> billing usage back to the team or tenant that caused it.</li>
+<li><strong>Denial of wallet:</strong> an attack, or a runaway loop, that drives up usage costs rather than taking a service down.</li>
+<li><strong>Idempotency key:</strong> an identifier that makes a repeated request safe, so it doesn't repeat the action.</li>
+<li><strong>JWS / PKCE / mTLS:</strong> JSON Web Signature (signing structured data); Proof Key for Code Exchange (an OAuth safeguard against intercepted codes); mutual TLS (both sides authenticate with certificates).</li>
+<li><strong>MCP (Model Context Protocol):</strong> an open protocol for connecting agents to tools and data.</li>
+<li><strong>p50 / p95:</strong> the median and the 95th-percentile values of a measurement such as latency.</li>
+<li><strong>pass^k:</strong> the share of tasks an agent completes successfully on all k repeated attempts.</li>
+<li><strong>Policy decision point:</strong> a service that answers "is this action allowed?" so the application doesn't decide for itself.</li>
+<li><strong>Rug pull:</strong> a tool that is approved in one form and changed later without re-approval.</li>
+<li><strong>SLSA Build L3:</strong> a supply-chain security level where builds run on isolated, hardened builders that produce verifiable provenance.</li>
+</ul>
+<hr />
+  </div>
+</details>
+<details class="guide-ch" id="sources">
+  <summary><span class="guide-ch-num">15</span><span class="guide-ch-title">Sources</span><span class="guide-ch-toggle" aria-hidden="true">+</span></summary>
+  <div class="guide-ch-body">
+
+
+<ol>
+<li id="ref-1">The Register, "AI agents get office tasks wrong around 70% of the time, and a lot of them aren't AI at all" (reports Gartner's 2025-06-25 prediction that over 40% of agentic AI projects will be cancelled by end of 2027), 2025-06-29. https://www.theregister.com/2025/06/29/ai_agents_fail_a_lot/</li>
+<li id="ref-2">Fortune (reporting MIT NANDA), "MIT report: 95% of generative AI pilots at companies are failing", 2025-08-18. https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/</li>
+<li id="ref-3">Deloitte Insights, "Agentic AI strategy (Tech Trends 2026)", 2025-12-10. https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/agentic-ai-strategy.html</li>
+<li id="ref-4">BCG, "Are You Generating Value from AI? The Widening Gap", 2025-09-30. https://www.bcg.com/publications/2025/are-you-generating-value-from-ai-the-widening-gap</li>
+<li id="ref-5">LangChain, "State of Agent Engineering" (survey fielded 2025-11-18 to 2025-12-02). https://www.langchain.com/state-of-agent-engineering</li>
+<li id="ref-6">Anthropic Engineering, "Building effective agents", 2024-12-19. https://www.anthropic.com/engineering/building-effective-agents</li>
+<li id="ref-7">OpenAI, "A practical guide to building agents" (page dated 2026-01-15). https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/</li>
+<li id="ref-8">Microsoft Azure Architecture Center, "AI agent orchestration patterns", updated 2026-09-21. https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns</li>
+<li id="ref-9">arXiv:2512.08296, "Towards a Science of Scaling Agent Systems", 2025-12-09 (v3 2026-04-08). https://arxiv.org/abs/2512.08296</li>
+<li id="ref-10">arXiv:2503.13657, "Why Do Multi-Agent LLM Systems Fail?", 2025-03-17. https://arxiv.org/abs/2503.13657</li>
+<li id="ref-11">Anthropic Engineering, "How we built our multi-agent research system", 2025-06-13. https://www.anthropic.com/engineering/multi-agent-research-system</li>
+<li id="ref-12">Anthropic Engineering, "Effective context engineering for AI agents", 2025-09-29. https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</li>
+<li id="ref-13">Chroma, "Context Rot: How Increasing Input Tokens Impacts LLM Performance", 2025-07-14. https://www.trychroma.com/research/context-rot</li>
+<li id="ref-14">Google Developers Blog, "Architecting an efficient, context-aware multi-agent framework for production", 2025-12-04. https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/</li>
+<li id="ref-15">Anthropic Engineering, "Scaling Managed Agents: Decoupling the brain from the hands", 2026-04-08. https://www.anthropic.com/engineering/managed-agents</li>
+<li id="ref-16">Anthropic Engineering, "Harness design for long-running application development", 2026-03-24. https://www.anthropic.com/engineering/harness-design-long-running-apps</li>
+<li id="ref-17">HumanLayer, "12-Factor Agents" (open source, 2025, ongoing). https://github.com/humanlayer/12-factor-agents</li>
+<li id="ref-18">Anthropic Engineering, "Introducing advanced tool use on the Claude Developer Platform" (Tool Search Tool section), 2025-11-24. https://www.anthropic.com/engineering/advanced-tool-use</li>
+<li id="ref-19">OpenAI, "Reasoning best practices" (accessed 2026-11-25). https://developers.openai.com/api/docs/guides/reasoning-best-practices</li>
+<li id="ref-20">OpenAI, "Structured Outputs" (accessed 2026-11-25). https://developers.openai.com/api/docs/guides/structured-outputs</li>
+<li id="ref-21">Anthropic Engineering, "Writing effective tools for agents — with agents", 2025-09-11. https://www.anthropic.com/engineering/writing-tools-for-agents</li>
+<li id="ref-22">Anthropic Engineering, "Code execution with MCP", 2025-11-04. https://www.anthropic.com/engineering/code-execution-with-mcp</li>
+<li id="ref-23">Agent Skills open format (accessed 2026-11-25). https://agentskills.io/</li>
+<li id="ref-24">Model Context Protocol, "Specification 2026-07-28 – Key Changes" (includes the feature-lifecycle policy), 2026-07-28. https://modelcontextprotocol.io/specification/2026-07-28/changelog</li>
+<li id="ref-25">Model Context Protocol, "Authorization (2026-07-28)", 2026-07-28. https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</li>
+<li id="ref-26">MCP Blog, "Enterprise-Managed Authorization: Zero-touch OAuth for MCP", 2026-06-18. https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth/</li>
+<li id="ref-27">MCP Blog, "Tool Annotations as Risk Vocabulary", 2026-03-16. https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/</li>
+<li id="ref-28">MCP Blog, "A More Predictable Release Cycle for MCP", 2026-11-11. https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/</li>
+<li id="ref-29">Model Context Protocol, "The MCP Registry (About)" (accessed 2026-11-25). https://modelcontextprotocol.io/registry/about</li>
+<li id="ref-30">A2A Project, "What's New in A2A v1.0" (v1.0.0 released 2026-03-12). https://a2a-protocol.org/latest/whats-new-v1/</li>
+<li id="ref-31">A2A Project, "A new chapter for A2A: joining the Agentic AI Foundation", 2026-08-27. https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/</li>
+<li id="ref-32">Linux Foundation, "Linux Foundation Announces the Formation of the Agentic AI Foundation", 2025-12-09. https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation</li>
+<li id="ref-33">OWASP GenAI Security Project, "OWASP Top 10 for Agentic Applications for 2026", 2025-12-09. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/</li>
+<li id="ref-34">OWASP GenAI Security Project, "OWASP Top 10 for LLM Applications 2025" (LLM06, LLM07, LLM10). https://genai.owasp.org/llm-top-10/</li>
+<li id="ref-35">UK NCSC, "Prompt injection is not SQL injection (it may be worse)", 2025-12-08. https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection</li>
+<li id="ref-36">arXiv:2510.09023, "The Attacker Moves Second", 2025-10-10. https://arxiv.org/abs/2510.09023</li>
+<li id="ref-37">NIST CAISI, "Insights into AI Agent Security from a Large-Scale Red-Teaming Competition", 2026-03-23. https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition</li>
+<li id="ref-38">Meta AI, "Agents Rule of Two: A Practical Approach to AI Agent Security", 2025-10-31. https://ai.meta.com/blog/practical-ai-agent-security/</li>
+<li id="ref-39">arXiv:2506.08837, "Design Patterns for Securing LLM Agents against Prompt Injections", 2025-06-10. https://arxiv.org/abs/2506.08837</li>
+<li id="ref-40">Simon Willison, "The lethal trifecta for AI agents", 2025-06-16. https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/</li>
+<li id="ref-41">Anthropic, "How we contain Claude across products", 2026-05-25. https://www.anthropic.com/research/how-we-contain-claude</li>
+<li id="ref-42">Coalition for Secure AI, "MCP Security, Version 2.0", 2026-09-25. https://www.coalitionforsecureai.org/mcp-security-version-2-0-from-threat-taxonomy-to-a-model-you-can-actually-audit-against/</li>
+<li id="ref-43">Coalition for Secure AI, "Zero Trust for AI Systems: Why Authorization Can't Live Inside the Model", 2026-09-16. https://www.coalitionforsecureai.org/zero-trust-for-ai-systems-why-authorization-cant-live-inside-the-model/</li>
+<li id="ref-44">OWASP GenAI Security Project, "Agent Control Standard (ACS)", 2026-09-01. https://genai.owasp.org/resource/agent-control-standard-acs/</li>
+<li id="ref-45">Cloud Security Alliance, "Human-in-the-Loop: When Should a Human Approve an AI Action?", 2026-11-19. https://cloudsecurityalliance.org/articles/human-in-the-loop-when-should-a-human-approve-an-ai-action</li>
+<li id="ref-46">Cloud Security Alliance, "When Valid Agent Actions Become a Security Incident", 2026-11-25. https://cloudsecurityalliance.org/articles/when-valid-agent-actions-become-a-security-incident-governing-ai-agents-at-machine-speed</li>
+<li id="ref-47">Cloud Security Alliance, "Lost in Delegation", 2026-11-23. https://cloudsecurityalliance.org/articles/lost-in-delegation</li>
+<li id="ref-48">arXiv:2506.12469, "Levels of Autonomy for AI Agents", 2025-06-14 (v2 2025-07-28). https://arxiv.org/abs/2506.12469</li>
+<li id="ref-49">IETF OAuth WG, draft-ietf-oauth-identity-assertion-authz-grant-06, October 2026. https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/</li>
+<li id="ref-50">IETF OAuth WG, draft-ietf-oauth-transaction-tokens-11, 2026-07-30. https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/</li>
+<li id="ref-51">NIST CAISI, "AI Agent Standards Initiative", created 2026-02-17, updated 2026-11-09. https://www.nist.gov/caisi/ai-agent-standards-initiative</li>
+<li id="ref-52">OWASP, "Non-Human Identities Top 10 – 2025". https://owasp.github.io/www-project-non-human-identities-top-10/2025</li>
+<li id="ref-53">OpenTelemetry, "semantic-conventions-genai" repository (v0.1.0, Development stability; accessed 2026-11-25). https://github.com/open-telemetry/semantic-conventions-genai</li>
+<li id="ref-54">Anthropic Engineering, "Demystifying evals for AI agents", 2026-01-09. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</li>
+<li id="ref-55">arXiv:2406.12045, "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains", 2024-06-17. https://arxiv.org/abs/2406.12045</li>
+<li id="ref-56">Anthropic, "A statistical approach to model evaluations", 2024-11-19. https://www.anthropic.com/research/statistical-approach-to-model-evals</li>
+<li id="ref-57">NIST CAISI, "Cheating On AI Agent Evaluations", 2025-12-02. https://www.nist.gov/blogs/caissi-research-blog/cheating-ai-agent-evaluations</li>
+<li id="ref-58">OpenAI, "Why we no longer evaluate SWE-bench Verified", 2026-02-23. https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/</li>
+<li id="ref-59">Hamel Husain &amp; Shreya Shankar, "LLM Evals: Everything You Need to Know (Evals FAQ)", 2026-09-18. https://hamel.dev/blog/posts/evals-faq/</li>
+<li id="ref-60">arXiv:2404.13076, "LLM Evaluators Recognize and Favor Their Own Generations", 2024-04-15. https://arxiv.org/abs/2404.13076</li>
+<li id="ref-61">NIST CAISI, "Technical Blog: Strengthening AI Agent Hijacking Evaluations", 2025-01-17 (updated 2025-12-19). https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations</li>
+<li id="ref-62">arXiv:2505.23836, "Large Language Models Often Know When They Are Being Evaluated", 2025-05-28 (v3 2025-07-16). https://arxiv.org/abs/2505.23836</li>
+<li id="ref-63">European Commission, "AI Act – Regulatory framework for AI", last updated 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</li>
+<li id="ref-64">AI Act Explorer, "Article 14: Human oversight" (accessed 2026-11-25). https://artificialintelligenceact.eu/article/14/</li>
+<li id="ref-65">AI Act Explorer, "Article 12: Record-keeping" (accessed 2026-11-25). https://artificialintelligenceact.eu/article/12/</li>
+<li id="ref-66">AI Act Explorer, "Article 26: Obligations of deployers" (accessed 2026-11-25). https://artificialintelligenceact.eu/article/26/</li>
+<li id="ref-67">CEN-CENELEC JTC 21, "EN 18286 becomes the first harmonised standard under the EU AI Act", 2026-10-14. https://jtc21.eu/en-18286-becomes-the-first-harmonised-standard-under-the-eu-ai-act/</li>
+<li id="ref-68">NIST, "AI Risk Management Framework" (accessed 2026-11-25). https://www.nist.gov/itl/ai-risk-management-framework</li>
+<li id="ref-69">SLSA / OpenSSF, "Announcing SLSA v1.2", 2025-11-24. https://slsa.dev/blog/2025/11/announce-slsa-v1.2</li>
+<li id="ref-70">SLSA / OpenSSF, "Mini Shai-Hulud: Where SLSA's Boundaries Fall", 2026-05-15. https://slsa.dev/blog/2026/05/mini-shai-hulud-what-slsa-can-and-cannot-do</li>
+<li id="ref-71">OWASP CycloneDX, "Machine Learning Bill of Materials (ML-BOM)" (accessed 2026-11-25). https://cyclonedx.org/capabilities/mlbom/</li>
+<li id="ref-72">OpenSSF, "Launch of Model Signing v1.0", 2025-04-04. https://openssf.org/blog/2025/04/04/launch-of-model-signing-v1-0-openssf-ai-ml-working-group-secures-the-machine-learning-supply-chain/</li>
+<li id="ref-73">Coalition for Secure AI, "How Much Assurance Does Your AI Supply Chain Need?", 2026-10-05. https://www.coalitionforsecureai.org/how-much-assurance-does-your-ai-supply-chain-need/</li>
+<li id="ref-74">OpenGitOps (CNCF), "OpenGitOps Principles v1.0.0". https://opengitops.dev/</li>
+<li id="ref-75">FinOps Foundation, "FinOps for AI Overview", updated 2026-10-28. https://www.finops.org/wg/finops-for-ai-overview/</li>
+<li id="ref-76">Microsoft Azure Architecture Center, "Access Foundry Models and Other Language Models Through a Gateway", 2026-04-30 (updated 2026-11-23). https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway</li>
+<li id="ref-77">Kubernetes SIGs, "Gateway API Inference Extension" (accessed 2026-11-25). https://gateway-api-inference-extension.sigs.k8s.io/</li>
+<li id="ref-78">OpenAI, "Prompt caching" (accessed 2026-11-25). https://developers.openai.com/api/docs/guides/prompt-caching</li>
+<li id="ref-79">CISA / Canadian Centre for Cyber Security, "Managing AI Token Consumption for Operational Resilience", 2026-10-22. https://www.cisa.gov/resources-tools/resources/managing-ai-token-consumption-operational-resilience</li>
+<li id="ref-80">Google Cloud, "Model versions and lifecycle" (accessed 2026-11-25). https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions</li>
+<li id="ref-81">METR, "Time horizons", updated 2026-09-08. https://metr.org/time-horizons/</li>
+<li id="ref-82">Google Cloud Architecture Center, "Choose your agentic AI architecture components" (accessed 2026-11-25). https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components</li>
+<li id="ref-83">NIST, "SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models", 2024-07-26. https://csrc.nist.gov/pubs/sp/800/218/a/final</li>
+<li id="ref-84">OWASP GenAI Security Project, "agent-control-standard" GitHub repository (release 0.1.5 implementing specification v0.1.0; five dispositions, nineteen lifecycle hooks; accessed 2026-11-25). https://github.com/GenAI-Security-Project/agent-control-standard</li>
+<li id="ref-85">A2A Project, GitHub releases (v1.0.1, 2026-05-28; v1.0.0, 2026-03-12; accessed 2026-11-25). https://github.com/a2aproject/A2A/releases</li>
+<li id="ref-86">Google Cloud Architecture Center, "Choose a design pattern for your agentic AI system" (accessed 2026-11-25). https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system</li>
+<li id="ref-87">AWS Prescriptive Guidance, "Agentic AI patterns and workflows on AWS" (accessed 2026-11-25). https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html</li>
+<li id="ref-88">OpenAI, "Reasoning models" (reasoning.effort parameter; accessed 2026-11-25). https://developers.openai.com/api/docs/guides/reasoning</li>
+<li id="ref-89">Google AI for Developers, "Structured outputs" (accessed 2026-11-25). https://aistudio.google.com/docs/structured-output</li>
+<li id="ref-90">Microsoft Learn, "Microsoft Entra Agent ID documentation", updated 2026-11-17. https://learn.microsoft.com/en-us/entra/agent-id/</li>
+<li id="ref-91">Google Cloud, "Agent Identity overview" (accessed 2026-11-25). https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview</li>
+<li id="ref-92">AWS, "Provide identity and credential management for agent applications with Amazon Bedrock AgentCore Identity" (accessed 2026-11-25). https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html</li>
+<li id="ref-93">OpenAI, "Batch API" ("50% cost discount compared to synchronous APIs"; accessed 2026-11-25). https://developers.openai.com/api/docs/guides/batch</li>
+<li id="ref-94">Google AI for Developers, "Batch API" ("50% of the standard cost"; accessed 2026-11-25). https://aistudio.google.com/docs/batch-api</li>
+</ol>
+  </div>
+</details>
+</div>
+        <!--GUIDE_END-->
+    </section>
 </div>
 
 <!-- ── ARTICLE MODAL ── -->
@@ -613,6 +1409,44 @@
     document.getElementById('article-modal').addEventListener('click', function(e) {
         if (e.target === this) closeArticle();
     });
+    function switchNewsletterTab(tab, updateHash) {
+        var isGuide = (tab === 'guide');
+        var nl = document.getElementById('tab-newsletter');
+        var gd = document.getElementById('tab-guide');
+        var bNl = document.getElementById('btn-tab-newsletter');
+        var bGd = document.getElementById('btn-tab-guide');
+        if (nl) nl.hidden = isGuide;
+        if (gd) gd.hidden = !isGuide;
+        if (bNl) { bNl.classList.toggle('active', !isGuide); bNl.setAttribute('aria-selected', String(!isGuide)); }
+        if (bGd) { bGd.classList.toggle('active', isGuide); bGd.setAttribute('aria-selected', String(isGuide)); }
+        if (updateHash !== false) {
+            if (isGuide) {
+                if (!location.hash || location.hash === '#newsletter') history.replaceState(null, '', '#guide');
+            } else if (location.hash) {
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+        }
+    }
+    function toggleAllGuide(open) {
+        document.querySelectorAll('#tab-guide details.guide-ch').forEach(function(d) { d.open = open; });
+    }
+    function syncGuideFromHash() {
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        if (h === 'guide') {
+            switchNewsletterTab('guide', false);
+            return;
+        }
+        var target = document.getElementById(h) || document.getElementById('guide-' + h);
+        if (target && target.closest && target.closest('#tab-guide')) {
+            switchNewsletterTab('guide', false);
+            var det = target.tagName === 'DETAILS' ? target : target.closest('details.guide-ch');
+            if (det) det.open = true;
+            setTimeout(function() { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+        }
+    }
+    window.addEventListener('hashchange', syncGuideFromHash);
+    document.addEventListener('DOMContentLoaded', syncGuideFromHash);
     console.log('%cKarthikeyan Selvam — karthikeyanselvam.com/newsletter', 'color:#FF6B35;font-size:14px;font-weight:bold;');
 </script>
 <script type="module">
