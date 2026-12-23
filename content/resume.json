@@ -148,10 +148,10 @@
       "line": "license right-sizing, security-settings review, ticket enrichment, directory access, outage response, proposal completeness, and RevokAI agents; led migrations onto governed platforms with automated fidelity contracts."
     },
     {
-      "name": "Enterprise Agent Playbook",
-      "line": "published vendor-neutral guide to production agent architecture, evals, security controls, and an accuracy-gated autonomy ladder",
-      "link_text": "karthikeyanselvam.com/playbook.html",
-      "link_url": "https://karthikeyanselvam.com/playbook.html"
+      "name": "Enterprise AI Guide",
+      "line": "published 15-chapter vendor-neutral guide to production agent architecture, evals, security controls, and an accuracy-gated autonomy ladder",
+      "link_text": "karthikeyanselvam.com/newsletter.html#guide",
+      "link_url": "https://karthikeyanselvam.com/newsletter.html#guide"
     }
   ],
   "certifications": [
